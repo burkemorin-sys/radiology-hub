@@ -258,6 +258,21 @@ body.rads-on #q{display:none}
 <a class="src" href="https://doi.org/10.1016/j.jacr.2017.05.001" target="_blank">Source: Mayo-Smith et al., ACR incidental adrenal mass white paper, JACR 2017</a>
 <a class="src" href="https://radiopaedia.org/articles/adrenal-washout" target="_blank">Source: Adrenal washout (Radiopaedia)</a>
 </details>
+<details class="card"><summary class="chartbtn">Adrenal MRI Chemical Shift (SII &amp; ASR)</summary>
+<p style="font-size:13px;opacity:.8">SII = (Adrenal IP &minus; Adrenal OP) / Adrenal IP &times; 100<br>ASR = (Adrenal OP / Spleen OP) / (Adrenal IP / Spleen IP)<br>Spleen values are optional; SII is calculated from the adrenal values alone.</p>
+<input id="csAIP" type="number" step="any" placeholder="Adrenal in-phase SI" oninput="cs()">
+<input id="csAOP" type="number" step="any" placeholder="Adrenal opposed-phase SI" oninput="cs()">
+<input id="csSIP" type="number" step="any" placeholder="Spleen in-phase SI (optional)" oninput="cs()">
+<input id="csSOP" type="number" step="any" placeholder="Spleen opposed-phase SI (optional)" oninput="cs()">
+<p id="csR" style="font-size:22px;font-weight:bold">&mdash;</p>
+<p id="csI" style="font-size:13px;opacity:.9"></p>
+<p style="font-size:13px;opacity:.8">SII &gt;16.5% or ASR &lt;0.71 indicates a lipid-rich adenoma. These thresholds were established at 1.5 T; optimal SII thresholds at 3 T differ (reported lower), so do not apply them unchanged at 3 T. A result below the SII threshold does not exclude a lipid-poor adenoma. ASR is unreliable if the spleen signal is abnormal, as with iron overload. Adrenocortical carcinoma, pheochromocytoma, and metastases from clear cell renal cell carcinoma or hepatocellular carcinoma can occasionally contain intracellular lipid and lose signal on opposed-phase images.</p>
+<a class="src" href="https://doi.org/10.2214/ajr.180.6.1801649" target="_blank">Source: Fujiyoshi et al., AJR 2003 (SII formula; adenoma cutoff 11.2&ndash;16.5%)</a>
+<a class="src" href="https://doi.org/10.2214/ajr.183.1.1830215" target="_blank">Source: Israel et al., AJR 2004 (SII &gt;16.5%, adrenal-to-spleen ratio &lt;0.71)</a>
+<a class="src" href="https://doi.org/10.1016/j.jacr.2017.05.001" target="_blank">Source: Mayo-Smith et al., ACR incidental adrenal mass white paper, JACR 2017</a>
+<a class="src" href="https://doi.org/10.2214/AJR.14.12941" target="_blank">Source: Ream et al., AJR 2015 (1.5 T vs 3 T thresholds)</a>
+<a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11899669/" target="_blank">Source: Grazzini et al., Cancers 2025 (SII &gt;16.5%, ASR &lt;0.71; lipid-containing malignancies)</a>
+</details>
 </div></section>
 <section class="panel" id="heart"><h2 class="sec">Heart &amp; coronary risk</h2><div class="cards">
 <details class="card"><summary class="chartbtn">Interpretation of CAC Score Results</summary>
@@ -351,6 +366,34 @@ function aw(){
   if(okU&&u<=10) notes.unshift('Unenhanced \u226410 HU is consistent with a lipid-rich adenoma; washout is not required for this diagnosis.');
   awR.textContent=parts.join('  \u00b7  ');
   awI.textContent=notes.join(' ');
+}
+function cs(){
+  const rd=el=>{const raw=el.value.trim();const n=raw===''?NaN:+raw;return {raw,n,ok:raw!==''&&Number.isFinite(n)};};
+  const aip=rd(csAIP), aop=rd(csAOP), sip=rd(csSIP), sop=rd(csSOP);
+  const parts=[], notes=[];
+  if(aip.ok&&aop.ok){
+    if(aip.n<=0){parts.push('SII: \u2014 (adrenal in-phase SI must be > 0)');}
+    else{
+      const sii=(aip.n-aop.n)/aip.n*100;
+      parts.push('SII: '+sii.toFixed(1)+'%');
+      notes.push(sii>16.5?'SII >16.5%: consistent with a lipid-rich adenoma (1.5 T threshold).':'SII \u226416.5%: does not meet the >16.5% lipid-rich adenoma threshold (1.5 T); a lipid-poor adenoma is not excluded.');
+    }
+  }else{
+    parts.push('\u2014');
+  }
+  if(sip.ok&&sop.ok){
+    if(!aip.ok||!aop.ok){parts.push('ASR: \u2014 (adrenal IP and OP needed)');}
+    else if(aip.n<=0||sip.n<=0||sop.n<=0){parts.push('ASR: \u2014 (adrenal IP, spleen IP and spleen OP SI must be > 0)');}
+    else{
+      const asr=(aop.n/sop.n)/(aip.n/sip.n);
+      parts.push('ASR: '+asr.toFixed(2));
+      notes.push(asr<0.71?'ASR <0.71: consistent with adenoma.':'ASR \u22650.71: does not meet the <0.71 adenoma threshold.');
+    }
+  }else if(sip.raw!==''||sop.raw!==''){
+    parts.push('ASR: \u2014 (both spleen IP and OP needed)');
+  }
+  csR.textContent=parts.join('  \u00b7  ');
+  csI.textContent=notes.join(' ');
 }
 </script>
 <script>
