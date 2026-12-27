@@ -166,14 +166,78 @@ summary.chartbtn{gap:6px}
 @media (max-width:760px){#favs{flex-wrap:wrap;overflow-x:visible}.favlbl{display:none}.opt{font-size:14px;padding:6px 10px}}
 details.card,.tile,.wheel{scroll-margin-top:84px}
 </style>
+
+<style id="fu15">
+/* 6-tab single-row fit across desktop and 390px iPhone */
+@media (min-width:761px){
+  .bar{gap:14px;padding:12px 16px}
+  .tabs{gap:6px;flex-wrap:nowrap}
+  .tab{min-width:0;padding:0 14px;font-size:15px;white-space:nowrap}
+}
+@media (max-width:760px){
+  .tabs{gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tab{flex:1 1 auto;min-width:0;min-height:58px;font-size:11.5px;padding:0 4px;white-space:nowrap;letter-spacing:-0.2px}
+}
+/* Followup Manager organ selector grid */
+.fu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}
+.fu-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:66px;padding:8px 6px;
+  font-family:inherit;cursor:pointer;border-radius:14px;border:1px solid #6b717b;color:#f2f4f7;text-decoration:none;
+  background:linear-gradient(180deg,#3a3f47 0%,#1c1f24 55%,#0d0e11 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #000;transition:transform .08s,border-color .15s}
+.fu-btn b{font-size:15px;line-height:1.15;display:block}
+.fu-btn span{font-size:11px;color:#b8bec7;margin-top:3px;display:block;line-height:1.15}
+.fu-btn:hover{border-color:var(--silver)}
+.fu-btn:active{transform:translateY(2px)}
+.fu-btn[aria-pressed=true]{background:var(--metal);color:#000;border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 3px 0 #444}
+.fu-btn[aria-pressed=true] span{color:#1c2026;font-weight:600}
+.fu-btn.fu-hub{border-style:dashed;border-color:#8a919c;background:linear-gradient(180deg,#23272e,#121418)}
+/* Followup Manager dynamic card */
+.fu-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.fu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.fu-head h3{margin:0;font-size:21px;color:#fff}
+.fu-sub{font-size:13px;color:var(--mute);margin-top:3px}
+.fu-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0 0 16px}
+.fu-field{display:flex;flex-direction:column;gap:5px}
+.fu-field label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--silver)}
+.fu-field select{width:100%;min-height:48px;padding:8px 34px 8px 12px;font-family:inherit;font-size:15px;font-weight:600;
+  color:#f2f4f7;background-color:#0d0e11;border:1px solid #6b717b;border-radius:12px;cursor:pointer;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c9ced6' d='M1 1l5 5 5-5' stroke='%23c9ced6' stroke-width='1.5' stroke-linecap='round' fill-opacity='0'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center}
+.fu-field select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.fu-ans{background:linear-gradient(180deg,#1f232a,#12151a);border:1px solid #8c939e;border-left:5px solid #e6e9ee;border-radius:14px;padding:16px;margin:0 0 14px}
+.fu-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin:0 0 8px;
+  background:#2a2f37;color:#f2f4f7;border:1px solid #6b717b}
+.fu-badge.none{background:#122519;color:#9ef0b8;border-color:#2e6b43}
+.fu-badge.fu{background:#1a2233;color:#9ec5ff;border-color:#3a578a}
+.fu-badge.workup{background:#2d2410;color:#ffd97d;border-color:#7a5f1f}
+.fu-badge.refer{background:#301518;color:#ff9ea8;border-color:#8a303a}
+.fu-rec{font-size:18px;font-weight:700;color:#fff;line-height:1.35;margin:0 0 6px}
+.fu-note{font-size:14px;color:var(--silver);line-height:1.4;margin:0}
+.fu-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.fu-actions .copybtn,.fu-actions .clrbtn{min-height:46px;padding:8px 16px;font-size:15px;font-weight:700}
+.fu-links{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.fu-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid #555c66;
+  background:#111317;color:var(--silver);font-size:13px;font-weight:600;text-decoration:none}
+.fu-link:hover{border-color:#fff;color:#fff}
+@media (max-width:760px){
+  .fu-grid{grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px}
+  .fu-btn{min-height:56px;padding:6px 4px;border-radius:11px}
+  .fu-btn b{font-size:13px}
+  .fu-btn span{font-size:10px}
+  .fu-card{padding:14px}
+  .fu-form{grid-template-columns:1fr;gap:10px}
+  .fu-rec{font-size:16px}
+}
+</style>
 </head><body>
 <header><div class="bar"><h1>Radiology Hub</h1>
 <nav class="tabs" role="tablist">
 <button class="tab" role="tab" aria-selected="true" data-p="res">Resources</button>
+<button class="tab" role="tab" aria-selected="false" data-p="rads">ACR RADS</button>
+<button class="tab" role="tab" aria-selected="false" data-p="followup">Followup</button>
 <button class="tab" role="tab" aria-selected="false" data-p="charts">Charts</button>
 <button class="tab" role="tab" aria-selected="false" data-p="calc">Calculators</button>
 <button class="tab" role="tab" aria-selected="false" data-p="heart">Heart</button>
-<button class="tab" role="tab" aria-selected="false" data-p="rads">ACR RADS</button>
 </nav></div></header>
 <main>
 <input id="q" type="search" autocomplete="off" placeholder="Search the hub: RADS, charts, calculators…">
@@ -552,6 +616,28 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 </div>
 <div class="rcard" id="rcard" aria-live="polite"></div>
 </section>
+
+<section id="followup" class="panel">
+<h2 class="sec">Followup Manager &mdash; ACR Incidental Findings &amp; Fleischner</h2>
+<div class="fu-grid" id="fuGrid" role="group" aria-label="Select organ system"></div>
+<div class="fu-card" id="fuCard" aria-live="polite">
+  <div class="fu-head">
+    <div><h3 id="fuTitle">Lung Nodules</h3><div class="fu-sub" id="fuSub"></div></div>
+    <div id="fuStarWrap"></div>
+  </div>
+  <div class="fu-form" id="fuForm"></div>
+  <div class="fu-ans" id="fuAns">
+    <div class="fu-badge" id="fuBadge"></div>
+    <div class="fu-rec" id="fuRec"></div>
+    <p class="fu-note" id="fuNote"></p>
+  </div>
+  <div class="fu-actions">
+    <button type="button" class="copybtn" id="fuCopy">Copy for report</button>
+    <button type="button" class="clrbtn" id="fuReset">Reset</button>
+  </div>
+  <div class="fu-links" id="fuLinks"></div>
+</div>
+</section>
 </main>
 <script>function ev(){const l=+eL.value,w=+eW.value,h=+eH.value;eR.textContent=(l&&w&&h)?(l*w*h*Math.PI/6).toFixed(2)+' mL (cm\u00b3)':'\u2014'};
 function aw(){
@@ -613,7 +699,7 @@ function cs(){
 function show(p){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));
 document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id===p));document.body.classList.toggle('rads-on',p==='rads');try{localStorage.tab=p}catch(e){}}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.p));
-const h=location.hash.slice(1);show(['res','charts','calc','heart','rads'].includes(h)?h:(localStorage.tab||'res'));if(location.hash){scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),0)}
+const h=location.hash.slice(1);show(['res','rads','followup','charts','calc','heart'].includes(h)?h:(localStorage.tab||'res'));if(location.hash){scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),0)}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 </script>
 <script>
@@ -628,6 +714,760 @@ document.querySelectorAll('.wnode').forEach(b=>b.onclick=()=>showRads(+b.dataset
 showRads(0);
 </script>
 
+
+<script id="fujs">
+(function(){
+const ACR_HUB = 'https://www.acr.org/clinical-resources/clinical-tools-and-reference/Incidental-Findings';
+
+const FU_ORGANS = [
+  {
+    id: 'lung',
+    short: 'Lung',
+    sub: 'Fleischner 2017',
+    title: 'Lung Nodules (Fleischner 2017)',
+    guide: 'Fleischner Society 2017 Guidelines (MacMahon et al., Radiology 2017)',
+    cite: 'Fleischner Society 2017 guidelines (MacMahon et al., Radiology 2017)',
+    keywords: 'pulmonary lung nodule fleischner solid ground glass ggn part solid chest ct',
+    links: [
+      { label: 'Fleischner 2017 (Radiology DOI)', url: 'https://doi.org/10.1148/radiol.2017161659' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'age', label: 'Patient Age', opts: [['ge35','≥35 years (eligible)'],['lt35','<35 years']] },
+      { k: 'type', label: 'Nodule Type', opts: [['solid','Solid'],['ggn','Pure Ground-Glass (GGN)'],['ps','Part-Solid']] },
+      { k: 'num', label: 'Multiplicity', opts: [['single','Single'],['multiple','Multiple']] },
+      { k: 'size', label: 'Nodule Size', opts: [['lt6','<6 mm'],['6to8','6–8 mm'],['gt8','>8 mm']] },
+      { k: 'risk', label: 'Patient Risk', opts: [['low','Low risk'],['high','High risk (smoking / suspicious features)']] }
+    ],
+    eval(v){
+      if(v.age === 'lt35'){
+        return {
+          cat: 'workup', badge: 'Guideline Exclusion',
+          rec: 'Fleischner 2017 guidelines do not routinely apply to patients <35 years (low lung cancer risk; infection/benign etiology more likely).',
+          note: 'Also excluded: immunocompromised patients or known primary malignancy. Manage individually based on clinical context.'
+        };
+      }
+      if(v.type === 'solid' && v.num === 'single'){
+        if(v.size === 'lt6'){
+          return v.risk === 'high'
+            ? { cat:'fu', badge:'Optional Follow-up', rec:'Optional CT at 12 months.', note:'Solid nodules <6 mm do not require routine follow-up, but high-risk patients with suspicious morphology and/or upper lobe location may warrant 12-month CT.' }
+            : { cat:'none', badge:'No Routine Follow-up', rec:'No routine follow-up.', note:'Risk of malignancy in solid nodules <6 mm in low-risk patients is <1%.' };
+        }
+        if(v.size === '6to8'){
+          return v.risk === 'high'
+            ? { cat:'fu', badge:'Follow-up CT', rec:'CT at 6–12 months, then CT at 18–24 months.', note:'Follow-up with low-dose noncontrast thin-section chest CT.' }
+            : { cat:'fu', badge:'Follow-up CT', rec:'CT at 6–12 months, then consider CT at 18–24 months.', note:'Follow-up with low-dose noncontrast thin-section chest CT.' };
+        }
+        return { cat:'workup', badge:'Short-Term CT / Workup', rec:'Consider CT at 3 months, PET/CT, or tissue sampling.', note:'Apply to solid single nodules >8 mm regardless of risk profile.' };
+      }
+      if(v.type === 'solid' && v.num === 'multiple'){
+        if(v.size === 'lt6'){
+          return v.risk === 'high'
+            ? { cat:'fu', badge:'Optional Follow-up', rec:'Optional CT at 12 months.', note:'Use the most suspicious nodule as the guide to management.' }
+            : { cat:'none', badge:'No Routine Follow-up', rec:'No routine follow-up.', note:'Multiple <6 mm solid nodules in low-risk patients are overwhelmingly benign.' };
+        }
+        return v.risk === 'high'
+          ? { cat:'fu', badge:'Follow-up CT', rec:'CT at 3–6 months, then CT at 18–24 months.', note:'Base subsequent management on the most suspicious nodule.' }
+          : { cat:'fu', badge:'Follow-up CT', rec:'CT at 3–6 months, then consider CT at 18–24 months.', note:'Base subsequent management on the most suspicious nodule.' };
+      }
+      if(v.type === 'ggn' && v.num === 'single'){
+        if(v.size === 'lt6'){
+          return { cat:'none', badge:'No Routine Follow-up', rec:'No routine follow-up.', note:'In certain suspicious pure GGNs <6 mm, consider follow-up at 2 and 4 years.' };
+        }
+        return { cat:'fu', badge:'Long-Term Surveillance', rec:'CT at 6–12 months to confirm persistence, then CT every 2 years until 5 years.', note:'If a solid component or growth develops, consider resection.' };
+      }
+      if(v.type === 'ps' && v.num === 'single'){
+        if(v.size === 'lt6'){
+          return { cat:'none', badge:'No Routine Follow-up', rec:'No routine follow-up.', note:'In practice, part-solid nodules cannot be reliably defined as such until ≥6 mm.' };
+        }
+        return { cat:'fu', badge:'Short-Term CT / Surveillance', rec:'CT at 3–6 months to confirm persistence. If unchanged and solid component remains <6 mm, annual CT for 5 years.', note:'Persistent part-solid nodules with a solid component ≥6 mm are highly suspicious (consider PET/CT, biopsy, or resection).' };
+      }
+      // Multiple subsolid (GGN or part-solid)
+      if(v.size === 'lt6'){
+        return { cat:'fu', badge:'Follow-up CT', rec:'CT at 3–6 months. If stable, consider CT at 2 and 4 years.', note:'Multiple <6 mm subsolid nodules are often benign/inflammatory; consider 2- and 4-year follow-up in high-risk patients.' };
+      }
+      return { cat:'fu', badge:'Follow-up CT', rec:'CT at 3–6 months; subsequent management based on the most suspicious nodule(s).', note:'Evaluate the dominant/most suspicious lesion for growth or solid component ≥6 mm.' };
+    }
+  },
+  {
+    id: 'adrenal',
+    short: 'Adrenal',
+    sub: 'ACR 2017',
+    title: 'Incidental Adrenal Mass',
+    guide: 'ACR Incidental Findings White Paper (Mayo-Smith et al., JACR 2017)',
+    cite: 'ACR Incidental Findings Committee white paper (Mayo-Smith et al., JACR 2017)',
+    keywords: 'adrenal mass incidentaloma adenoma washout chemical shift myelolipoma pheochromocytoma',
+    links: [
+      { label: 'ACR Adrenal White Paper (JACR 2017 DOI)', url: 'https://doi.org/10.1016/j.jacr.2017.05.001' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'size', label: 'Lesion Size', opts: [['lt1','<1 cm'],['1to2','1–2 cm'],['2to4','>2 to <4 cm'],['ge4','≥4 cm']] },
+      { k: 'prior', label: 'Prior Imaging Stability', opts: [['none','No prior imaging'],['stable','Stable ≥1 year'],['growing','New or growing']] },
+      { k: 'feat', label: 'Imaging Features', opts: [['benign','Benign (macroscopic fat or ≤10 HU)'],['indet','Indeterminate (>10 HU, no benign features)']] },
+      { k: 'cancer', label: 'Cancer History', opts: [['no','No known cancer'],['yes','Known malignancy']] }
+    ],
+    eval(v){
+      if(v.size === 'lt1'){
+        return { cat:'none', badge:'No Further Workup', rec:'No further imaging workup.', note:'Incidental adrenal nodules <1 cm are generally benign and do not require imaging follow-up.' };
+      }
+      if(v.feat === 'benign'){
+        return { cat:'none', badge:'Benign — No Follow-up', rec:'Benign adrenal lesion (lipid-rich adenoma, myelolipoma, or cyst); no further imaging follow-up.', note:'Perform biochemical evaluation only if clinical signs/symptoms of hormonal excess (e.g., hypertension, Cushingoid features).' };
+      }
+      if(v.prior === 'stable'){
+        return { cat:'none', badge:'Stable — Benign', rec:'Likely benign given ≥1 year stability; no further imaging follow-up.', note:'Confirm true stability on comparable imaging planes; biochemical testing only if clinically indicated.' };
+      }
+      if(v.prior === 'growing'){
+        return v.cancer === 'yes'
+          ? { cat:'refer', badge:'Workup / Biopsy', rec:'Dedicated adrenal CT/MRI, PET-CT, or biopsy to exclude metastasis.', note:'Exclude pheochromocytoma biochemically prior to any adrenal biopsy.' }
+          : { cat:'refer', badge:'Adrenal Protocol / Surgery', rec:'Dedicated adrenal protocol CT/MRI or consider surgical resection.', note:'New or enlarging indeterminate adrenal mass warrants biochemical workup (including pheochromocytoma) and specialty evaluation.' };
+      }
+      // Indeterminate, no prior
+      if(v.size === '1to2'){
+        return v.cancer === 'yes'
+          ? { cat:'workup', badge:'Dedicated Characterization', rec:'Dedicated adrenal protocol CT (washout), chemical shift MRI, or PET-CT.', note:'In patients with known malignancy, exclude adrenal metastasis.' }
+          : { cat:'fu', badge:'12-Month Follow-up', rec:'Follow-up CT or MRI in 12 months (or dedicated adrenal protocol CT/MRI).', note:'1–2 cm indeterminate adrenal nodules without cancer history are usually benign adenomas.' };
+      }
+      if(v.size === '2to4'){
+        return v.cancer === 'yes'
+          ? { cat:'workup', badge:'Adrenal CT/MRI or PET-CT', rec:'Dedicated adrenal protocol CT/MRI, PET-CT, or biopsy.', note:'Exclude pheochromocytoma biochemically prior to biopsy.' }
+          : { cat:'workup', badge:'Adrenal Protocol CT/MRI', rec:'Dedicated adrenal protocol CT (washout) or chemical shift MRI.', note:'Use the Adrenal Washout or MRI Chemical Shift calculators on the Calculators tab to characterize.' };
+      }
+      // >=4 cm indeterminate
+      return v.cancer === 'yes'
+        ? { cat:'refer', badge:'PET-CT or Biopsy', rec:'PET-CT or biopsy (exclude metastasis vs primary adrenocortical carcinoma).', note:'Perform biochemical screening to exclude pheochromocytoma prior to biopsy or intervention.' }
+        : { cat:'refer', badge:'Consider Resection', rec:'Consider surgical resection (higher risk of adrenocortical carcinoma) after biochemical evaluation.', note:'Exclude pheochromocytoma and functioning cortical tumor biochemically before surgery.' };
+    }
+  },
+  {
+    id: 'renal',
+    short: 'Renal',
+    sub: 'ACR / Bosniak',
+    title: 'Incidental Renal Mass (Cystic & Solid)',
+    guide: 'ACR White Paper (Herts et al., JACR 2018) & Bosniak v2019 (Silverman et al., Radiology 2019)',
+    cite: 'ACR Incidental Findings Committee white paper (Herts et al., JACR 2018) and Bosniak v2019 (Silverman et al., Radiology 2019)',
+    keywords: 'renal kidney cyst solid mass bosniak iif iii iv hyperdense tstc rcc',
+    links: [
+      { label: 'ACR Renal Mass White Paper (JACR 2018 DOI)', url: 'https://doi.org/10.1016/j.jacr.2017.04.028' },
+      { label: 'Bosniak v2019 (Radiology 2019 DOI)', url: 'https://doi.org/10.1148/radiol.2019182646' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'type', label: 'Mass Type', opts: [
+        ['tstc','Too small to characterize (TSTC)'],
+        ['simple','Simple cyst (−10 to 20 HU, Bosniak I)'],
+        ['hyper','Homogeneous hyperdense cyst (>70 HU, Bosniak II)'],
+        ['indet','Homogeneous indeterminate (21–69 HU)'],
+        ['iif','Complex cyst — Bosniak IIF'],
+        ['iii','Complex cyst — Bosniak III'],
+        ['iv','Complex cyst — Bosniak IV'],
+        ['solid','Solid enhancing mass']
+      ]},
+      { k: 'size', label: 'Lesion Size', opts: [['lt1','<1 cm'],['1to4','1–4 cm'],['gt4','>4 cm']] }
+    ],
+    eval(v){
+      if(v.type === 'simple'){
+        return { cat:'none', badge:'Bosniak I — Benign', rec:'Benign simple renal cyst; no further follow-up.', note:'Applies to well-defined homogeneous fluid-attenuation (−10 to 20 HU) cysts with thin/imperceptible wall.' };
+      }
+      if(v.type === 'hyper'){
+        return v.size === 'gt4'
+          ? { cat:'workup', badge:'Verify Characterization', rec:'If confirmed homogeneous >70 HU on noncontrast CT, benign (Bosniak II); if >3 cm or contrast-only CT, consider dedicated renal MRI or US.', note:'Bosniak II homogeneous hyperdense cysts (>70 HU on noncontrast CT) are benign hemorrhagic/proteinaceous cysts.' }
+          : { cat:'none', badge:'Bosniak II — Benign', rec:'Benign hyperdense renal cyst (Bosniak II); no further follow-up.', note:'Requires homogeneous attenuation >70 HU on noncontrast CT (or ≤3 cm homogeneous non-enhancing on contrast CT).' };
+      }
+      if(v.type === 'tstc'){
+        return { cat:'none', badge:'Likely Benign', rec:'Likely benign cyst; no further workup if clearly homogeneous low-attenuation.', note:'If visually indeterminate or not clearly simple, consider renal mass MRI (preferred) or CT in 6–12 months in appropriate surgical candidates.' };
+      }
+      if(v.type === 'indet'){
+        return { cat:'workup', badge:'Renal Mass Protocol', rec:'Dedicated renal mass protocol MRI (preferred) or multiphasic CT (or ultrasound if simple cyst suspected).', note:'Homogeneous 21–69 HU lesions on noncontrast CT or indeterminate masses on single-phase contrast CT cannot be reliably classified as benign cysts.' };
+      }
+      if(v.type === 'iif'){
+        return { cat:'fu', badge:'Bosniak IIF Surveillance', rec:'Imaging surveillance with MRI (preferred) or CT at 6 months, 12 months, then annually for 5 years.', note:'~5–10% malignancy risk; progression of wall/septal thickening or new enhancing nodularity upgrades to Bosniak III/IV.' };
+      }
+      if(v.type === 'iii'){
+        return { cat:'refer', badge:'Bosniak III — Urology', rec:'Urology referral for partial nephrectomy/ablation versus active surveillance.', note:'~50% malignancy risk; shared decision-making considering age and comorbidities.' };
+      }
+      if(v.type === 'iv'){
+        return { cat:'refer', badge:'Bosniak IV — Urology', rec:'Urology referral for surgical resection (or ablation in select non-surgical candidates).', note:'~90% malignancy risk due to enhancing soft-tissue component.' };
+      }
+      // Solid enhancing mass
+      if(v.size === 'lt1'){
+        return { cat:'fu', badge:'Active Surveillance / Follow-up', rec:'MRI (preferred) or CT in 6–12 months (active surveillance) or urology consultation.', note:'Small (<1 cm) solid renal masses have low metastatic potential and slow growth.' };
+      }
+      if(v.size === '1to4'){
+        return { cat:'refer', badge:'Urology Referral', rec:'Urology referral for partial nephrectomy, thermal ablation, or active surveillance.', note:'T1a renal mass (1–4 cm); consider biopsy if management-altering.' };
+      }
+      return { cat:'refer', badge:'Prompt Urology Referral', rec:'Prompt urology referral for surgical management (partial or radical nephrectomy).', note:'Solid enhancing renal masses >4 cm have higher risk of aggressive RCC.' };
+    }
+  },
+  {
+    id: 'liver',
+    short: 'Liver',
+    sub: 'ACR 2017',
+    title: 'Incidental Liver Mass',
+    guide: 'ACR Incidental Findings White Paper (Gore et al., JACR 2017)',
+    cite: 'ACR Incidental Findings Committee white paper (Gore et al., JACR 2017)',
+    keywords: 'liver hepatic lesion mass cyst hemangioma fnh flash filling cirrhosis hcc',
+    links: [
+      { label: 'ACR Liver White Paper (JACR 2017 DOI)', url: 'https://doi.org/10.1016/j.jacr.2017.07.018' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'risk', label: 'Patient Risk Profile', opts: [
+        ['low','Low risk (no cancer or liver disease)'],
+        ['avg','Average risk (no cancer or liver disease)'],
+        ['high','High risk (known malignancy, cirrhosis, chronic HBV/HCV)']
+      ]},
+      { k: 'size', label: 'Lesion Size', opts: [['lt1','<1 cm'],['1to15','1–1.5 cm'],['gt15','>1.5 cm']] },
+      { k: 'feat', label: 'Imaging Features', opts: [
+        ['benign','Benign (cyst, hemangioma, FNH, focal fat)'],
+        ['flash','Flash-filling (arterial hyperenhancing)'],
+        ['susp','Suspicious or indeterminate']
+      ]}
+    ],
+    eval(v){
+      if(v.feat === 'benign'){
+        return { cat:'none', badge:'Benign — No Follow-up', rec:'Benign hepatic lesion; no further workup or follow-up.', note:'Classic cysts, hemangiomas, focal nodular hyperplasia, or focal fat sparing/deposition require no surveillance.' };
+      }
+      const isHigh = v.risk === 'high';
+      if(!isHigh){
+        if(v.size === 'lt1'){
+          return { cat:'none', badge:'Benign — No Follow-up', rec:'Benign; no further workup.', note:'In low/average-risk patients (grouped together in ACR 2017), incidental liver lesions <1 cm are overwhelmingly benign even if too small to characterize.' };
+        }
+        if(v.size === '1to15'){
+          return v.feat === 'flash'
+            ? { cat:'none', badge:'Benign — No Follow-up', rec:'Benign (typically small hemangioma, FNH, or vascular shunt); no further workup.', note:'Applies to low/average-risk patients without known malignancy or chronic liver disease.' }
+            : { cat:'workup', badge:'Prompt MRI', rec:'Prompt multiphase liver MRI (preferred) or multiphase CT.', note:'Suspicious or indeterminate ≥1 cm liver lesions in low/average-risk patients warrant MRI characterization.' };
+        }
+        // >1.5 cm low/avg
+        return v.feat === 'flash'
+          ? { cat:'workup', badge:'Multiphase MRI', rec:'Multiphase liver MRI (preferred) or multiphase CT to characterize (FNH vs hepatic adenoma vs hypervascular neoplasm).', note:'Consider hepatobiliary contrast agent (e.g., gadoxetate) to distinguish FNH from adenoma.' }
+          : { cat:'workup', badge:'Prompt MRI / Biopsy', rec:'Prompt multiphase liver MRI (preferred); consider biopsy if still indeterminate.', note:'Evaluate for primary hepatic neoplasm or occult metastasis.' };
+      }
+      // High-risk patient
+      if(v.size === 'lt1'){
+        return { cat:'fu', badge:'3–6 Month MRI', rec:'Follow-up multiphase liver MRI in 3–6 months.', note:'In cirrhosis or chronic HBV, apply ACR LI-RADS (LR-3/observation <1 cm surveillance).' };
+      }
+      return { cat:'refer', badge:'Prompt MRI or Biopsy', rec:'Prompt multiphase liver MRI (apply LI-RADS if cirrhosis/chronic HBV) or biopsy.', note:'In high-risk patients, lesions ≥1 cm with flash-filling or suspicious/indeterminate features require urgent characterization.' };
+    }
+  },
+  {
+    id: 'pancreas',
+    short: 'Pancreas',
+    sub: 'ACR 2017',
+    title: 'Incidental Pancreatic Cyst',
+    guide: 'ACR Incidental Findings White Paper (Megibow et al., JACR 2017)',
+    cite: 'ACR Incidental Findings Committee white paper (Megibow et al., JACR 2017)',
+    keywords: 'pancreas pancreatic cyst ipmn mcn mpd main duct mural nodule mrcp eus',
+    links: [
+      { label: 'ACR Pancreatic Cyst White Paper (JACR 2017 DOI)', url: 'https://doi.org/10.1016/j.jacr.2017.03.010' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'age', label: 'Patient Age', opts: [['lt65','<65 years'],['65to79','65–79 years'],['ge80','≥80 years']] },
+      { k: 'size', label: 'Cyst Size', opts: [['lt15','<1.5 cm'],['15to25','1.5–2.5 cm'],['gt25','>2.5 cm']] },
+      { k: 'feat', label: 'MPD Communication / Features', opts: [
+        ['none','No worrisome features (no/indeterminate MPD comm.)'],
+        ['mpd','MPD communication (BD-IPMN), no worrisome features'],
+        ['worry','Worrisome or high-risk features (MPD ≥7 mm, mural nodule, jaundice)']
+      ]}
+    ],
+    eval(v){
+      if(v.feat === 'worry'){
+        return { cat:'refer', badge:'EUS/FNA & GI/Surgery Referral', rec:'Prompt EUS/FNA and GI/surgical consultation.', note:'High-risk/worrisome features include MPD ≥7–10 mm, enhancing mural nodule, thickened enhancing wall, obstructive jaundice, or abrupt MPD caliber change. Individualize if age ≥80 or non-surgical.' };
+      }
+      if(v.age === 'ge80'){
+        return v.size === 'gt25'
+          ? { cat:'fu', badge:'Limited Surveillance / EUS', rec:'Reimage (MRI/MRCP) every 2 years × 2 (stop if stable) OR consider EUS/FNA only if surgically fit.', note:'In patients ≥80 years with comorbidities or limited life expectancy, no further imaging workup is reasonable.' }
+          : { cat:'fu', badge:'q2yr × 2 or No Workup', rec:'Reimage (MRI/MRCP) every 2 years × 2 and stop if stable (or no workup if comorbidities/limited life expectancy).', note:'ACR 2017 recommends discontinuing surveillance if stable over 4 years in patients ≥80.' };
+      }
+      if(v.size === 'lt15'){
+        return v.age === 'lt65'
+          ? { cat:'fu', badge:'MRI/MRCP Surveillance', rec:'Reimage (MRI/MRCP preferred) every 1 year × 5, then every 2 years × 2 (9 years total; stop if stable).', note:'Interval growth (≥20% or ≥5 mm) or new worrisome features warrants shorter interval or EUS/FNA.' }
+          : { cat:'fu', badge:'MRI/MRCP Surveillance', rec:'Reimage (MRI/MRCP preferred) every 2 years × 5 (10 years total; stop if stable or at age 80).', note:'MRI/MRCP is preferred over CT to assess ductal communication and internal architecture without radiation.' };
+      }
+      if(v.size === '15to25'){
+        return v.feat === 'mpd'
+          ? { cat:'fu', badge:'MRI/MRCP or EUS/FNA', rec:'Reimage (MRI/MRCP) every 1 year × 4, then every 2 years × 3 (stop at 10 yr or age 80 if stable) OR consider EUS/FNA.', note:'Confirmed branch-duct IPMN (MPD communication) without worrisome features.' }
+          : { cat:'fu', badge:'MRI/MRCP or EUS/FNA', rec:'Reimage (MRI/MRCP) every 6 months × 4, then every 1 year × 2, then every 2 years × 3 (stop at 10 yr or age 80 if stable) OR EUS/FNA.', note:'More frequent initial surveillance when MPD communication is absent or indeterminate (exclude MCN).' };
+      }
+      // >2.5 cm
+      return v.age === '65to79'
+        ? { cat:'refer', badge:'EUS/FNA & GI/Surgery', rec:'EUS/FNA and GI/surgical consultation (or MRI/MRCP every 6 months × 4 if low-risk/non-surgical).', note:'Cysts >2.5 cm (especially ≥3 cm) carry higher malignant potential.' }
+        : { cat:'refer', badge:'MRI/MRCP q6mo or EUS/FNA', rec:'Low-risk: MRI/MRCP every 6 months × 4, then q1yr × 2, then q2yr × 3 OR EUS/FNA + GI/surgical consultation.', note:'Strongly favor EUS/FNA and surgical evaluation if cyst ≥3 cm or any worrisome feature develops.' };
+    }
+  },
+  {
+    id: 'thyroid',
+    short: 'Thyroid',
+    sub: 'ACR 2015',
+    title: 'Incidental Thyroid Nodule (CT/MRI/PET)',
+    guide: 'ACR Incidental Thyroid Findings White Paper (Hoang et al., JACR 2015)',
+    cite: 'ACR Incidental Thyroid Findings Committee white paper (Hoang et al., JACR 2015)',
+    keywords: 'thyroid nodule incidental ct mri pet fdg ultrasound three tier 3 tier',
+    links: [
+      { label: 'ACR Thyroid White Paper (JACR 2015 DOI)', url: 'https://doi.org/10.1016/j.jacr.2014.09.038' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'mod', label: 'Modality', opts: [['ctmr','CT or MRI'],['pet','FDG-PET (focal avid)']] },
+      { k: 'age', label: 'Patient Age', opts: [['ge35','≥35 years'],['lt35','<35 years']] },
+      { k: 'size', label: 'Nodule Size', opts: [['lt10','<1.0 cm'],['10to14','1.0–1.4 cm'],['ge15','≥1.5 cm']] },
+      { k: 'susp', label: 'Suspicious Features', opts: [['no','None'],['yes','Local invasion or suspicious lymph nodes']] }
+    ],
+    eval(v){
+      if(v.susp === 'yes'){
+        return { cat:'workup', badge:'Thyroid Ultrasound', rec:'Dedicated thyroid ultrasound (and cervical lymph node evaluation) regardless of nodule size or age.', note:'Suspicious features include extrathyroidal invasion or abnormal cervical lymph nodes (necrosis, cystic change, calcifications, hyperenhancement).' };
+      }
+      if(v.mod === 'pet'){
+        return { cat:'workup', badge:'Thyroid US & FNA Eval', rec:'Dedicated thyroid ultrasound (and FNA consideration) for focal FDG-avid thyroid nodule.', note:'Focal FDG uptake carries ~30–35% malignancy risk; no workup needed if limited life expectancy or diffuse uptake (thyroiditis).' };
+      }
+      // CT or MRI, no suspicious features
+      if(v.age === 'lt35'){
+        return v.size === 'lt10'
+          ? { cat:'none', badge:'No Further Workup', rec:'No further imaging workup (<1.0 cm in patient <35 years without suspicious features).', note:'In patients with limited life expectancy or major comorbidities, no workup is recommended regardless of size.' }
+          : { cat:'workup', badge:'Thyroid Ultrasound', rec:'Dedicated thyroid ultrasound (≥1.0 cm in patient <35 years).', note:'Apply ACR TI-RADS on subsequent ultrasound to guide FNA or surveillance.' };
+      }
+      // Age >=35
+      return v.size === 'ge15'
+        ? { cat:'workup', badge:'Thyroid Ultrasound', rec:'Dedicated thyroid ultrasound (≥1.5 cm in patient ≥35 years).', note:'Apply ACR TI-RADS on subsequent ultrasound. Skip workup if limited life expectancy or serious comorbidities.' }
+        : { cat:'none', badge:'No Further Workup', rec:'No further imaging workup (<1.5 cm in patient ≥35 years without suspicious features).', note:'ACR 3-tier criteria avoid over-evaluation of small incidental thyroid nodules on CT/MRI.' };
+    }
+  },
+  {
+    id: 'ovarian',
+    short: 'Ovarian',
+    sub: 'ACR 2020',
+    title: 'Incidental Ovarian / Adnexal Cyst',
+    guide: 'ACR Incidental Adnexal Findings White Paper (Patel et al., JACR 2020)',
+    cite: 'ACR Incidental Findings Committee white paper (Patel et al., JACR 2020)',
+    keywords: 'ovarian adnexal cyst simple hemorrhagic endometrioma dermoid teratoma premenopausal postmenopausal',
+    links: [
+      { label: 'ACR Adnexal White Paper (JACR 2020 DOI)', url: 'https://doi.org/10.1016/j.jacr.2019.10.008' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'sex', label: 'Gender / Sex', opts: [['female','Female'],['male','Male']] },
+      { k: 'meno', label: 'Menopausal Status', opts: [
+        ['pre','Premenopausal (or age <50)'],
+        ['early','Early postmenopausal (<5 years)'],
+        ['late','Late postmenopausal (≥5 years)']
+      ]},
+      { k: 'app', label: 'Cyst Appearance', opts: [
+        ['simple','Simple-appearing cyst'],
+        ['hem','Hemorrhagic cyst'],
+        ['endo','Endometrioma'],
+        ['dermoid','Dermoid (mature cystic teratoma)']
+      ]},
+      { k: 'size', label: 'Cyst Size', opts: [
+        ['le3','≤3 cm'],
+        ['3to5','>3 to ≤5 cm'],
+        ['5to7','>5 to ≤7 cm'],
+        ['7to10','>7 to <10 cm'],
+        ['ge10','≥10 cm']
+      ]}
+    ],
+    eval(v){
+      if(v.sex === 'male'){
+        return { cat:'none', badge:'N/A — Male Patient', rec:'Not applicable — the ACR incidental ovarian/adnexal cyst algorithm applies to female patients only.', note:'Select Female to evaluate premenopausal or postmenopausal adnexal findings.' };
+      }
+      if(v.size === 'ge10'){
+        return { cat:'workup', badge:'Prompt US or MRI', rec:'Prompt ultrasound or pelvic MRI to characterize and gynecology referral (all adnexal cysts ≥10 cm).', note:'Cysts ≥10 cm are difficult to fully evaluate on CT and carry higher risk of torsion or neoplasm.' };
+      }
+      if(v.app === 'simple'){
+        if(v.meno === 'pre'){
+          if(v.size === 'le3' || v.size === '3to5'){
+            return { cat:'none', badge:'No Further Imaging', rec:'No further imaging (≤5 cm simple-appearing cyst in a premenopausal woman).', note:'Functional/physiologic cysts ≤5 cm require no follow-up.' };
+          }
+          if(v.size === '5to7'){
+            return { cat:'fu', badge:'US in 6–12 Months', rec:'Ultrasound follow-up in 6–12 months (or prompt US if CT/MRI assessment was limited).', note:'If fully characterized as a simple cyst on dedicated pelvic MRI or US and ≤7 cm, no further imaging is needed.' };
+          }
+          return { cat:'fu', badge:'US in 6–12 Months', rec:'Ultrasound follow-up in 6–12 months (or prompt US if limited assessment).', note:'Simple cysts >7 cm in premenopausal women warrant follow-up even if fully characterized.' };
+        }
+        // Postmenopausal (early or late)
+        if(v.size === 'le3'){
+          return { cat:'none', badge:'No Further Imaging', rec:'No further imaging (≤3 cm simple-appearing cyst in a postmenopausal woman).', note:'Benign simple cysts ≤3 cm on CT/MRI do not require surveillance.' };
+        }
+        if(v.size === '3to5'){
+          return { cat:'fu', badge:'US in 6–12 Months', rec:'Ultrasound follow-up in 6–12 months (or prompt US if CT/MRI assessment was limited).', note:'If fully characterized as a simple cyst ≤5 cm on dedicated pelvic MRI or US, no further imaging is needed.' };
+        }
+        return { cat:'fu', badge:'US in 6–12 Months', rec:'Ultrasound follow-up in 6–12 months (prompt US if limited assessment; consider gynecology input if >7 cm).', note:'Postmenopausal simple cysts >5 cm require follow-up even when fully characterized.' };
+      }
+      if(v.app === 'hem'){
+        if(v.meno === 'pre'){
+          return (v.size === 'le3' || v.size === '3to5')
+            ? { cat:'none', badge:'No Further Imaging', rec:'No further imaging (typical hemorrhagic cyst ≤5 cm in a premenopausal woman).', note:'Physiologic hemorrhagic cysts ≤5 cm typically resolve spontaneously.' }
+            : { cat:'fu', badge:'US in 2–3 Months', rec:'Ultrasound follow-up in 2–3 months (6–12 weeks) to confirm resolution.', note:'Hemorrhagic cysts >5 cm in premenopausal women should be re-evaluated after 1–2 menstrual cycles.' };
+        }
+        if(v.meno === 'early'){
+          return (v.size === 'le3' || v.size === '3to5')
+            ? { cat:'fu', badge:'US in 2–3 Mo / Prompt US', rec:'Prompt ultrasound (or US in 2–3 months if classic) to confirm resolution and exclude neoplasm.', note:'In early postmenopause (<5 yr), occasional ovulatory hemorrhagic cysts can occur but warrant confirmation.' }
+            : { cat:'workup', badge:'Prompt US or MRI', rec:'Prompt ultrasound or pelvic MRI to characterize.', note:'Hemorrhagic-appearing cysts >5 cm in postmenopausal women require prompt characterization.' };
+        }
+        return { cat:'workup', badge:'Prompt US or MRI', rec:'Prompt ultrasound or pelvic MRI to characterize (hemorrhagic cysts should not occur in late menopause).', note:'Exclude hemorrhagic neoplasm or endometrioma in women ≥5 years postmenopausal.' };
+      }
+      // Endometrioma or Dermoid
+      const label = v.app === 'endo' ? 'Endometrioma' : 'Dermoid (mature cystic teratoma)';
+      return v.meno === 'pre'
+        ? { cat:'fu', badge:'Gynecology / Periodic US', rec: label + ': clinical management by gynecology; periodic US surveillance (e.g., annual) if not excised.', note:'Prompt US or MRI if diagnosis is uncertain on CT or if any suspicious solid enhancing mural nodule is present.' }
+        : { cat:'workup', badge:'Gynecology / US or MRI', rec: label + ' in postmenopausal patient: gynecology referral and prompt US/MRI confirmation (or annual US if confirmed benign and not excised).', note:'Postmenopausal endometriomas and dermoids carry a small risk of malignant transformation; monitor closely if not resected.' };
+    }
+  },
+  {
+    id: 'spleen',
+    short: 'Spleen',
+    sub: 'ACR 2013',
+    title: 'Incidental Splenic Mass',
+    guide: 'ACR Incidental Findings White Paper Part 3 (Heller et al., JACR 2013)',
+    cite: 'ACR Incidental Findings Committee white paper, Part 3 (Heller et al., JACR 2013)',
+    keywords: 'spleen splenic mass cyst hemangioma granuloma lymphoma metastasis',
+    links: [
+      { label: 'ACR Spleen & Nodal White Paper (JACR 2013 DOI)', url: 'https://doi.org/10.1016/j.jacr.2013.05.020' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'app', label: 'Imaging Appearance', opts: [
+        ['benign','Benign (simple cyst, hemangioma, calcified granuloma)'],
+        ['indet','Indeterminate'],
+        ['susp','Suspicious (heterogeneous, irregular, necrotic, enlarging)']
+      ]},
+      { k: 'size', label: 'Lesion Size', opts: [['lt1','<1 cm'],['ge1','≥1 cm']] },
+      { k: 'cancer', label: 'Cancer History', opts: [['no','No known cancer'],['yes','Known malignancy']] }
+    ],
+    eval(v){
+      if(v.app === 'benign'){
+        return { cat:'none', badge:'Benign — No Follow-up', rec:'Benign splenic lesion; no further follow-up.', note:'Includes simple cysts (homogeneous <20 HU, imperceptible wall), classic hemangiomas, and calcified granulomas.' };
+      }
+      if(v.app === 'susp'){
+        return { cat:'refer', badge:'Prompt MRI / PET-CT', rec:'Prompt dedicated MRI (preferred) or PET-CT; consider biopsy and hematology/oncology evaluation.', note:'Suspicious features (irregular margins, necrosis, heterogeneity, enlargement) require prompt evaluation regardless of size.' };
+      }
+      // Indeterminate
+      if(v.cancer === 'no'){
+        return v.size === 'lt1'
+          ? { cat:'none', badge:'No Follow-up', rec:'Likely benign; no further imaging follow-up (<1 cm indeterminate splenic lesion without cancer history).', note:'In low-risk patients without known malignancy, tiny (<1 cm) indeterminate splenic lesions are almost always benign.' }
+          : { cat:'workup', badge:'MRI or 6 & 12 Mo F/U', rec:'Dedicated MRI (preferred) OR follow-up CT/MRI at 6 and 12 months.', note:'Evaluate for hemangioma, littoral cell angioma, hamartoma, or occult neoplasm.' };
+      }
+      return v.size === 'lt1'
+        ? { cat:'fu', badge:'6 & 12 Mo Follow-up', rec:'Follow-up MRI or CT at 6 and 12 months (or PET-CT if clinically indicated).', note:'Patients with known malignancy warrant surveillance to confirm stability.' }
+        : { cat:'workup', badge:'MRI or PET-CT', rec:'Dedicated MRI or PET-CT (consider biopsy if solitary and management-altering).', note:'Indeterminate splenic mass ≥1 cm in a patient with known malignancy requires active characterization.' };
+    }
+  },
+  {
+    id: 'gb',
+    short: 'GB / Biliary',
+    sub: 'ACR / SRU 2022',
+    title: 'Gallbladder Polyps & Dilated CBD',
+    guide: 'SRU 2022 Gallbladder Polyps (Kamaya et al., Radiology 2022) & ACR Part 4 (Sebastian et al., JACR 2013)',
+    cite: 'SRU 2022 Consensus Recommendations (Kamaya et al., Radiology 2022) and ACR Incidental Findings White Paper Part 4 (Sebastian et al., JACR 2013)',
+    keywords: 'gallbladder polyp sru biliary common bile duct cbd dilation post cholecystectomy mrcp',
+    links: [
+      { label: 'SRU 2022 GB Polyps (Radiology DOI)', url: 'https://doi.org/10.1148/radiol.213079' },
+      { label: 'ACR GB & Biliary White Paper (JACR 2013 DOI)', url: 'https://doi.org/10.1016/j.jacr.2013.05.022' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'finding', label: 'Finding Type', opts: [
+        ['polyp_exlow','GB Polyp — Extremely Low Risk (pedunculated / thin stalk)'],
+        ['polyp_low','GB Polyp — Low Risk (sessile / thick stalk)'],
+        ['polyp_indet','GB Polyp — Indeterminate Risk (focal wall thickening ≥4 mm)'],
+        ['cbd','Dilated CBD (no obstructing lesion seen)']
+      ]},
+      { k: 'psize', label: 'Polyp Size (SRU 2022)', showIf: v => v.finding !== 'cbd', opts: [
+        ['le6','≤6 mm'],
+        ['7to9','7–9 mm'],
+        ['10to14','10–14 mm'],
+        ['ge15','≥15 mm']
+      ]},
+      { k: 'cbdstatus', label: 'Age / Cholecystectomy Status', showIf: v => v.finding === 'cbd', opts: [
+        ['le60','Age ≤60, intact gallbladder (upper limit 6 mm)'],
+        ['gt60','Age >60, intact gallbladder (+1 mm/decade)'],
+        ['postchole','Post-cholecystectomy (upper limit 10 mm)']
+      ]},
+      { k: 'cbdsize', label: 'CBD Diameter', showIf: v => v.finding === 'cbd', opts: [
+        ['within','Within expected upper limit for age/status'],
+        ['exceeds','Exceeds expected upper limit (unexplained dilation)']
+      ]}
+    ],
+    eval(v){
+      if(v.finding === 'cbd'){
+        if(v.cbdsize === 'within'){
+          return { cat:'none', badge:'Normal Variant — No F/U', rec:'No further imaging workup (CBD caliber within expected limit for age/post-cholecystectomy status) if LFTs are normal and asymptomatic.', note:'Normal CBD upper limit: ≤6 mm if age ≤60 (+1 mm per decade >60), or ≤10 mm post-cholecystectomy.' };
+        }
+        return { cat:'workup', badge:'LFTs & MRCP / EUS', rec:'Correlate with liver function tests; MRCP (preferred) or EUS to exclude choledocholithiasis, stricture, or ampullary/pancreaticobiliary mass.', note:'Per ACR Part 4 (Sebastian et al., 2013), unexplained CBD dilation beyond expected caliber warrants biliary evaluation even when asymptomatic.' };
+      }
+      // SRU 2022 GB Polyps
+      if(v.finding === 'polyp_exlow'){
+        if(v.psize === 'le6' || v.psize === '7to9'){
+          return { cat:'none', badge:'No Follow-up (SRU 2022)', rec:'No follow-up required (extremely low-risk polyp ≤9 mm).', note:'Pedunculated "ball-on-the-wall" or thin-stalk polyps ≤9 mm have negligible malignancy risk.' };
+        }
+        if(v.psize === '10to14'){
+          return { cat:'fu', badge:'US at 6, 12, 24 Mo', rec:'Ultrasound follow-up at 6, 12, and 24 months.', note:'Growth ≥4 mm within 1 year or reaching ≥15 mm warrants surgical consultation.' };
+        }
+        return { cat:'refer', badge:'Surgical Consultation', rec:'Surgical consultation for cholecystectomy (≥15 mm polyp).', note:'Applies to all gallbladder polyps ≥15 mm regardless of morphology.' };
+      }
+      if(v.finding === 'polyp_low'){
+        if(v.psize === 'le6'){
+          return { cat:'none', badge:'No Follow-up (SRU 2022)', rec:'No follow-up required (low-risk sessile/thick-stalk polyp ≤6 mm).', note:'SRU 2022 raised the no-follow-up threshold for low-risk polyps to ≤6 mm.' };
+        }
+        if(v.psize === '7to9'){
+          return { cat:'fu', badge:'US at 12 Months', rec:'Ultrasound follow-up at 12 months.', note:'If stable at 12 months, discontinue follow-up; if growth ≥4 mm/yr, refer to surgery.' };
+        }
+        if(v.psize === '10to14'){
+          return { cat:'fu', badge:'US 6/12/24/36 Mo or Surgery', rec:'Ultrasound at 6, 12, 24, and 36 months OR surgical consultation.', note:'Shared decision-making considering surgical risk and patient preference.' };
+        }
+        return { cat:'refer', badge:'Surgical Consultation', rec:'Surgical consultation for cholecystectomy (≥15 mm polyp).', note:'High risk of neoplastic polyp at ≥15 mm.' };
+      }
+      // Indeterminate risk (focal adjacent wall thickening >=4 mm)
+      if(v.psize === 'le6'){
+        return { cat:'fu', badge:'US 6/12/24/36 Mo or Surgery', rec:'Ultrasound at 6, 12, 24, and 36 months OR surgical consultation.', note:'Adjacent focal gallbladder wall thickening (≥4 mm) places the polyp in the SRU 2022 Indeterminate Risk tier.' };
+      }
+      return { cat:'refer', badge:'Surgical Consultation', rec:'Surgical consultation for cholecystectomy (indeterminate-risk polyp ≥7 mm).', note:'Consider contrast-enhanced US or MRI if diagnosis of focal adenomyomatosis vs neoplasm is uncertain.' };
+    }
+  },
+  {
+    id: 'ln',
+    short: 'Lymph Nodes',
+    sub: 'ACR 2013/18',
+    title: 'Incidental Lymph Nodes (Abdominal & Mediastinal)',
+    guide: 'ACR Mediastinal (Munden et al., JACR 2018) & Abdominal Nodal (Heller et al., JACR 2013)',
+    cite: 'ACR Incidental Findings Committee white papers (Munden et al., JACR 2018; Heller et al., JACR 2013)',
+    keywords: 'lymph node lymphadenopathy mediastinal retroperitoneal mesenteric short axis fatty hilum',
+    links: [
+      { label: 'ACR Mediastinal White Paper (JACR 2018 DOI)', url: 'https://doi.org/10.1016/j.jacr.2018.04.029' },
+      { label: 'ACR Abdominal Nodal White Paper (JACR 2013 DOI)', url: 'https://doi.org/10.1016/j.jacr.2013.05.020' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'loc', label: 'Anatomic Location', opts: [
+        ['med','Mediastinal'],
+        ['retro','Retroperitoneal'],
+        ['mes','Mesenteric']
+      ]},
+      { k: 'size', label: 'Short-Axis Size', opts: [
+        ['lt10','<1.0 cm'],
+        ['10to14','1.0–1.4 cm'],
+        ['ge15','≥1.5 cm']
+      ]},
+      { k: 'app', label: 'Nodal Appearance', opts: [
+        ['normal','Normal (oval, preserved fatty hilum)'],
+        ['abn','Abnormal or suspicious (round, lost hilum, necrotic, cluster)']
+      ]}
+    ],
+    eval(v){
+      if(v.app === 'abn'){
+        return v.size === 'lt10'
+          ? { cat:'workup', badge:'Clinical / 3-Mo CT', rec:'Clinical correlation (infection, inflammation, occult malignancy); consider 3-month CT follow-up or PET-CT if high clinical suspicion.', note:'Abnormal morphology (necrosis, hypervascularity, or cluster of ≥3 nodes) warrants attention even when short axis <1.0 cm.' }
+          : { cat:'refer', badge:'Workup / PET-CT / Biopsy', rec:'Clinical evaluation, PET-CT, or tissue sampling (EBUS/biopsy).', note:'Enlarged lymph nodes with suspicious morphology require evaluation to exclude lymphoma or metastatic disease.' };
+      }
+      // Normal architecture (oval, fatty hilum)
+      if(v.loc === 'med'){
+        if(v.size === 'lt10' || v.size === '10to14'){
+          return { cat:'none', badge:'No Routine Follow-up', rec:'No routine follow-up (isolated normal-appearing mediastinal lymph node <1.5 cm short axis without known malignancy).', note:'Per Munden et al. (ACR 2018), <15 mm short axis is the threshold for isolated incidental mediastinal nodes without suspicious features.' };
+        }
+        return { cat:'fu', badge:'Clinical Eval / 3–6 Mo CT', rec:'Clinical evaluation for benign causes (CHF, infection, ILD, sarcoidosis); if unexplained, CT chest in 3–6 months (or PET-CT/EBUS if persistent/enlarging).', note:'Isolated mediastinal node ≥1.5 cm short axis without an obvious benign explanation warrants follow-up.' };
+      }
+      // Retroperitoneal or Mesenteric, normal architecture
+      if(v.size === 'lt10'){
+        return { cat:'none', badge:'No Follow-up', rec:'Normal-sized abdominal lymph node (<1.0 cm short axis); no further follow-up.', note:'Oval nodes <1.0 cm with preserved fatty hilum are physiologic.' };
+      }
+      if(v.size === '10to14'){
+        return { cat:'fu', badge:'Clinical Eval / Optional CT', rec:'Clinical correlation for reactive/inflammatory etiology; if unexplained or persistent, consider 3–6 month follow-up CT.', note:'Per Heller et al. (ACR 2013), 1.0–1.4 cm retroperitoneal/mesenteric nodes with benign architecture are frequently reactive.' };
+      }
+      return { cat:'refer', badge:'Clinical Workup / Biopsy', rec:'Clinical evaluation (CBC, LDH, infection/malignancy screen), PET-CT, or biopsy (or 3-month CT if low suspicion).', note:'Abdominal lymph nodes ≥1.5 cm short axis without a clear benign cause require workup to exclude lymphoma, neuroendocrine tumor, or metastasis.' };
+    }
+  },
+  {
+    id: 'pituitary',
+    short: 'Pituitary / Pineal',
+    sub: 'ACR 2018/25',
+    title: 'Pituitary & Pineal Incidentalomas',
+    guide: 'ACR Pituitary (Hoang et al., JACR 2018) & ACR Pineal Cyst (JACR 2025)',
+    cite: 'ACR Incidental Findings Committee white papers (Hoang et al., JACR 2018; ACR Pineal Cyst Committee, JACR 2025)',
+    keywords: 'pituitary microadenoma macroadenoma sellar optic chiasm pineal cyst brain mri ct',
+    links: [
+      { label: 'ACR Pituitary White Paper (JACR 2018 DOI)', url: 'https://doi.org/10.1016/j.jacr.2018.03.037' },
+      { label: 'ACR Pineal Cyst White Paper (JACR 2025 DOI)', url: 'https://doi.org/10.1016/j.jacr.2025.09.006' },
+      { label: 'ACR Incidental Findings Hub', url: ACR_HUB }
+    ],
+    fields: [
+      { k: 'type', label: 'Lesion Type', opts: [
+        ['pit_mri','Pituitary incidentaloma (on MRI)'],
+        ['pit_ct','Pituitary incidentaloma (on CT or FDG-PET)'],
+        ['pineal','Pineal cyst (simple, typical)']
+      ]},
+      { k: 'size', label: 'Lesion Size', opts: [
+        ['lt5','<5 mm'],
+        ['5to9','5–9 mm'],
+        ['ge10','≥10 mm']
+      ]},
+      { k: 'symp', label: 'Symptoms / Mass Effect', opts: [
+        ['no','No (asymptomatic, no chiasm/tectal compression)'],
+        ['yes','Yes (visual/endocrine symptoms, chiasm contact, or hydrocephalus)']
+      ]}
+    ],
+    eval(v){
+      if(v.symp === 'yes'){
+        return v.type === 'pineal'
+          ? { cat:'refer', badge:'MRI & Neurosurgery Referral', rec:'Dedicated contrast-enhanced brain MRI and neurosurgery referral (symptomatic pineal cyst, tectal compression, or hydrocephalus).', note:'Evaluate for Parinaud syndrome or aqueductal stenosis.' }
+          : { cat:'refer', badge:'Urgent Endo + Neurosurgery', rec:'Dedicated pituitary MRI, formal visual field testing, and urgent endocrinology + neurosurgery referral.', note:'Optic chiasm contact/compression or clinical hormonal excess requires prompt specialist management.' };
+      }
+      if(v.type === 'pit_ct'){
+        return { cat:'workup', badge:'Dedicated Pituitary MRI', rec:'Dedicated pituitary-protocol MRI (with and without IV contrast) and clinical/endocrine correlation.', note:'Incidental pituitary lesions on CT or focal FDG-PET uptake require MRI for definitive characterization.' };
+      }
+      if(v.type === 'pit_mri'){
+        if(v.size === 'lt5'){
+          return { cat:'none', badge:'No Follow-up Imaging', rec:'No follow-up imaging required (<5 mm asymptomatic pituitary microadenoma/incidentaloma on MRI).', note:'Endocrinology referral only if clinical suspicion of hormonal hypersecretion.' };
+        }
+        if(v.size === '5to9'){
+          return { cat:'fu', badge:'MRI in 1–2 Years', rec:'Clinical/endocrine evaluation and repeat pituitary MRI in 1–2 years (if stable, discontinue).', note:'Nonfunctioning microadenomas 5–9 mm have low risk of significant enlargement.' };
+        }
+        return { cat:'refer', badge:'Endocrinology & 6-Mo MRI', rec:'Endocrinology referral (biochemical screening), visual field testing if near chiasm, and repeat pituitary MRI in 6 months.', note:'Macroadenomas (≥10 mm) require hormonal axis testing (prolactin, IGF-1, cortisol/ACTH, TSH/free T4, LH/FSH) and surveillance.' };
+      }
+      // Simple typical pineal cyst, asymptomatic
+      if(v.size === 'lt5' || v.size === '5to9'){
+        return { cat:'none', badge:'Benign — No Follow-up', rec:'Benign incidental pineal cyst (<10 mm, simple, asymptomatic); no follow-up imaging required.', note:'Simple pineal cysts without solid enhancing nodularity or hydrocephalus are benign.' };
+      }
+      return { cat:'none', badge:'Benign Adult / Consider 12-Mo if Atypical', rec:'Typical simple pineal cyst ≥10 mm in an asymptomatic adult without hydrocephalus or mass effect: no routine follow-up required.', note:'If atypical features (thick wall >2 mm, solid enhancing nodule) or pediatric/adolescent patient, consider dedicated MRI follow-up in 12 months.' };
+    }
+  }
+];
+
+function evaluateFollowup(organId, vals){
+  const org = FU_ORGANS.find(o => o.id === organId);
+  if(!org) return null;
+  const v = Object.assign({}, vals);
+  org.fields.forEach(f => { if(v[f.k] === undefined) v[f.k] = f.opts[0][0]; });
+  const res = org.eval(v);
+  const reportText = 'Per ' + org.cite + ': ' + res.rec;
+  return Object.assign({ organId: org.id, organTitle: org.title, reportText: reportText }, res);
+}
+
+const fuApi = { FU_ORGANS, evaluateFollowup };
+if(typeof module !== 'undefined' && module.exports){ module.exports = fuApi; }
+if(typeof document === 'undefined') return;
+
+window.__fuApi = fuApi;
+
+let activeId = FU_ORGANS[0].id;
+const state = {};
+FU_ORGANS.forEach(o => {
+  state[o.id] = {};
+  o.fields.forEach(f => { state[o.id][f.k] = f.opts[0][0]; });
+});
+
+const grid = document.getElementById('fuGrid');
+const titleEl = document.getElementById('fuTitle');
+const subEl = document.getElementById('fuSub');
+const formEl = document.getElementById('fuForm');
+const badgeEl = document.getElementById('fuBadge');
+const recEl = document.getElementById('fuRec');
+const noteEl = document.getElementById('fuNote');
+const linksEl = document.getElementById('fuLinks');
+const copyBtn = document.getElementById('fuCopy');
+const resetBtn = document.getElementById('fuReset');
+let lastReport = '';
+
+function renderGrid(){
+  grid.innerHTML = '';
+  FU_ORGANS.forEach(o => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fu-btn';
+    b.dataset.fu = o.id;
+    b.setAttribute('aria-pressed', o.id === activeId ? 'true' : 'false');
+    b.innerHTML = '<b>' + o.short + '</b><span>' + o.sub + '</span>';
+    b.onclick = () => selectFu(o.id);
+    grid.appendChild(b);
+  });
+  const hub = document.createElement('a');
+  hub.className = 'fu-btn fu-hub';
+  hub.href = ACR_HUB;
+  hub.target = '_blank';
+  hub.rel = 'noopener';
+  hub.innerHTML = '<b>ACR Hub ↗</b><span>All White Papers</span>';
+  grid.appendChild(hub);
+}
+
+function renderAnswer(){
+  const res = evaluateFollowup(activeId, state[activeId]);
+  if(!res) return;
+  badgeEl.className = 'fu-badge ' + res.cat;
+  badgeEl.textContent = res.badge;
+  recEl.textContent = res.rec;
+  noteEl.textContent = res.note;
+  lastReport = res.reportText;
+}
+
+function renderForm(){
+  const org = FU_ORGANS.find(o => o.id === activeId);
+  if(!org) return;
+  titleEl.textContent = org.title;
+  subEl.textContent = org.guide;
+  formEl.innerHTML = '';
+  const vals = state[org.id];
+  org.fields.forEach(f => {
+    if(f.showIf && !f.showIf(vals)) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'fu-field';
+    const id = 'fu-sel-' + org.id + '-' + f.k;
+    const lbl = document.createElement('label');
+    lbl.setAttribute('for', id);
+    lbl.textContent = f.label;
+    const sel = document.createElement('select');
+    sel.id = id;
+    f.opts.forEach(([val, txt]) => {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = txt;
+      if(vals[f.k] === val) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', () => {
+      vals[f.k] = sel.value;
+      if(org.fields.some(x => x.showIf)) renderForm();
+      else renderAnswer();
+    });
+    wrap.appendChild(lbl);
+    wrap.appendChild(sel);
+    formEl.appendChild(wrap);
+  });
+  linksEl.innerHTML = '';
+  org.links.forEach(l => {
+    const a = document.createElement('a');
+    a.className = 'fu-link';
+    a.href = l.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = l.label + ' ↗';
+    linksEl.appendChild(a);
+  });
+  renderAnswer();
+  if(window.__placeFuStar) window.__placeFuStar(org.id);
+}
+
+function selectFu(id){
+  if(!FU_ORGANS.some(o => o.id === id)) return;
+  activeId = id;
+  grid.querySelectorAll('.fu-btn[data-fu]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fu === id ? 'true' : 'false'));
+  renderForm();
+}
+window.selectFu = selectFu;
+
+copyBtn.addEventListener('click', () => {
+  if(!lastReport) return;
+  if(window.__copyText) window.__copyText(lastReport, copyBtn);
+  else if(navigator.clipboard) navigator.clipboard.writeText(lastReport);
+});
+resetBtn.addEventListener('click', () => {
+  const org = FU_ORGANS.find(o => o.id === activeId);
+  if(!org) return;
+  org.fields.forEach(f => { state[org.id][f.k] = f.opts[0][0]; });
+  renderForm();
+});
+
+renderGrid();
+renderForm();
+})();
+</script>
 <script id="ux14js">
 (function(){
 /* ---------- pure clinical logic (unit-tested in node) ---------- */
@@ -706,7 +1546,8 @@ function copyText(txt, btn){
 }
 
 /* ---------- tag existing items ---------- */
-const panelName = {res:'Resources', charts:'Charts', calc:'Calculators', heart:'Heart', rads:'ACR RADS'};
+window.__copyText = copyText;
+const panelName = {res:'Resources', rads:'ACR RADS', followup:'Followup', charts:'Charts', calc:'Calculators', heart:'Heart'};
 document.querySelectorAll('#charts .tile').forEach(t=>{
   const n=t.querySelector('b').textContent;
   if(/AAST/.test(n)) t.dataset.cat='trauma';
@@ -747,6 +1588,11 @@ document.querySelectorAll('#rads .wnode').forEach(b=>{
   const i=+b.dataset.i, n=b.querySelector('b').textContent.trim();
   items.push({id:'rads-'+slug(n), label:n, panel:'rads', el:b, kind:'rads', radsIndex:i, text:n+' '+b.textContent+' ACR RADS'});
 });
+if(window.__fuApi){
+  window.__fuApi.FU_ORGANS.forEach(o=>{
+    items.push({id:'fu-'+o.id, label:o.title, panel:'followup', el:document.getElementById('fuCard'), kind:'followup', fuId:o.id, text:o.title+' '+o.short+' '+o.guide+' '+o.keywords+' followup manager acr white paper'});
+  });
+}
 
 function starBtn(id){
   const b=document.createElement('button'); b.type='button'; b.className='favstar'; b.dataset.fav=id;
@@ -755,7 +1601,7 @@ function starBtn(id){
   return b;
 }
 items.forEach(it=>{
-  if(it.kind==='rads' || it.noStar) return;
+  if(it.kind==='rads' || it.kind==='followup' || it.noStar) return;
   const s=starBtn(it.id);
   if(it.kind==='card'){ it.el.querySelector('summary').appendChild(s); }
   else { it.el.appendChild(s); }
@@ -771,6 +1617,12 @@ function placeRadsStar(){
   syncStars();
 }
 document.querySelectorAll('#rads .wnode').forEach(b=>b.addEventListener('click', ()=>setTimeout(placeRadsStar,0)));
+function placeFuStar(orgId){
+  const w=document.getElementById('fuStarWrap'); if(!w) return;
+  w.innerHTML=''; w.appendChild(starBtn('fu-'+orgId));
+  syncStars();
+}
+window.__placeFuStar = placeFuStar;
 
 function syncStars(){
   document.querySelectorAll('.favstar').forEach(s=>{ const on=favs.includes(s.dataset.fav); s.setAttribute('aria-pressed', on); s.textContent = on ? '\u2605' : '\u2606'; s.title = on ? 'Unpin from favorites' : 'Pin to favorites'; });
@@ -799,6 +1651,7 @@ function goTo(id){
   let target=it.el;
   if(it.kind==='card'){ it.el.open=true; }
   if(it.kind==='rads'){ showRads(it.radsIndex); placeRadsStar(); target=document.getElementById('wheel'); }
+  if(it.kind==='followup'){ if(window.selectFu) window.selectFu(it.fuId); target=document.getElementById('fuCard'); }
   setTimeout(()=>{ target.scrollIntoView({behavior:'smooth', block: it.kind==='rads' ? 'center' : 'start'}); flash(it.kind==='rads' ? it.el : target); }, 30);
   const q=document.getElementById('q'); q.value=''; renderSearch('');
 }
@@ -934,7 +1787,7 @@ $('#flClear').onclick=()=>{ flState.type=flState.num=flState.size=flState.risk=f
 
 /* ---------- init ---------- */
 flLayout(); flUpdate(); trUpdate();
-placeRadsStar(); renderFavs(); syncStars();
+placeRadsStar(); if(window.__fuApi) placeFuStar(window.__fuApi.FU_ORGANS[0].id); renderFavs(); syncStars();
 })();
 </script>
 </body></html>
