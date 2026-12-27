@@ -229,61 +229,168 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
   .fu-rec{font-size:16px}
 }
 </style>
+<style id="wheel5">
+/* RB-7: five tabs, one shared radial wheel pattern */
+.panel > h2.sec{margin:2px 0 6px;text-align:center}
+.wheel.dyn .wnode{width:21%;height:15%}
+.wheel.n11 .wnode{width:17.2%;height:12.8%;border-radius:11px}
+.wheel.n11 .wnode b{font-size:clamp(10px,2.9vw,14px)}
+.wheel.dyn .wnode b,.wheel.dyn .wnode span{line-height:1.05}
+.wheel.dyn .wnode b.lng{font-size:clamp(8.5px,2.45vw,11.5px);letter-spacing:-0.2px}
+.wheel.n12 .wnode{width:19.2%;height:13.4%;border-radius:11px}
+.wheel.dyn .wnode b{white-space:normal;text-align:center}
+.wheel.n12 .wnode b{font-size:clamp(10px,3vw,14px)}
+.wheel.n12 .wnode span{font-size:clamp(8.5px,2.4vw,11.5px)}
+.wheel.dyn .hub b{line-height:1.05;padding:0 4px}
+.wstage{margin-top:14px}
+.wgroup{display:none}
+.wgroup.on{display:block}
+.wgroup .cards{grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto}
+.wgroup .grid.lgrid{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}
+.wgroup details.card > summary.chartbtn{cursor:default}
+#followup .fu-card{max-width:760px;margin:14px auto 0}
+@media (max-width:760px){.wstage{margin-top:10px}#followup .fu-card{margin-top:10px}}
+</style>
 </head><body>
 <header><div class="bar"><h1>Radiology Hub</h1>
 <nav class="tabs" role="tablist">
-<button class="tab" role="tab" aria-selected="true" data-p="res">Resources</button>
-<button class="tab" role="tab" aria-selected="false" data-p="rads">ACR RADS</button>
+<button class="tab" role="tab" aria-selected="true" data-p="rads">ACR RADS</button>
 <button class="tab" role="tab" aria-selected="false" data-p="followup">Followup</button>
-<button class="tab" role="tab" aria-selected="false" data-p="charts">Charts</button>
-<button class="tab" role="tab" aria-selected="false" data-p="calc">Calculators</button>
-<button class="tab" role="tab" aria-selected="false" data-p="heart">Heart</button>
+<button class="tab" role="tab" aria-selected="false" data-p="tools">Tools</button>
+<button class="tab" role="tab" aria-selected="false" data-p="heart">Cardio</button>
+<button class="tab" role="tab" aria-selected="false" data-p="links">Links</button>
 </nav></div></header>
 <main>
 <input id="q" type="search" autocomplete="off" placeholder="Search the hub: RADS, charts, calculators…">
 <div id="qres" aria-live="polite"></div>
 <div id="favwrap"><span class="favlbl">&#9733; Favorites</span><div id="favs" aria-label="Favorites"></div></div>
-<section class="panel on" id="res"><h2 class="sec">Resources</h2><div class="grid">
-<a href="https://pubs.rsna.org/journal/radiographics" target="_blank"><b>RadioGraphics</b><p>RSNA education journal</p></a>
-<a href="https://my.statdx.com" target="_blank"><b>STATdx</b><p>Differentials and diagnoses</p></a>
-<a href="https://radiopaedia.org" target="_blank"><b>Radiopaedia</b><p>Articles and cases</p></a>
-<a href="https://radiologyassistant.nl" target="_blank"><b>Radiology Assistant</b><p>Teaching reviews</p></a>
-</div></section>
-<section class="panel" id="charts"><h2 class="sec">Reporting charts &amp; guidelines</h2><div id="fpills" role="group" aria-label="Chart categories"><button type="button" class="fpill" data-cat="all" aria-pressed="true">All</button><button type="button" class="fpill" data-cat="incidentalomas" aria-pressed="false">Incidentalomas</button><button type="button" class="fpill" data-cat="trauma" aria-pressed="false">Trauma &amp; Grading</button><button type="button" class="fpill" data-cat="measurements" aria-pressed="false">Measurements</button><button type="button" class="fpill" data-cat="oncology" aria-pressed="false">Oncology &amp; Bone</button></div><div class="grid">
-
-
-
-
-
-
-
-<div class="tile"><a href="https://journals.lww.com/jtrauma/abstract/2025/03000/kidney_organ_injury_scaling__2025_update.15.aspx" target="_blank"><b>AAST Kidney Injury Scale 2025</b><p>Renal trauma OIS 2025 update (J Trauma)</p></a><a class="src" href="https://doi.org/10.1097/TA.0000000000004509" target="_blank">Source: Keihani et al., J Trauma Acute Care Surg 2025;98(3):448</a></div>
-
-
-
+<section class="panel" id="tools"><h2 class="sec">Common Tools</h2>
+<div class="wheel dyn n12" id="toolsWheel" role="group" aria-label="Common Tools">
+<button type="button" class="wnode" aria-pressed="true" data-n="0" data-g="ellipsoid"><b>Ellipsoid</b><span>Volume</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="1" data-g="adrenal"><b>Adrenal</b><span>CT &amp; MRI</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="2" data-g="tirads"><b>TI-RADS</b><span>Calculator</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="3" data-g="fleischner"><b>Fleischner</b><span>Nodule Picker</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="4" data-g="dexa"><b>DEXA &amp; QCT</b><span>Bone Density</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="5" data-g="afi"><b>AFI / OB</b><span>Amniotic<br>Fluid</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="6" data-g="markers"><b>Tumor</b><span>Markers</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="7" data-g="abdnorms"><b>Abdomen</b><span>Norms</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="8" data-g="trauma"><b>AAST</b><span>Trauma</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="9" data-g="neuro"><b>Neuro</b><span>ASPECTS</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="10" data-g="density"><b>Breast</b><span>Density</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="11" data-g="incidental"><b>Incidental</b><span>Ref. Charts</span></button>
+<div class="hub" aria-live="polite"><small>Common Tools</small><b>Ellipsoid</b><span>Volume</span></div>
+</div>
+<div class="wstage" id="toolsStage">
+<div class="wgroup on" data-g="ellipsoid" data-wheel="tools">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">Ellipsoid Volume</summary>
+<p style="font-size:13px;opacity:.8">V = L &times; W &times; H &times; &pi;/6 (&asymp; 0.52)</p>
+<input id="eL" type="number" step="any" placeholder="Length (cm)" oninput="ev()">
+<input id="eW" type="number" step="any" placeholder="Width (cm)" oninput="ev()">
+<input id="eH" type="number" step="any" placeholder="Height (cm)" oninput="ev()">
+<p id="eR" style="font-size:22px;font-weight:bold">&mdash;</p>
+<a class="src" href="https://radiopaedia.org/articles/ellipsoid-volume-formula" target="_blank">Source: ellipsoid volume formula (Radiopaedia)</a>
+</details>
+</div>
+</div>
+<div class="wgroup" data-g="adrenal" data-wheel="tools">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">Adrenal Washout (Absolute &amp; Relative)</summary>
+<p style="font-size:13px;opacity:.8">APW = (Enhanced &minus; Delayed) / (Enhanced &minus; Unenhanced) &times; 100<br>RPW = (Enhanced &minus; Delayed) / Enhanced &times; 100<br>ACR protocol: unenhanced, 60&ndash;90 s enhanced, 15 min delayed.</p>
+<input id="awU" type="number" step="any" placeholder="Unenhanced (HU)" oninput="aw()">
+<input id="awE" type="number" step="any" placeholder="Enhanced, portal venous ~60&ndash;75 s (HU)" oninput="aw()">
+<input id="awD" type="number" step="any" placeholder="Delayed, 15 min (HU)" oninput="aw()">
+<p id="awR" style="font-size:22px;font-weight:bold">&mdash;</p>
+<p id="awI" style="font-size:13px;opacity:.9"></p>
+<p style="font-size:13px;opacity:.8">APW &ge;60% and RPW &ge;40% are consistent with adenoma. Unenhanced &le;10 HU is consistent with a lipid-rich adenoma (washout not required). Hypervascular metastases (e.g. RCC, HCC) and pheochromocytoma can mimic adenoma washout.</p>
+<a class="src" href="https://doi.org/10.1016/j.jacr.2017.05.001" target="_blank">Source: Mayo-Smith et al., ACR incidental adrenal mass white paper, JACR 2017</a>
+<a class="src" href="https://radiopaedia.org/articles/adrenal-washout" target="_blank">Source: Adrenal washout (Radiopaedia)</a>
+</details>
+<details class="card" open><summary class="chartbtn">Adrenal MRI Chemical Shift (SII &amp; ASR)</summary>
+<p style="font-size:13px;opacity:.8">SII = (Adrenal IP &minus; Adrenal OP) / Adrenal IP &times; 100<br>ASR = (Adrenal OP / Spleen OP) / (Adrenal IP / Spleen IP)<br>Spleen values are optional; SII is calculated from the adrenal values alone.</p>
+<input id="csAIP" type="number" step="any" placeholder="Adrenal in-phase SI" oninput="cs()">
+<input id="csAOP" type="number" step="any" placeholder="Adrenal opposed-phase SI" oninput="cs()">
+<input id="csSIP" type="number" step="any" placeholder="Spleen in-phase SI (optional)" oninput="cs()">
+<input id="csSOP" type="number" step="any" placeholder="Spleen opposed-phase SI (optional)" oninput="cs()">
+<p id="csR" style="font-size:22px;font-weight:bold">&mdash;</p>
+<p id="csI" style="font-size:13px;opacity:.9"></p>
+<p style="font-size:13px;opacity:.8">SII &gt;16.5% or ASR &lt;0.71 indicates a lipid-rich adenoma. These thresholds were established at 1.5 T; optimal SII thresholds at 3 T differ (reported lower), so do not apply them unchanged at 3 T. A result below the SII threshold does not exclude a lipid-poor adenoma. ASR is unreliable if the spleen signal is abnormal, as with iron overload. Adrenocortical carcinoma, pheochromocytoma, and metastases from clear cell renal cell carcinoma or hepatocellular carcinoma can occasionally contain intracellular lipid and lose signal on opposed-phase images.</p>
+<a class="src" href="https://doi.org/10.2214/ajr.180.6.1801649" target="_blank">Source: Fujiyoshi et al., AJR 2003 (SII formula; adenoma cutoff 11.2&ndash;16.5%)</a>
+<a class="src" href="https://doi.org/10.2214/ajr.183.1.1830215" target="_blank">Source: Israel et al., AJR 2004 (SII &gt;16.5%, adrenal-to-spleen ratio &lt;0.71)</a>
+<a class="src" href="https://doi.org/10.1016/j.jacr.2017.05.001" target="_blank">Source: Mayo-Smith et al., ACR incidental adrenal mass white paper, JACR 2017</a>
+<a class="src" href="https://doi.org/10.2214/AJR.14.12941" target="_blank">Source: Ream et al., AJR 2015 (1.5 T vs 3 T thresholds)</a>
+<a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11899669/" target="_blank">Source: Grazzini et al., Cancers 2025 (SII &gt;16.5%, ASR &lt;0.71; lipid-containing malignancies)</a>
+</details>
+</div>
+</div>
+<div class="wgroup" data-g="tirads" data-wheel="tools">
+<div class="cards">
+<details class="card" open id="tiradsCard"><summary class="chartbtn">ACR TI-RADS 2017 Calculator</summary>
+<p style="font-size:13px;opacity:.8">Choose one feature in each category; for echogenic foci choose all that apply. Size is the largest dimension.</p>
+<div class="optgrp"><div class="optlbl">1. Composition</div><div class="opts" data-g="comp">
+<button type="button" class="opt" data-v="0" aria-pressed="false">Cystic or almost completely cystic<small>0</small></button>
+<button type="button" class="opt" data-v="0s" aria-pressed="false">Spongiform<small>0</small></button>
+<button type="button" class="opt" data-v="1" aria-pressed="false">Mixed cystic and solid<small>1</small></button>
+<button type="button" class="opt" data-v="2" aria-pressed="false">Solid or almost completely solid<small>2</small></button></div></div>
+<div class="optgrp"><div class="optlbl">2. Echogenicity</div><div class="opts" data-g="echo">
+<button type="button" class="opt" data-v="0" aria-pressed="false">Anechoic<small>0</small></button>
+<button type="button" class="opt" data-v="1" aria-pressed="false">Hyperechoic or isoechoic<small>1</small></button>
+<button type="button" class="opt" data-v="2" aria-pressed="false">Hypoechoic<small>2</small></button>
+<button type="button" class="opt" data-v="3" aria-pressed="false">Very hypoechoic<small>3</small></button></div></div>
+<div class="optgrp"><div class="optlbl">3. Shape</div><div class="opts" data-g="shape">
+<button type="button" class="opt" data-v="0" aria-pressed="false">Wider-than-tall<small>0</small></button>
+<button type="button" class="opt" data-v="3" aria-pressed="false">Taller-than-wide<small>3</small></button></div></div>
+<div class="optgrp"><div class="optlbl">4. Margin <span style="font-weight:400;color:var(--mute)">(if more than one, the most suspicious)</span></div><div class="opts" data-g="margin">
+<button type="button" class="opt" data-v="0" aria-pressed="false">Smooth<small>0</small></button>
+<button type="button" class="opt" data-v="0" aria-pressed="false">Ill-defined<small>0</small></button>
+<button type="button" class="opt" data-v="2" aria-pressed="false">Lobulated or irregular<small>2</small></button>
+<button type="button" class="opt" data-v="3" aria-pressed="false">Extra-thyroidal extension<small>3</small></button></div></div>
+<div class="optgrp"><div class="optlbl">5. Echogenic foci <span style="font-weight:400;color:var(--mute)">(choose all that apply)</span></div><div class="opts" data-g="foci">
+<button type="button" class="opt" data-v="0" aria-pressed="false">None or large comet-tail artifacts<small>0</small></button>
+<button type="button" class="opt" data-v="1" aria-pressed="false">Macrocalcifications<small>1</small></button>
+<button type="button" class="opt" data-v="2" aria-pressed="false">Peripheral (rim) calcifications<small>2</small></button>
+<button type="button" class="opt" data-v="3" aria-pressed="false">Punctate echogenic foci<small>3</small></button></div></div>
+<input id="trSize" class="inl" type="number" step="any" min="0" inputmode="decimal" placeholder="Largest dimension (cm), optional">
+<div class="toolout" aria-live="polite"><p class="big" id="trBig">&mdash;</p><p class="rec" id="trRec">Select the nodule features.</p><p class="sub2" id="trSub"></p></div>
+<div class="actrow"><button type="button" class="copybtn" id="trCopy">Copy for report</button><button type="button" class="clrbtn" id="trClear">Clear</button></div>
+<p style="font-size:13px;opacity:.8">If composition cannot be determined, score as solid (2); if echogenicity cannot be determined, score as isoechoic (1); if margin cannot be determined, score as ill-defined (0). Spongiform nodules: do not add points for other categories. Nodules with definite extra-thyroidal extension should be considered malignant until proven otherwise. TR5 nodules 5&ndash;9 mm: see the ACR discussion of papillary microcarcinomas. ACR TI-RADS does not address previously biopsied nodules.</p>
+<a class="src" href="https://doi.org/10.1016/j.jacr.2017.01.046" target="_blank" rel="noopener">Source: Tessler et al., ACR TI-RADS white paper, JACR 2017;14:587</a>
+<a class="src" href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/TI-RADS/TI-RADS-Assessment-Categories-Alternative-chart.pdf" target="_blank" rel="noopener">Source: ACR TI-RADS assessment categories chart (PDF)</a>
+</details>
+</div>
+</div>
+<div class="wgroup" data-g="fleischner" data-wheel="tools">
+<div class="cards">
+<details class="card" open id="fleischCard"><summary class="chartbtn">Fleischner 2017 Nodule Picker</summary>
+<p style="font-size:13px;opacity:.8">Incidental pulmonary nodules in adults. Size = average of long and short axes, rounded to the nearest mm.</p>
+<div class="optgrp"><div class="optlbl">1. Nodule type</div><div class="opts" data-f="type">
+<button type="button" class="opt" data-v="solid" aria-pressed="false">Solid</button>
+<button type="button" class="opt" data-v="ggn" aria-pressed="false">Ground-glass</button>
+<button type="button" class="opt" data-v="ps" aria-pressed="false">Part-solid</button></div></div>
+<div class="optgrp"><div class="optlbl">2. Number</div><div class="opts" data-f="num">
+<button type="button" class="opt" data-v="single" aria-pressed="false">Single</button>
+<button type="button" class="opt" data-v="multiple" aria-pressed="false">Multiple</button></div></div>
+<div class="optgrp"><div class="optlbl">3. Size</div><div class="opts" data-f="size">
+<button type="button" class="opt" data-v="lt6" aria-pressed="false">&lt;6 mm</button>
+<button type="button" class="opt" data-v="mid" aria-pressed="false" id="flMid">6&ndash;8 mm</button>
+<button type="button" class="opt" data-v="gt8" aria-pressed="false" id="flHi">&gt;8 mm</button></div></div>
+<div class="optgrp" id="flRiskGrp"><div class="optlbl">4. Risk <span style="font-weight:400;color:var(--mute)">(solid nodules)</span></div><div class="opts" data-f="risk">
+<button type="button" class="opt" data-v="low" aria-pressed="false">Low risk</button>
+<button type="button" class="opt" data-v="high" aria-pressed="false">High risk</button></div></div>
+<div class="optgrp" id="flSolidGrp" style="display:none"><div class="optlbl">4. Solid component <span style="font-weight:400;color:var(--mute)">(part-solid, optional)</span></div><div class="opts" data-f="sc">
+<button type="button" class="opt" data-v="lt6" aria-pressed="false">&lt;6 mm</button>
+<button type="button" class="opt" data-v="ge6" aria-pressed="false">&ge;6 mm</button></div></div>
+<div class="toolout" aria-live="polite"><p class="big" id="flBig">&mdash;</p><p class="rec" id="flRec">Select nodule type, number, and size.</p><p class="sub2" id="flSub"></p></div>
+<div class="actrow"><button type="button" class="copybtn" id="flCopy">Copy for report</button><button type="button" class="clrbtn" id="flClear">Clear</button></div>
+<p style="font-size:13px;opacity:.8">These guidelines do not apply to lung cancer screening, patients younger than 35 years, immunocompromised patients, or patients with known primary cancer. Multiple nodules: use the most suspicious nodule as the guide to management. Solid nodules &lt;6 mm in high-risk patients with suspicious morphology and/or upper lobe location may warrant 12-month follow-up. Suspicious ground-glass nodules &lt;6 mm: consider follow-up at 2 and 4 years. Typical perifissural or juxtapleural nodules with intrapulmonary lymph node morphology do not need follow-up.</p>
+<a class="src" href="https://doi.org/10.1148/radiol.2017161659" target="_blank" rel="noopener">Source: MacMahon et al., Fleischner Society 2017, Radiology 2017;284:228</a>
+</details>
 <div class="tile"><a href="https://doi.org/10.1148/radiol.2017161659" target="_blank"><b>Fleischner 2017</b><p>Incidental pulmonary nodule guidelines – Radiology (Table 1)</p></a><a class="src" href="https://doi.org/10.1148/radiol.2017161659" target="_blank">Source: MacMahon et al., Radiology 2017;284:228</a></div>
-<div class="tile"><a href="https://radiologyassistant.nl/head-neck/cervical-node-mapping/cervical-node-map" target="_blank"><b>Cervical Node Levels</b><p>Radiology Assistant illustrated neck node map (levels I–X)</p></a><a class="src" href="https://doi.org/10.1016/j.radonc.2013.10.010" target="_blank">Source: Grégoire et al., Radiother Oncol 2014 (consensus)</a><a class="src" href="https://doi.org/10.1001/archotol.125.4.388" target="_blank">Source: Som et al., Arch Otolaryngol HNS 1999 (imaging classification)</a></div>
-<div class="tile"><a href="https://radiologyassistant.nl/abdomen/liver/segmental-anatomy" target="_blank"><b>Liver Segments</b><p>Radiology Assistant illustrated Couinaud segmental anatomy</p></a><a class="src" href="https://radiologyassistant.nl/abdomen/liver/segmental-anatomy" target="_blank">Source: Radiology Assistant, Liver segmental anatomy (Couinaud classification)</a></div>
-</div><h2 class="sec" style="margin-top:28px">Quick reference</h2><div class="cards">
-<details class="card"><summary class="chartbtn">Breast Density (ACR BI-RADS)</summary>
-<table style="width:100%;border-collapse:collapse;font-size:14px">
-<tr><td style="padding:6px;font-weight:bold">A</td><td>Almost entirely fatty</td></tr>
-<tr><td style="padding:6px;font-weight:bold">B</td><td>Scattered areas of fibroglandular density</td></tr>
-<tr><td style="padding:6px;font-weight:bold">C</td><td>Heterogeneously dense, which may obscure small masses</td></tr>
-<tr><td style="padding:6px;font-weight:bold">D</td><td>Extremely dense, which lowers the sensitivity of mammography</td></tr>
-</table>
-<p style="font-size:12px;opacity:.75">C and D count as "dense breasts" for FDA notification (effective Sept 2024).</p>
-<a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS" target="_blank">Source: ACR BI-RADS v2025 Manual</a><br><small>Note: BI-RADS v2025 reports a single overall “breast density” category (A–D); categories unchanged.</small>
-</details>
-<details class="card"><summary class="chartbtn">Amniotic Fluid Index by Gestational Age</summary>
-<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;text-align:center"><tr style="color:var(--mute)"><td>Week</td><td>2.5th</td><td>5th</td><td>50th</td><td>95th</td><td>97.5th</td></tr><tr><td style="padding:4px 6px;font-weight:bold">16</td><td style="padding:4px 6px">73</td><td style="padding:4px 6px">79</td><td style="padding:4px 6px">121</td><td style="padding:4px 6px">185</td><td style="padding:4px 6px">201</td></tr><tr><td style="padding:4px 6px;font-weight:bold">17</td><td style="padding:4px 6px">77</td><td style="padding:4px 6px">83</td><td style="padding:4px 6px">127</td><td style="padding:4px 6px">194</td><td style="padding:4px 6px">211</td></tr><tr><td style="padding:4px 6px;font-weight:bold">18</td><td style="padding:4px 6px">80</td><td style="padding:4px 6px">87</td><td style="padding:4px 6px">133</td><td style="padding:4px 6px">202</td><td style="padding:4px 6px">220</td></tr><tr><td style="padding:4px 6px;font-weight:bold">19</td><td style="padding:4px 6px">83</td><td style="padding:4px 6px">90</td><td style="padding:4px 6px">137</td><td style="padding:4px 6px">207</td><td style="padding:4px 6px">225</td></tr><tr><td style="padding:4px 6px;font-weight:bold">20</td><td style="padding:4px 6px">86</td><td style="padding:4px 6px">93</td><td style="padding:4px 6px">141</td><td style="padding:4px 6px">212</td><td style="padding:4px 6px">230</td></tr><tr><td style="padding:4px 6px;font-weight:bold">21</td><td style="padding:4px 6px">88</td><td style="padding:4px 6px">95</td><td style="padding:4px 6px">143</td><td style="padding:4px 6px">214</td><td style="padding:4px 6px">233</td></tr><tr><td style="padding:4px 6px;font-weight:bold">22</td><td style="padding:4px 6px">89</td><td style="padding:4px 6px">97</td><td style="padding:4px 6px">145</td><td style="padding:4px 6px">216</td><td style="padding:4px 6px">235</td></tr><tr><td style="padding:4px 6px;font-weight:bold">23</td><td style="padding:4px 6px">90</td><td style="padding:4px 6px">98</td><td style="padding:4px 6px">146</td><td style="padding:4px 6px">218</td><td style="padding:4px 6px">237</td></tr><tr><td style="padding:4px 6px;font-weight:bold">24</td><td style="padding:4px 6px">90</td><td style="padding:4px 6px">98</td><td style="padding:4px 6px">147</td><td style="padding:4px 6px">219</td><td style="padding:4px 6px">238</td></tr><tr><td style="padding:4px 6px;font-weight:bold">25</td><td style="padding:4px 6px">89</td><td style="padding:4px 6px">97</td><td style="padding:4px 6px">147</td><td style="padding:4px 6px">221</td><td style="padding:4px 6px">240</td></tr><tr><td style="padding:4px 6px;font-weight:bold">26</td><td style="padding:4px 6px">89</td><td style="padding:4px 6px">97</td><td style="padding:4px 6px">147</td><td style="padding:4px 6px">223</td><td style="padding:4px 6px">242</td></tr><tr><td style="padding:4px 6px;font-weight:bold">27</td><td style="padding:4px 6px">85</td><td style="padding:4px 6px">95</td><td style="padding:4px 6px">146</td><td style="padding:4px 6px">226</td><td style="padding:4px 6px">245</td></tr><tr><td style="padding:4px 6px;font-weight:bold">28</td><td style="padding:4px 6px">86</td><td style="padding:4px 6px">94</td><td style="padding:4px 6px">146</td><td style="padding:4px 6px">228</td><td style="padding:4px 6px">249</td></tr><tr><td style="padding:4px 6px;font-weight:bold">29</td><td style="padding:4px 6px">84</td><td style="padding:4px 6px">92</td><td style="padding:4px 6px">145</td><td style="padding:4px 6px">231</td><td style="padding:4px 6px">254</td></tr><tr><td style="padding:4px 6px;font-weight:bold">30</td><td style="padding:4px 6px">82</td><td style="padding:4px 6px">90</td><td style="padding:4px 6px">145</td><td style="padding:4px 6px">234</td><td style="padding:4px 6px">258</td></tr><tr><td style="padding:4px 6px;font-weight:bold">31</td><td style="padding:4px 6px">79</td><td style="padding:4px 6px">88</td><td style="padding:4px 6px">144</td><td style="padding:4px 6px">238</td><td style="padding:4px 6px">263</td></tr><tr><td style="padding:4px 6px;font-weight:bold">32</td><td style="padding:4px 6px">77</td><td style="padding:4px 6px">86</td><td style="padding:4px 6px">144</td><td style="padding:4px 6px">242</td><td style="padding:4px 6px">269</td></tr><tr><td style="padding:4px 6px;font-weight:bold">33</td><td style="padding:4px 6px">74</td><td style="padding:4px 6px">83</td><td style="padding:4px 6px">143</td><td style="padding:4px 6px">245</td><td style="padding:4px 6px">274</td></tr><tr><td style="padding:4px 6px;font-weight:bold">34</td><td style="padding:4px 6px">72</td><td style="padding:4px 6px">81</td><td style="padding:4px 6px">142</td><td style="padding:4px 6px">248</td><td style="padding:4px 6px">278</td></tr><tr><td style="padding:4px 6px;font-weight:bold">35</td><td style="padding:4px 6px">70</td><td style="padding:4px 6px">79</td><td style="padding:4px 6px">140</td><td style="padding:4px 6px">249</td><td style="padding:4px 6px">279</td></tr><tr><td style="padding:4px 6px;font-weight:bold">36</td><td style="padding:4px 6px">68</td><td style="padding:4px 6px">77</td><td style="padding:4px 6px">138</td><td style="padding:4px 6px">249</td><td style="padding:4px 6px">279</td></tr><tr><td style="padding:4px 6px;font-weight:bold">37</td><td style="padding:4px 6px">66</td><td style="padding:4px 6px">75</td><td style="padding:4px 6px">135</td><td style="padding:4px 6px">244</td><td style="padding:4px 6px">275</td></tr><tr><td style="padding:4px 6px;font-weight:bold">38</td><td style="padding:4px 6px">65</td><td style="padding:4px 6px">73</td><td style="padding:4px 6px">132</td><td style="padding:4px 6px">239</td><td style="padding:4px 6px">269</td></tr><tr><td style="padding:4px 6px;font-weight:bold">39</td><td style="padding:4px 6px">64</td><td style="padding:4px 6px">72</td><td style="padding:4px 6px">127</td><td style="padding:4px 6px">226</td><td style="padding:4px 6px">255</td></tr><tr><td style="padding:4px 6px;font-weight:bold">40</td><td style="padding:4px 6px">63</td><td style="padding:4px 6px">71</td><td style="padding:4px 6px">123</td><td style="padding:4px 6px">214</td><td style="padding:4px 6px">240</td></tr><tr><td style="padding:4px 6px;font-weight:bold">41</td><td style="padding:4px 6px">63</td><td style="padding:4px 6px">70</td><td style="padding:4px 6px">116</td><td style="padding:4px 6px">194</td><td style="padding:4px 6px">216</td></tr><tr><td style="padding:4px 6px;font-weight:bold">42</td><td style="padding:4px 6px">63</td><td style="padding:4px 6px">69</td><td style="padding:4px 6px">110</td><td style="padding:4px 6px">175</td><td style="padding:4px 6px">192</td></tr></table></div>
-<p style="font-size:12px;opacity:.75">AFI percentile values in mm (Moore &amp; Cayle, Table VI; 791 normal singleton pregnancies).</p>
-<p style="font-size:13px"><b>Common thresholds:</b> Oligohydramnios = AFI &lt;5 cm or deepest vertical pocket &lt;2 cm. Polyhydramnios = AFI &ge;24–25 cm (SMFM uses &ge;24 cm) or deepest vertical pocket &ge;8 cm.</p>
-<a class="src" href="https://doi.org/10.1016/0002-9378%2890%2990009-v" target="_blank">Source: Moore TR, Cayle JE. Am J Obstet Gynecol 1990;162:1168–73</a><br>
-<a class="src" href="https://radiopaedia.org/articles/oligohydramnios" target="_blank">Source: Radiopaedia – Oligohydramnios</a><br>
-<a class="src" href="https://doi.org/10.1016/j.ajog.2018.07.016" target="_blank">Source: SMFM Consult Series #46, Polyhydramnios (2018)</a>
-</details>
-<details class="card"><summary class="chartbtn">DEXA Score Interpretation &amp; Recommendations</summary>
+</div>
+</div>
+<div class="wgroup" data-g="dexa" data-wheel="tools">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">DEXA Score Interpretation &amp; Recommendations</summary>
 <p style="font-size:13px"><b>Postmenopausal women &amp; men &ge;50 y &mdash; use T-score</b> (WHO; lowest of L1&ndash;L4, femoral neck, total hip; 33% radius in select cases)</p>
 <table><tr style="color:var(--mute)"><td>T-score</td><td>Category</td></tr>
 <tr><td><b>&ge; &minus;1.0</b></td><td>Normal</td></tr>
@@ -322,7 +429,23 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 <a class="src" href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening" target="_blank">Source: USPSTF 2025, Osteoporosis Screening (JAMA 2025;333:498)</a><br>
 <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9546973/" target="_blank">Source: LeBoff et al., BHOF Clinician&rsquo;s Guide 2022 (Osteoporos Int)</a>
 </details>
-<details class="card"><summary class="chartbtn">Common Serum Tumor Markers</summary>
+</div>
+</div>
+<div class="wgroup" data-g="afi" data-wheel="tools">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">Amniotic Fluid Index by Gestational Age</summary>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;text-align:center"><tr style="color:var(--mute)"><td>Week</td><td>2.5th</td><td>5th</td><td>50th</td><td>95th</td><td>97.5th</td></tr><tr><td style="padding:4px 6px;font-weight:bold">16</td><td style="padding:4px 6px">73</td><td style="padding:4px 6px">79</td><td style="padding:4px 6px">121</td><td style="padding:4px 6px">185</td><td style="padding:4px 6px">201</td></tr><tr><td style="padding:4px 6px;font-weight:bold">17</td><td style="padding:4px 6px">77</td><td style="padding:4px 6px">83</td><td style="padding:4px 6px">127</td><td style="padding:4px 6px">194</td><td style="padding:4px 6px">211</td></tr><tr><td style="padding:4px 6px;font-weight:bold">18</td><td style="padding:4px 6px">80</td><td style="padding:4px 6px">87</td><td style="padding:4px 6px">133</td><td style="padding:4px 6px">202</td><td style="padding:4px 6px">220</td></tr><tr><td style="padding:4px 6px;font-weight:bold">19</td><td style="padding:4px 6px">83</td><td style="padding:4px 6px">90</td><td style="padding:4px 6px">137</td><td style="padding:4px 6px">207</td><td style="padding:4px 6px">225</td></tr><tr><td style="padding:4px 6px;font-weight:bold">20</td><td style="padding:4px 6px">86</td><td style="padding:4px 6px">93</td><td style="padding:4px 6px">141</td><td style="padding:4px 6px">212</td><td style="padding:4px 6px">230</td></tr><tr><td style="padding:4px 6px;font-weight:bold">21</td><td style="padding:4px 6px">88</td><td style="padding:4px 6px">95</td><td style="padding:4px 6px">143</td><td style="padding:4px 6px">214</td><td style="padding:4px 6px">233</td></tr><tr><td style="padding:4px 6px;font-weight:bold">22</td><td style="padding:4px 6px">89</td><td style="padding:4px 6px">97</td><td style="padding:4px 6px">145</td><td style="padding:4px 6px">216</td><td style="padding:4px 6px">235</td></tr><tr><td style="padding:4px 6px;font-weight:bold">23</td><td style="padding:4px 6px">90</td><td style="padding:4px 6px">98</td><td style="padding:4px 6px">146</td><td style="padding:4px 6px">218</td><td style="padding:4px 6px">237</td></tr><tr><td style="padding:4px 6px;font-weight:bold">24</td><td style="padding:4px 6px">90</td><td style="padding:4px 6px">98</td><td style="padding:4px 6px">147</td><td style="padding:4px 6px">219</td><td style="padding:4px 6px">238</td></tr><tr><td style="padding:4px 6px;font-weight:bold">25</td><td style="padding:4px 6px">89</td><td style="padding:4px 6px">97</td><td style="padding:4px 6px">147</td><td style="padding:4px 6px">221</td><td style="padding:4px 6px">240</td></tr><tr><td style="padding:4px 6px;font-weight:bold">26</td><td style="padding:4px 6px">89</td><td style="padding:4px 6px">97</td><td style="padding:4px 6px">147</td><td style="padding:4px 6px">223</td><td style="padding:4px 6px">242</td></tr><tr><td style="padding:4px 6px;font-weight:bold">27</td><td style="padding:4px 6px">85</td><td style="padding:4px 6px">95</td><td style="padding:4px 6px">146</td><td style="padding:4px 6px">226</td><td style="padding:4px 6px">245</td></tr><tr><td style="padding:4px 6px;font-weight:bold">28</td><td style="padding:4px 6px">86</td><td style="padding:4px 6px">94</td><td style="padding:4px 6px">146</td><td style="padding:4px 6px">228</td><td style="padding:4px 6px">249</td></tr><tr><td style="padding:4px 6px;font-weight:bold">29</td><td style="padding:4px 6px">84</td><td style="padding:4px 6px">92</td><td style="padding:4px 6px">145</td><td style="padding:4px 6px">231</td><td style="padding:4px 6px">254</td></tr><tr><td style="padding:4px 6px;font-weight:bold">30</td><td style="padding:4px 6px">82</td><td style="padding:4px 6px">90</td><td style="padding:4px 6px">145</td><td style="padding:4px 6px">234</td><td style="padding:4px 6px">258</td></tr><tr><td style="padding:4px 6px;font-weight:bold">31</td><td style="padding:4px 6px">79</td><td style="padding:4px 6px">88</td><td style="padding:4px 6px">144</td><td style="padding:4px 6px">238</td><td style="padding:4px 6px">263</td></tr><tr><td style="padding:4px 6px;font-weight:bold">32</td><td style="padding:4px 6px">77</td><td style="padding:4px 6px">86</td><td style="padding:4px 6px">144</td><td style="padding:4px 6px">242</td><td style="padding:4px 6px">269</td></tr><tr><td style="padding:4px 6px;font-weight:bold">33</td><td style="padding:4px 6px">74</td><td style="padding:4px 6px">83</td><td style="padding:4px 6px">143</td><td style="padding:4px 6px">245</td><td style="padding:4px 6px">274</td></tr><tr><td style="padding:4px 6px;font-weight:bold">34</td><td style="padding:4px 6px">72</td><td style="padding:4px 6px">81</td><td style="padding:4px 6px">142</td><td style="padding:4px 6px">248</td><td style="padding:4px 6px">278</td></tr><tr><td style="padding:4px 6px;font-weight:bold">35</td><td style="padding:4px 6px">70</td><td style="padding:4px 6px">79</td><td style="padding:4px 6px">140</td><td style="padding:4px 6px">249</td><td style="padding:4px 6px">279</td></tr><tr><td style="padding:4px 6px;font-weight:bold">36</td><td style="padding:4px 6px">68</td><td style="padding:4px 6px">77</td><td style="padding:4px 6px">138</td><td style="padding:4px 6px">249</td><td style="padding:4px 6px">279</td></tr><tr><td style="padding:4px 6px;font-weight:bold">37</td><td style="padding:4px 6px">66</td><td style="padding:4px 6px">75</td><td style="padding:4px 6px">135</td><td style="padding:4px 6px">244</td><td style="padding:4px 6px">275</td></tr><tr><td style="padding:4px 6px;font-weight:bold">38</td><td style="padding:4px 6px">65</td><td style="padding:4px 6px">73</td><td style="padding:4px 6px">132</td><td style="padding:4px 6px">239</td><td style="padding:4px 6px">269</td></tr><tr><td style="padding:4px 6px;font-weight:bold">39</td><td style="padding:4px 6px">64</td><td style="padding:4px 6px">72</td><td style="padding:4px 6px">127</td><td style="padding:4px 6px">226</td><td style="padding:4px 6px">255</td></tr><tr><td style="padding:4px 6px;font-weight:bold">40</td><td style="padding:4px 6px">63</td><td style="padding:4px 6px">71</td><td style="padding:4px 6px">123</td><td style="padding:4px 6px">214</td><td style="padding:4px 6px">240</td></tr><tr><td style="padding:4px 6px;font-weight:bold">41</td><td style="padding:4px 6px">63</td><td style="padding:4px 6px">70</td><td style="padding:4px 6px">116</td><td style="padding:4px 6px">194</td><td style="padding:4px 6px">216</td></tr><tr><td style="padding:4px 6px;font-weight:bold">42</td><td style="padding:4px 6px">63</td><td style="padding:4px 6px">69</td><td style="padding:4px 6px">110</td><td style="padding:4px 6px">175</td><td style="padding:4px 6px">192</td></tr></table></div>
+<p style="font-size:12px;opacity:.75">AFI percentile values in mm (Moore &amp; Cayle, Table VI; 791 normal singleton pregnancies).</p>
+<p style="font-size:13px"><b>Common thresholds:</b> Oligohydramnios = AFI &lt;5 cm or deepest vertical pocket &lt;2 cm. Polyhydramnios = AFI &ge;24–25 cm (SMFM uses &ge;24 cm) or deepest vertical pocket &ge;8 cm.</p>
+<a class="src" href="https://doi.org/10.1016/0002-9378%2890%2990009-v" target="_blank">Source: Moore TR, Cayle JE. Am J Obstet Gynecol 1990;162:1168–73</a><br>
+<a class="src" href="https://radiopaedia.org/articles/oligohydramnios" target="_blank">Source: Radiopaedia – Oligohydramnios</a><br>
+<a class="src" href="https://doi.org/10.1016/j.ajog.2018.07.016" target="_blank">Source: SMFM Consult Series #46, Polyhydramnios (2018)</a>
+</details>
+</div>
+</div>
+<div class="wgroup" data-g="markers" data-wheel="tools">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">Common Serum Tumor Markers</summary>
 <table><tr><th>Marker</th><th>Associated cancers</th><th>Typical use</th></tr>
 <tr><td>AFP</td><td>Hepatocellular carcinoma; germ cell tumors (nonseminomatous)</td><td>HCC surveillance adjunct; GCT diagnosis, staging, prognosis, response</td></tr>
 <tr><td>β-hCG</td><td>Choriocarcinoma; testicular/ovarian germ cell tumors</td><td>Staging, prognosis, treatment response</td></tr>
@@ -339,78 +462,54 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 <a class="src" href="https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-list" target="_blank">Source: NCI, Tumor Markers in Common Use</a><br>
 <a class="src" href="https://radiopaedia.org/articles/tumour-markers" target="_blank">Source: Radiopaedia, Tumour markers</a>
 </details>
-
-<details class="card"><summary class="chartbtn">Liver Injury Scale (AAST 2018)</summary>
+</div>
+</div>
+<div class="wgroup" data-g="abdnorms" data-wheel="tools">
+<div class="cards">
+<details class="card" open data-cat="measurements"><summary class="chartbtn">Abdomen &amp; Hepatobiliary Normal Measurements</summary>
+<div class="bclass"><h3 class="sub">Common duct (CBD/CHD)</h3><p><b>Adults usually &lt;6&ndash;7 mm internal diameter; oft-quoted &lt;6 mm (inner wall to inner wall, US) mostly refers to the CHD</b></p><p>Older teaching allowed up to +4 mm after cholecystectomy and +1 mm per decade after age 60; later studies suggest only ~1 mm increase after cholecystectomy and 0.1&ndash;0.2 mm per decade. Some investigators propose 7 mm as a better cutoff. Children: neonate &lt;1 mm, &lt;1 y &lt;2 mm, 1&ndash;10 y &lt;3 mm, older children &lt;4 mm.</p></div>
+<div class="bclass"><h3 class="sub">Main portal vein</h3><p><b>7&ndash;13 mm</b></p><p>May vary up to 15 mm or more; mean diameter on CT is larger (up to 15.5 &plusmn; 1.9 mm).</p></div>
+<div class="bclass"><h3 class="sub">Liver</h3><p><b>Craniocaudal length 10&ndash;12.5 cm (mean); 15&ndash;16 cm upper limit of normal</b></p><p>Transverse diameter 20&ndash;23 cm.</p></div>
+<div class="bclass"><h3 class="sub">Spleen</h3><p><b>Length &le;12 cm generally upper limit of normal (US)</b></p><p>Up to 14 cm can be normal in taller males. Massive splenomegaly variously &gt;14.5 cm craniocaudal on coronal CT.</p></div>
+<div class="bclass"><h3 class="sub">Gallbladder wall</h3><p><b>&le;3 mm</b></p><p>Thickening usually &gt;3 mm; postprandial contraction causes pseudothickening. Some studies suggested 3.5 mm.</p></div>
+<div class="bclass"><h3 class="sub">Appendix</h3><p><b>&gt;6 mm outer diameter suggests appendicitis (US)</b></p><p>Normal appendices can measure up to ~13 mm; nearly 50% of asymptomatic patients have diameter &gt;6 mm on CT. Use ancillary signs (non-compressibility, periappendiceal fat stranding, wall thickening &ge;3 mm).</p></div>
+<div class="bclass"><h3 class="sub">Abdominal aorta</h3><p><b>Aneurysm: &gt;3 cm maximum diameter, or 50% greater than the proximal normal segment</b></p><p>ACR 2013 incidental AAA follow-up: 2.5&ndash;2.9 cm 5 y; 3.0&ndash;3.4 cm 3 y; 3.5&ndash;3.9 cm 2 y; 4.0&ndash;4.4 cm 1 y; 4.5&ndash;4.9 cm 6 mo; 5.0&ndash;5.5 cm 3&ndash;6 mo; &gt;5.5 cm treatment.</p></div>
+<div class="bclass"><h3 class="sub">Kidney</h3><p><b>Length 10&ndash;14 cm (males), 9&ndash;13 cm (females)</b></p><p>Width 3&ndash;5 cm; AP thickness ~3 cm. Length discrepancy &gt;2 cm between kidneys is abnormal.</p></div>
+<div class="bclass"><h3 class="sub">IVC</h3><p><b>&le;2.1 cm at end-expiration (echo, subxiphoid)</b></p><p>Used with collapsibility to estimate right atrial pressure: &le;2.1 cm with &gt;50% collapse suggests normal RA pressure (0&ndash;5 mmHg). Varies with respiration and volume status.</p></div>
+<a class="src" href="https://radiopaedia.org/articles/common-bile-duct-2" target="_blank" rel="noopener">Source: Radiopaedia, Common bile duct</a>
+<a class="src" href="https://radiopaedia.org/articles/portal-vein" target="_blank" rel="noopener">Source: Radiopaedia, Portal vein</a>
+<a class="src" href="https://radiopaedia.org/articles/liver" target="_blank" rel="noopener">Source: Radiopaedia, Liver</a>
+<a class="src" href="https://radiopaedia.org/articles/splenomegaly" target="_blank" rel="noopener">Source: Radiopaedia, Splenomegaly</a>
+<a class="src" href="https://radiopaedia.org/articles/gallbladder-wall-thickening" target="_blank" rel="noopener">Source: Radiopaedia, Gallbladder wall thickening</a>
+<a class="src" href="https://radiopaedia.org/articles/acute-appendicitis" target="_blank" rel="noopener">Source: Radiopaedia, Acute appendicitis</a>
+<a class="src" href="https://radiopaedia.org/articles/abdominal-aortic-aneurysm" target="_blank" rel="noopener">Source: Radiopaedia, Abdominal aortic aneurysm (ACR 2013 intervals)</a>
+<a class="src" href="https://radiopaedia.org/articles/kidney" target="_blank" rel="noopener">Source: Radiopaedia, Kidney</a>
+<a class="src" href="https://www.asecho.org/guideline/guidelines-for-the-echocardiographic-assessment-of-the-right-heart-in-adults/" target="_blank" rel="noopener">Source: ASE right heart guideline (IVC &le;2.1 cm)</a>
+</details>
+</div>
+</div>
+<div class="wgroup" data-g="trauma" data-wheel="tools">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">Liver Injury Scale (AAST 2018)</summary>
 <table><tr style="color:var(--mute)"><td>Grade</td><td>Imaging criteria (CT)</td></tr><tr><td style="font-weight:bold">I</td><td>Subcapsular hematoma &lt;10% surface area; parenchymal laceration &lt;1 cm depth</td></tr><tr><td style="font-weight:bold">II</td><td>Subcapsular hematoma 10–50% surface area; intraparenchymal hematoma &lt;10 cm diameter; laceration 1–3 cm depth and ≤10 cm length</td></tr><tr><td style="font-weight:bold">III</td><td>Subcapsular hematoma &gt;50% surface area; ruptured subcapsular or parenchymal hematoma; intraparenchymal hematoma &gt;10 cm; laceration &gt;3 cm depth; any injury with liver vascular injury or active bleeding contained within the liver parenchyma</td></tr><tr><td style="font-weight:bold">IV</td><td>Parenchymal disruption of 25–75% of a hepatic lobe; active bleeding extending beyond the liver parenchyma into the peritoneum</td></tr><tr><td style="font-weight:bold">V</td><td>Parenchymal disruption &gt;75% of a hepatic lobe; juxtahepatic venous injury (retrohepatic vena cava, central major hepatic veins)</td></tr></table>
 <p style="font-size:13px">Vascular injury = pseudoaneurysm or AV fistula: focal vascular contrast that <b>decreases</b> in attenuation on delayed images. Active bleeding = focal or diffuse vascular contrast that <b>increases</b> in size or attenuation on the delayed phase. Grade by the highest finding on imaging, at operation or on pathology. Advance one grade for multiple injuries, up to grade III.</p>
 <a class="src" href="https://doi.org/10.1097/TA.0000000000002058" target="_blank">Source: Kozar et al., J Trauma Acute Care Surg 2018;85(6):1119–1122</a>
 <a class="src" href="https://www.aast.org/static/journal_pdf_1ea6c353-e5b1-40d7-85ab-2a7cb76e886a/1ea6c353-e5b1-40d7-85ab-2a7cb76e886a.pdf" target="_blank">Full text (AAST-hosted PDF)</a>
 <a class="src" href="https://www.aast.org/resources/trauma-tools/injury-scoring-scale.html" target="_blank">AAST Injury Scoring Scales</a>
 </details>
-<details class="card"><summary class="chartbtn">Spleen Injury Scale (AAST 2018)</summary>
+<details class="card" open><summary class="chartbtn">Spleen Injury Scale (AAST 2018)</summary>
 <table><tr style="color:var(--mute)"><td>Grade</td><td>Imaging criteria (CT)</td></tr><tr><td style="font-weight:bold">I</td><td>Subcapsular hematoma &lt;10% surface area; parenchymal laceration &lt;1 cm depth; capsular tear</td></tr><tr><td style="font-weight:bold">II</td><td>Subcapsular hematoma 10–50% surface area; intraparenchymal hematoma &lt;5 cm; parenchymal laceration 1–3 cm</td></tr><tr><td style="font-weight:bold">III</td><td>Subcapsular hematoma &gt;50% surface area; ruptured subcapsular or intraparenchymal hematoma ≥5 cm; parenchymal laceration &gt;3 cm depth</td></tr><tr><td style="font-weight:bold">IV</td><td>Any injury with splenic vascular injury or active bleeding confined within the splenic capsule; laceration involving segmental or hilar vessels producing &gt;25% devascularization</td></tr><tr><td style="font-weight:bold">V</td><td>Any injury with splenic vascular injury and active bleeding extending beyond the spleen into the peritoneum; shattered spleen</td></tr></table>
 <p style="font-size:13px">Vascular injury = pseudoaneurysm or AV fistula: focal vascular contrast that <b>decreases</b> in attenuation on delayed images. Active bleeding = focal or diffuse vascular contrast that <b>increases</b> in size or attenuation on the delayed phase. Grade by the highest finding on imaging, at operation or on pathology. Advance one grade for multiple injuries, up to grade III.</p>
 <a class="src" href="https://doi.org/10.1097/TA.0000000000002058" target="_blank">Source: Kozar et al., J Trauma Acute Care Surg 2018;85(6):1119–1122</a>
 <a class="src" href="https://www.aast.org/static/journal_pdf_1ea6c353-e5b1-40d7-85ab-2a7cb76e886a/1ea6c353-e5b1-40d7-85ab-2a7cb76e886a.pdf" target="_blank">Full text (AAST-hosted PDF)</a>
 <a class="src" href="https://www.aast.org/resources/trauma-tools/injury-scoring-scale.html" target="_blank">AAST Injury Scoring Scales</a>
 </details>
-
-<details class="card" data-cat="incidentalomas"><summary class="chartbtn">Bosniak Classification v2019 (Renal Cysts)</summary>
-<div class="bclass"><h3 class="sub">Bosniak I</h3><p><b>CT:</b> Well-defined, thin (&le;2 mm) smooth wall; homogeneous simple fluid (&minus;9 to 20 HU); no septa or calcifications; wall may enhance.</p><p><b>MRI:</b> Well-defined, thin (&le;2 mm) smooth wall; homogeneous simple fluid (signal similar to CSF); no septa or calcifications; wall may enhance.</p><p><b>Report:</b> Benign simple renal cyst requiring no follow-up.</p></div>
-<div class="bclass"><h3 class="sub">Bosniak II</h3><p><b>CT</b> &mdash; well-defined, thin (&le;2 mm) smooth walls. Six types: (1) cystic masses with thin (&le;2 mm) and few (1&ndash;3) septa; septa and wall may enhance; calcification of any type; (2) homogeneous hyperattenuating (&ge;70 HU) masses at noncontrast CT; (3) homogeneous nonenhancing masses &gt;20 HU at renal mass protocol CT, may have calcification of any type; (4) homogeneous masses &minus;9 to 20 HU at noncontrast CT; (5) homogeneous masses 21 to 30 HU at portal venous phase CT; (6) homogeneous low-attenuation masses too small to characterize.</p><p><b>MRI</b> &mdash; well-defined, thin (&le;2 mm) smooth walls. Three types: (1) cystic masses with thin (&le;2 mm) and few (1&ndash;3) enhancing septa; any nonenhancing septa; calcification of any type; (2) homogeneous masses markedly hyperintense at T2-weighted imaging (similar to CSF) at noncontrast MRI; (3) homogeneous masses markedly hyperintense at T1-weighted imaging (approximately &times;2.5 normal renal parenchymal signal intensity) at noncontrast MRI.</p><p><b>Report:</b> Benign (or likely benign) Bosniak II renal cyst/mass requiring no follow-up.</p></div>
-<div class="bclass"><h3 class="sub">Bosniak IIF</h3><p><b>CT:</b> Cystic masses with a smooth minimally thickened (3 mm) enhancing wall, or smooth minimally thickened (3 mm) enhancing septa, or many (&ge;4) smooth thin (&le;2 mm) enhancing septa.</p><p><b>MRI:</b> (1) Same as CT; or (2) cystic masses heterogeneously hyperintense at unenhanced fat-saturated T1-weighted imaging.</p><p><b>Report:</b> Bosniak IIF cystic renal mass. Large majority are benign; when malignant, nearly all are indolent. Generally followed by imaging at 6 and 12 months, then annually for a total of 5 years to assess for morphologic change.</p></div>
-<div class="bclass"><h3 class="sub">Bosniak III</h3><p><b>CT and MRI:</b> One or more enhancing thick (&ge;4 mm) or enhancing irregular (displaying &le;3 mm obtusely margined convex protrusions) walls or septa.</p><p><b>Report:</b> Bosniak III cystic renal mass. Intermediate probability of being malignant. If not already obtained, consider urology consultation.</p></div>
-<div class="bclass"><h3 class="sub">Bosniak IV</h3><p><b>CT and MRI:</b> One or more enhancing nodule(s): &ge;4 mm convex protrusion with obtuse margins, or a convex protrusion of any size with acute margins.</p><p><b>Report:</b> Bosniak IV cystic renal mass. Large majority are malignant. If not already obtained, consider urology consultation.</p></div>
-<p style="font-size:13px;opacity:.85">Apply after infectious, inflammatory, or vascular etiologies and necrotic solid masses are excluded. If features of more than one class are present, assign the highest class. Abundant thick or nodular calcification, a hyperattenuating homogeneous nonenhancing mass, or a heterogeneous mass on CT may be better assessed with MRI before assigning a class. A cystic mass is one in which less than ~25% is enhancing tissue.</p>
-<a class="src" href="https://doi.org/10.1148/radiol.2019182646" target="_blank" rel="noopener">Source: Silverman et al., Bosniak Classification of Cystic Renal Masses, Version 2019, Radiology 2019;292:475 (Tables 2 and 4)</a>
-</details>
-<details class="card" data-cat="incidentalomas"><summary class="chartbtn">ACR Incidental Pancreatic Cysts (2017)</summary>
-<p style="font-size:13px;opacity:.85">For incidentally detected cysts in asymptomatic adults (&ge;18 y). Not for cysts with related symptoms (jaundice, weight loss, palpable mass, steatorrhea) or abnormal labs (e.g., elevated amylase).</p>
-<table class="qt"><tr><th>Size at presentation</th><th>Summary of recommendation</th></tr>
-<tr><td><b>&lt;1.5 cm</b></td><td>Age &lt;65: reimage yearly &times;5; if stable over the initial 5 years, reimage every 2 years &times;2; stop if stable over a minimum of 9 years. Age 65&ndash;79: reimage every 2 years &times;5; stop if stable over 10 years. Interval growth that stays &lt;1.5 cm: reimage yearly or EUS/FNA. Growth to &ge;1.5 cm: move to the 1.5&ndash;2.5 cm pathway or EUS/FNA.</td></tr>
-<tr><td><b>1.5&ndash;2.5 cm</b>, MPD communication established</td><td>1.5&ndash;1.9 cm: reimage yearly &times;5, then every 2 years &times;2; stop if stable over 9 years. 2.0&ndash;2.5 cm: reimage every 6 months &times;4, then yearly &times;2, then every 2 years &times;3; stop if stable over 10 years. Growth: EUS/FNA (or continued imaging if still &lt;2.5 cm in the 1.5&ndash;1.9 cm group).</td></tr>
-<tr><td><b>1.5&ndash;2.5 cm</b>, MPD communication absent or indeterminate</td><td>Imaging follow-up or EUS/FNA. Imaging arm: reimage every 6 months &times;4, then yearly &times;2, then every 2 years &times;3; stop if stable over 10 years. EUS/FNA arm: if SCA, cPNET, or pseudocyst, manage by diagnosis; if mucinous or indeterminate, reimage every 6 months &times;4, then yearly &times;2; stop if stable over 10 years.</td></tr>
-<tr><td><b>&gt;2.5 cm</b></td><td>SCA &gt;4 cm: surgical consultation for consideration of resection. Low-risk by imaging: reimage every 6 months &times;4; if stable over the initial 2 years, reimage yearly &times;2, then every 2 years &times;3; stop if stable over 10 years. High-risk by imaging, or growth: EUS/FNA &plusmn; surgical consultation. Many centers aspirate all cysts &gt;3 cm.</td></tr>
-<tr><td><b>Age &ge;80</b> at presentation</td><td>Separate chart. &le;2.5 cm: reimage every 2 years; stop if stable. &gt;2.5 cm low-risk: reimage every 2 years; stop if stable. Growth or high-risk: EUS/FNA &plusmn; surgical consultation, only if the patient is a surgical candidate.</td></tr>
-</table>
-<h3 class="sub">Worrisome features</h3>
-<p style="font-size:14px">Cyst &ge;3 cm &middot; thickened/enhancing cyst wall &middot; nonenhancing mural nodule &middot; main pancreatic duct caliber &gt;7 mm.</p>
-<h3 class="sub">High-risk stigmata</h3>
-<p style="font-size:14px">Obstructive jaundice with cyst in head of pancreas &middot; enhancing solid component within cyst &middot; main pancreatic duct caliber &ge;10 mm in absence of obstruction.</p>
-<p style="font-size:13px;opacity:.85">Any mural nodule, wall thickening, MPD dilation &ge;7 mm, or biliary obstruction/jaundice should prompt immediate EUS/FNA and surgical evaluation regardless of size or growth. Growth: cysts &lt;0.5 cm, 100% increase in long-axis diameter; 0.5 to &lt;1.5 cm, 50% increase; &ge;1.5 cm, 20% increase. Growth &gt;2 mm/year suggests a more aggressive cyst. Most patients: follow-up for 9&ndash;10 years, stopping at age 80.</p>
-<a class="src" href="https://doi.org/10.1016/j.jacr.2017.03.010" target="_blank" rel="noopener">Source: Megibow et al., ACR Incidental Findings Committee white paper, JACR 2017;14:911 (Charts 1&ndash;4, Table 1)</a>
-</details>
-<details class="card" data-cat="incidentalomas"><summary class="chartbtn">Gallbladder Polyps &mdash; SRU 2022 Consensus</summary>
-<table class="qt"><tr><th>Risk category (morphology)</th><th>Size</th><th>Recommendation</th></tr>
-<tr><td rowspan="3"><b>Extremely low risk</b><br>Pedunculated, ball-on-the-wall or thin stalk</td><td>&le;9 mm</td><td>No follow-up</td></tr>
-<tr><td>10&ndash;14 mm</td><td>Follow-up US at 6, 12, and 24 months (surgical consultation may be an option)</td></tr>
-<tr><td>&ge;15 mm</td><td>Surgical consultation</td></tr>
-<tr><td rowspan="4"><b>Low risk</b><br>Pedunculated with thick/wide stalk, or sessile</td><td>&le;6 mm</td><td>No follow-up</td></tr>
-<tr><td>7&ndash;9 mm</td><td>Follow-up US at 12 months</td></tr>
-<tr><td>10&ndash;14 mm</td><td>Follow-up US at 6, 12, 24, and 36 months, or surgical consultation</td></tr>
-<tr><td>&ge;15 mm</td><td>Surgical consultation</td></tr>
-<tr><td rowspan="2"><b>Indeterminate risk</b><br>Focal wall thickening &ge;4 mm adjacent to the polyp</td><td>&le;6 mm</td><td>Follow-up US at 6, 12, 24, and 36 months, or surgical consultation</td></tr>
-<tr><td>&ge;7 mm</td><td>Surgical consultation</td></tr>
-</table>
-<p style="font-size:13px;opacity:.85">On follow-up, growth &ge;4 mm within 12 months, or reaching the category's threshold size, prompts surgical consultation; a decrease &ge;4 mm ends follow-up. Round size to the nearest mm; manage by the largest polyp (number and vascularity do not change the category). If the category is unclear, use low risk. Optional: extremely low risk polyps may be managed as low risk in patients of North Indian or Indigenous North/South American heritage. Excluded: primary sclerosing cholangitis (ACG guideline), suspected invasive malignancy, and polyps indistinguishable from tumefactive sludge or adenomyomatosis.</p>
-<a class="src" href="https://doi.org/10.1148/radiol.213079" target="_blank" rel="noopener">Source: Kamaya et al., SRU consensus conference recommendations, Radiology 2022;305:277</a>
-<a class="src" href="https://radiopaedia.org/articles/sru-management-guidelines-for-gallbladder-polyps" target="_blank" rel="noopener">Summary table: Radiopaedia, SRU management guidelines for gallbladder polyps</a>
-</details>
-<details class="card" data-cat="incidentalomas"><summary class="chartbtn">ACR Adrenal Incidentaloma Pathway (2017)</summary>
-<p style="font-size:13px;opacity:.85">Incidental, asymptomatic adrenal mass &ge;1 cm on CT or MRI in an adult. Consider biochemical evaluation for functional status, and exclude pheochromocytoma before biopsy or resection.</p>
-<table class="qt"><tr><th>Finding</th><th>Recommendation</th></tr>
-<tr><td><b>Diagnostic benign features</b></td><td>Myelolipoma, no enhancement (cyst/hemorrhage), calcification, &le;10 HU, or signal drop on chemical-shift MRI: benign, no follow-up.</td></tr>
-<tr><td><b>&ge;4 cm</b>, indeterminate</td><td>No cancer history: consider resection. Cancer history: consider biopsy or PET-CT.</td></tr>
-<tr><td><b>1 to &lt;4 cm</b>, prior imaging stable &ge;1 year</td><td>Benign, no follow-up.</td></tr>
-<tr><td><b>1 to &lt;4 cm</b>, new or enlarging</td><td>No cancer history: consider follow-up adrenal CT or resection. Cancer history: consider biopsy or PET-CT.</td></tr>
-<tr><td><b>1&ndash;2 cm</b>, no prior imaging, no cancer history</td><td>Probably benign: consider 12-month follow-up adrenal CT.</td></tr>
-<tr><td><b>&gt;2 to &lt;4 cm</b>, no prior imaging, no cancer history</td><td>Adrenal CT. Reduced-dose noncontrast &le;10 HU: benign adenoma, no follow-up. &gt;10 HU: adrenal CT washout. APW &ge;60% / RPW &ge;40%: benign adenoma, no follow-up. APW &lt;60% / RPW &lt;40%: imaging follow-up, biopsy, PET-CT, or resection depending on the clinical scenario. Chemical-shift MRI may be considered.</td></tr>
-<tr><td><b>No prior imaging, cancer history</b>, isolated adrenal mass</td><td>Managed per the cancer-history branches (biopsy or PET-CT considered).</td></tr>
-</table>
-<div class="actrow"><a class="lnkbtn" href="#calc" data-goto="calc-washout">Open CT Washout calculator</a><a class="lnkbtn" href="#calc" data-goto="calc-cs">Open MRI Chemical Shift calculator</a></div>
-<a class="src" href="https://doi.org/10.1016/j.jacr.2017.05.001" target="_blank" rel="noopener">Source: Mayo-Smith et al., ACR Incidental Findings Committee white paper, JACR 2017;14:1038 (Fig 1)</a>
-</details>
-<details class="card" data-cat="trauma"><summary class="chartbtn">ASPECTS &amp; Modified Fisher Scale (Neuro)</summary>
+<div class="tile"><a href="https://journals.lww.com/jtrauma/abstract/2025/03000/kidney_organ_injury_scaling__2025_update.15.aspx" target="_blank"><b>AAST Kidney Injury Scale 2025</b><p>Renal trauma OIS 2025 update (J Trauma)</p></a><a class="src" href="https://doi.org/10.1097/TA.0000000000004509" target="_blank">Source: Keihani et al., J Trauma Acute Care Surg 2025;98(3):448</a></div>
+</div>
+</div>
+<div class="wgroup" data-g="neuro" data-wheel="tools">
+<div class="cards">
+<details class="card" open data-cat="trauma"><summary class="chartbtn">ASPECTS &amp; Modified Fisher Scale (Neuro)</summary>
 <h3 class="sub">ASPECTS &mdash; Alberta Stroke Program Early CT Score</h3>
 <p style="font-size:14px">Start at 10 and subtract 1 point for each MCA region with early ischemic change (focal swelling or parenchymal hypoattenuation). Normal CT = 10; 0 = involvement of all regions. Scored on two standardized axial levels: the basal ganglia (ganglionic) level and the level just above the ganglionic structures.</p>
 <table class="qt"><tr><th>Region</th><th>Description</th></tr>
@@ -437,127 +536,107 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 <a class="src" href="https://doi.org/10.1227/01.neu.0000243277.86222.6c" target="_blank" rel="noopener">Source: Frontera et al., Neurosurgery 2006;59:21</a>
 <a class="src" href="https://radiopaedia.org/articles/modified-fisher-scale" target="_blank" rel="noopener">Summary: Radiopaedia, modified Fisher scale</a>
 </details>
-<details class="card" data-cat="measurements"><summary class="chartbtn">Abdomen &amp; Hepatobiliary Normal Measurements</summary>
-<div class="bclass"><h3 class="sub">Common duct (CBD/CHD)</h3><p><b>Adults usually &lt;6&ndash;7 mm internal diameter; oft-quoted &lt;6 mm (inner wall to inner wall, US) mostly refers to the CHD</b></p><p>Older teaching allowed up to +4 mm after cholecystectomy and +1 mm per decade after age 60; later studies suggest only ~1 mm increase after cholecystectomy and 0.1&ndash;0.2 mm per decade. Some investigators propose 7 mm as a better cutoff. Children: neonate &lt;1 mm, &lt;1 y &lt;2 mm, 1&ndash;10 y &lt;3 mm, older children &lt;4 mm.</p></div>
-<div class="bclass"><h3 class="sub">Main portal vein</h3><p><b>7&ndash;13 mm</b></p><p>May vary up to 15 mm or more; mean diameter on CT is larger (up to 15.5 &plusmn; 1.9 mm).</p></div>
-<div class="bclass"><h3 class="sub">Liver</h3><p><b>Craniocaudal length 10&ndash;12.5 cm (mean); 15&ndash;16 cm upper limit of normal</b></p><p>Transverse diameter 20&ndash;23 cm.</p></div>
-<div class="bclass"><h3 class="sub">Spleen</h3><p><b>Length &le;12 cm generally upper limit of normal (US)</b></p><p>Up to 14 cm can be normal in taller males. Massive splenomegaly variously &gt;14.5 cm craniocaudal on coronal CT.</p></div>
-<div class="bclass"><h3 class="sub">Gallbladder wall</h3><p><b>&le;3 mm</b></p><p>Thickening usually &gt;3 mm; postprandial contraction causes pseudothickening. Some studies suggested 3.5 mm.</p></div>
-<div class="bclass"><h3 class="sub">Appendix</h3><p><b>&gt;6 mm outer diameter suggests appendicitis (US)</b></p><p>Normal appendices can measure up to ~13 mm; nearly 50% of asymptomatic patients have diameter &gt;6 mm on CT. Use ancillary signs (non-compressibility, periappendiceal fat stranding, wall thickening &ge;3 mm).</p></div>
-<div class="bclass"><h3 class="sub">Abdominal aorta</h3><p><b>Aneurysm: &gt;3 cm maximum diameter, or 50% greater than the proximal normal segment</b></p><p>ACR 2013 incidental AAA follow-up: 2.5&ndash;2.9 cm 5 y; 3.0&ndash;3.4 cm 3 y; 3.5&ndash;3.9 cm 2 y; 4.0&ndash;4.4 cm 1 y; 4.5&ndash;4.9 cm 6 mo; 5.0&ndash;5.5 cm 3&ndash;6 mo; &gt;5.5 cm treatment.</p></div>
-<div class="bclass"><h3 class="sub">Kidney</h3><p><b>Length 10&ndash;14 cm (males), 9&ndash;13 cm (females)</b></p><p>Width 3&ndash;5 cm; AP thickness ~3 cm. Length discrepancy &gt;2 cm between kidneys is abnormal.</p></div>
-<div class="bclass"><h3 class="sub">IVC</h3><p><b>&le;2.1 cm at end-expiration (echo, subxiphoid)</b></p><p>Used with collapsibility to estimate right atrial pressure: &le;2.1 cm with &gt;50% collapse suggests normal RA pressure (0&ndash;5 mmHg). Varies with respiration and volume status.</p></div>
-<a class="src" href="https://radiopaedia.org/articles/common-bile-duct-2" target="_blank" rel="noopener">Source: Radiopaedia, Common bile duct</a>
-<a class="src" href="https://radiopaedia.org/articles/portal-vein" target="_blank" rel="noopener">Source: Radiopaedia, Portal vein</a>
-<a class="src" href="https://radiopaedia.org/articles/liver" target="_blank" rel="noopener">Source: Radiopaedia, Liver</a>
-<a class="src" href="https://radiopaedia.org/articles/splenomegaly" target="_blank" rel="noopener">Source: Radiopaedia, Splenomegaly</a>
-<a class="src" href="https://radiopaedia.org/articles/gallbladder-wall-thickening" target="_blank" rel="noopener">Source: Radiopaedia, Gallbladder wall thickening</a>
-<a class="src" href="https://radiopaedia.org/articles/acute-appendicitis" target="_blank" rel="noopener">Source: Radiopaedia, Acute appendicitis</a>
-<a class="src" href="https://radiopaedia.org/articles/abdominal-aortic-aneurysm" target="_blank" rel="noopener">Source: Radiopaedia, Abdominal aortic aneurysm (ACR 2013 intervals)</a>
-<a class="src" href="https://radiopaedia.org/articles/kidney" target="_blank" rel="noopener">Source: Radiopaedia, Kidney</a>
-<a class="src" href="https://www.asecho.org/guideline/guidelines-for-the-echocardiographic-assessment-of-the-right-heart-in-adults/" target="_blank" rel="noopener">Source: ASE right heart guideline (IVC &le;2.1 cm)</a>
+</div>
+</div>
+<div class="wgroup" data-g="density" data-wheel="tools">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">Breast Density (ACR BI-RADS)</summary>
+<table style="width:100%;border-collapse:collapse;font-size:14px">
+<tr><td style="padding:6px;font-weight:bold">A</td><td>Almost entirely fatty</td></tr>
+<tr><td style="padding:6px;font-weight:bold">B</td><td>Scattered areas of fibroglandular density</td></tr>
+<tr><td style="padding:6px;font-weight:bold">C</td><td>Heterogeneously dense, which may obscure small masses</td></tr>
+<tr><td style="padding:6px;font-weight:bold">D</td><td>Extremely dense, which lowers the sensitivity of mammography</td></tr>
+</table>
+<p style="font-size:12px;opacity:.75">C and D count as "dense breasts" for FDA notification (effective Sept 2024).</p>
+<a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS" target="_blank">Source: ACR BI-RADS v2025 Manual</a><br><small>Note: BI-RADS v2025 reports a single overall “breast density” category (A–D); categories unchanged.</small>
 </details>
-</div></section>
-<section class="panel" id="calc"><h2 class="sec">Calculators</h2><div class="cards">
-<details class="card"><summary class="chartbtn">Ellipsoid Volume</summary>
-<p style="font-size:13px;opacity:.8">V = L &times; W &times; H &times; &pi;/6 (&asymp; 0.52)</p>
-<input id="eL" type="number" step="any" placeholder="Length (cm)" oninput="ev()">
-<input id="eW" type="number" step="any" placeholder="Width (cm)" oninput="ev()">
-<input id="eH" type="number" step="any" placeholder="Height (cm)" oninput="ev()">
-<p id="eR" style="font-size:22px;font-weight:bold">&mdash;</p>
-<a class="src" href="https://radiopaedia.org/articles/ellipsoid-volume-formula" target="_blank">Source: ellipsoid volume formula (Radiopaedia)</a>
+</div>
+</div>
+<div class="wgroup" data-g="incidental" data-wheel="tools">
+<div class="cards">
+<details class="card" open data-cat="incidentalomas"><summary class="chartbtn">Bosniak Classification v2019 (Renal Cysts)</summary>
+<div class="bclass"><h3 class="sub">Bosniak I</h3><p><b>CT:</b> Well-defined, thin (&le;2 mm) smooth wall; homogeneous simple fluid (&minus;9 to 20 HU); no septa or calcifications; wall may enhance.</p><p><b>MRI:</b> Well-defined, thin (&le;2 mm) smooth wall; homogeneous simple fluid (signal similar to CSF); no septa or calcifications; wall may enhance.</p><p><b>Report:</b> Benign simple renal cyst requiring no follow-up.</p></div>
+<div class="bclass"><h3 class="sub">Bosniak II</h3><p><b>CT</b> &mdash; well-defined, thin (&le;2 mm) smooth walls. Six types: (1) cystic masses with thin (&le;2 mm) and few (1&ndash;3) septa; septa and wall may enhance; calcification of any type; (2) homogeneous hyperattenuating (&ge;70 HU) masses at noncontrast CT; (3) homogeneous nonenhancing masses &gt;20 HU at renal mass protocol CT, may have calcification of any type; (4) homogeneous masses &minus;9 to 20 HU at noncontrast CT; (5) homogeneous masses 21 to 30 HU at portal venous phase CT; (6) homogeneous low-attenuation masses too small to characterize.</p><p><b>MRI</b> &mdash; well-defined, thin (&le;2 mm) smooth walls. Three types: (1) cystic masses with thin (&le;2 mm) and few (1&ndash;3) enhancing septa; any nonenhancing septa; calcification of any type; (2) homogeneous masses markedly hyperintense at T2-weighted imaging (similar to CSF) at noncontrast MRI; (3) homogeneous masses markedly hyperintense at T1-weighted imaging (approximately &times;2.5 normal renal parenchymal signal intensity) at noncontrast MRI.</p><p><b>Report:</b> Benign (or likely benign) Bosniak II renal cyst/mass requiring no follow-up.</p></div>
+<div class="bclass"><h3 class="sub">Bosniak IIF</h3><p><b>CT:</b> Cystic masses with a smooth minimally thickened (3 mm) enhancing wall, or smooth minimally thickened (3 mm) enhancing septa, or many (&ge;4) smooth thin (&le;2 mm) enhancing septa.</p><p><b>MRI:</b> (1) Same as CT; or (2) cystic masses heterogeneously hyperintense at unenhanced fat-saturated T1-weighted imaging.</p><p><b>Report:</b> Bosniak IIF cystic renal mass. Large majority are benign; when malignant, nearly all are indolent. Generally followed by imaging at 6 and 12 months, then annually for a total of 5 years to assess for morphologic change.</p></div>
+<div class="bclass"><h3 class="sub">Bosniak III</h3><p><b>CT and MRI:</b> One or more enhancing thick (&ge;4 mm) or enhancing irregular (displaying &le;3 mm obtusely margined convex protrusions) walls or septa.</p><p><b>Report:</b> Bosniak III cystic renal mass. Intermediate probability of being malignant. If not already obtained, consider urology consultation.</p></div>
+<div class="bclass"><h3 class="sub">Bosniak IV</h3><p><b>CT and MRI:</b> One or more enhancing nodule(s): &ge;4 mm convex protrusion with obtuse margins, or a convex protrusion of any size with acute margins.</p><p><b>Report:</b> Bosniak IV cystic renal mass. Large majority are malignant. If not already obtained, consider urology consultation.</p></div>
+<p style="font-size:13px;opacity:.85">Apply after infectious, inflammatory, or vascular etiologies and necrotic solid masses are excluded. If features of more than one class are present, assign the highest class. Abundant thick or nodular calcification, a hyperattenuating homogeneous nonenhancing mass, or a heterogeneous mass on CT may be better assessed with MRI before assigning a class. A cystic mass is one in which less than ~25% is enhancing tissue.</p>
+<a class="src" href="https://doi.org/10.1148/radiol.2019182646" target="_blank" rel="noopener">Source: Silverman et al., Bosniak Classification of Cystic Renal Masses, Version 2019, Radiology 2019;292:475 (Tables 2 and 4)</a>
 </details>
-<details class="card"><summary class="chartbtn">Adrenal Washout (Absolute &amp; Relative)</summary>
-<p style="font-size:13px;opacity:.8">APW = (Enhanced &minus; Delayed) / (Enhanced &minus; Unenhanced) &times; 100<br>RPW = (Enhanced &minus; Delayed) / Enhanced &times; 100<br>ACR protocol: unenhanced, 60&ndash;90 s enhanced, 15 min delayed.</p>
-<input id="awU" type="number" step="any" placeholder="Unenhanced (HU)" oninput="aw()">
-<input id="awE" type="number" step="any" placeholder="Enhanced, portal venous ~60&ndash;75 s (HU)" oninput="aw()">
-<input id="awD" type="number" step="any" placeholder="Delayed, 15 min (HU)" oninput="aw()">
-<p id="awR" style="font-size:22px;font-weight:bold">&mdash;</p>
-<p id="awI" style="font-size:13px;opacity:.9"></p>
-<p style="font-size:13px;opacity:.8">APW &ge;60% and RPW &ge;40% are consistent with adenoma. Unenhanced &le;10 HU is consistent with a lipid-rich adenoma (washout not required). Hypervascular metastases (e.g. RCC, HCC) and pheochromocytoma can mimic adenoma washout.</p>
-<a class="src" href="https://doi.org/10.1016/j.jacr.2017.05.001" target="_blank">Source: Mayo-Smith et al., ACR incidental adrenal mass white paper, JACR 2017</a>
-<a class="src" href="https://radiopaedia.org/articles/adrenal-washout" target="_blank">Source: Adrenal washout (Radiopaedia)</a>
+<details class="card" open data-cat="incidentalomas"><summary class="chartbtn">ACR Incidental Pancreatic Cysts (2017)</summary>
+<p style="font-size:13px;opacity:.85">For incidentally detected cysts in asymptomatic adults (&ge;18 y). Not for cysts with related symptoms (jaundice, weight loss, palpable mass, steatorrhea) or abnormal labs (e.g., elevated amylase).</p>
+<table class="qt"><tr><th>Size at presentation</th><th>Summary of recommendation</th></tr>
+<tr><td><b>&lt;1.5 cm</b></td><td>Age &lt;65: reimage yearly &times;5; if stable over the initial 5 years, reimage every 2 years &times;2; stop if stable over a minimum of 9 years. Age 65&ndash;79: reimage every 2 years &times;5; stop if stable over 10 years. Interval growth that stays &lt;1.5 cm: reimage yearly or EUS/FNA. Growth to &ge;1.5 cm: move to the 1.5&ndash;2.5 cm pathway or EUS/FNA.</td></tr>
+<tr><td><b>1.5&ndash;2.5 cm</b>, MPD communication established</td><td>1.5&ndash;1.9 cm: reimage yearly &times;5, then every 2 years &times;2; stop if stable over 9 years. 2.0&ndash;2.5 cm: reimage every 6 months &times;4, then yearly &times;2, then every 2 years &times;3; stop if stable over 10 years. Growth: EUS/FNA (or continued imaging if still &lt;2.5 cm in the 1.5&ndash;1.9 cm group).</td></tr>
+<tr><td><b>1.5&ndash;2.5 cm</b>, MPD communication absent or indeterminate</td><td>Imaging follow-up or EUS/FNA. Imaging arm: reimage every 6 months &times;4, then yearly &times;2, then every 2 years &times;3; stop if stable over 10 years. EUS/FNA arm: if SCA, cPNET, or pseudocyst, manage by diagnosis; if mucinous or indeterminate, reimage every 6 months &times;4, then yearly &times;2; stop if stable over 10 years.</td></tr>
+<tr><td><b>&gt;2.5 cm</b></td><td>SCA &gt;4 cm: surgical consultation for consideration of resection. Low-risk by imaging: reimage every 6 months &times;4; if stable over the initial 2 years, reimage yearly &times;2, then every 2 years &times;3; stop if stable over 10 years. High-risk by imaging, or growth: EUS/FNA &plusmn; surgical consultation. Many centers aspirate all cysts &gt;3 cm.</td></tr>
+<tr><td><b>Age &ge;80</b> at presentation</td><td>Separate chart. &le;2.5 cm: reimage every 2 years; stop if stable. &gt;2.5 cm low-risk: reimage every 2 years; stop if stable. Growth or high-risk: EUS/FNA &plusmn; surgical consultation, only if the patient is a surgical candidate.</td></tr>
+</table>
+<h3 class="sub">Worrisome features</h3>
+<p style="font-size:14px">Cyst &ge;3 cm &middot; thickened/enhancing cyst wall &middot; nonenhancing mural nodule &middot; main pancreatic duct caliber &gt;7 mm.</p>
+<h3 class="sub">High-risk stigmata</h3>
+<p style="font-size:14px">Obstructive jaundice with cyst in head of pancreas &middot; enhancing solid component within cyst &middot; main pancreatic duct caliber &ge;10 mm in absence of obstruction.</p>
+<p style="font-size:13px;opacity:.85">Any mural nodule, wall thickening, MPD dilation &ge;7 mm, or biliary obstruction/jaundice should prompt immediate EUS/FNA and surgical evaluation regardless of size or growth. Growth: cysts &lt;0.5 cm, 100% increase in long-axis diameter; 0.5 to &lt;1.5 cm, 50% increase; &ge;1.5 cm, 20% increase. Growth &gt;2 mm/year suggests a more aggressive cyst. Most patients: follow-up for 9&ndash;10 years, stopping at age 80.</p>
+<a class="src" href="https://doi.org/10.1016/j.jacr.2017.03.010" target="_blank" rel="noopener">Source: Megibow et al., ACR Incidental Findings Committee white paper, JACR 2017;14:911 (Charts 1&ndash;4, Table 1)</a>
 </details>
-<details class="card"><summary class="chartbtn">Adrenal MRI Chemical Shift (SII &amp; ASR)</summary>
-<p style="font-size:13px;opacity:.8">SII = (Adrenal IP &minus; Adrenal OP) / Adrenal IP &times; 100<br>ASR = (Adrenal OP / Spleen OP) / (Adrenal IP / Spleen IP)<br>Spleen values are optional; SII is calculated from the adrenal values alone.</p>
-<input id="csAIP" type="number" step="any" placeholder="Adrenal in-phase SI" oninput="cs()">
-<input id="csAOP" type="number" step="any" placeholder="Adrenal opposed-phase SI" oninput="cs()">
-<input id="csSIP" type="number" step="any" placeholder="Spleen in-phase SI (optional)" oninput="cs()">
-<input id="csSOP" type="number" step="any" placeholder="Spleen opposed-phase SI (optional)" oninput="cs()">
-<p id="csR" style="font-size:22px;font-weight:bold">&mdash;</p>
-<p id="csI" style="font-size:13px;opacity:.9"></p>
-<p style="font-size:13px;opacity:.8">SII &gt;16.5% or ASR &lt;0.71 indicates a lipid-rich adenoma. These thresholds were established at 1.5 T; optimal SII thresholds at 3 T differ (reported lower), so do not apply them unchanged at 3 T. A result below the SII threshold does not exclude a lipid-poor adenoma. ASR is unreliable if the spleen signal is abnormal, as with iron overload. Adrenocortical carcinoma, pheochromocytoma, and metastases from clear cell renal cell carcinoma or hepatocellular carcinoma can occasionally contain intracellular lipid and lose signal on opposed-phase images.</p>
-<a class="src" href="https://doi.org/10.2214/ajr.180.6.1801649" target="_blank">Source: Fujiyoshi et al., AJR 2003 (SII formula; adenoma cutoff 11.2&ndash;16.5%)</a>
-<a class="src" href="https://doi.org/10.2214/ajr.183.1.1830215" target="_blank">Source: Israel et al., AJR 2004 (SII &gt;16.5%, adrenal-to-spleen ratio &lt;0.71)</a>
-<a class="src" href="https://doi.org/10.1016/j.jacr.2017.05.001" target="_blank">Source: Mayo-Smith et al., ACR incidental adrenal mass white paper, JACR 2017</a>
-<a class="src" href="https://doi.org/10.2214/AJR.14.12941" target="_blank">Source: Ream et al., AJR 2015 (1.5 T vs 3 T thresholds)</a>
-<a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11899669/" target="_blank">Source: Grazzini et al., Cancers 2025 (SII &gt;16.5%, ASR &lt;0.71; lipid-containing malignancies)</a>
+<details class="card" open data-cat="incidentalomas"><summary class="chartbtn">Gallbladder Polyps &mdash; SRU 2022 Consensus</summary>
+<table class="qt"><tr><th>Risk category (morphology)</th><th>Size</th><th>Recommendation</th></tr>
+<tr><td rowspan="3"><b>Extremely low risk</b><br>Pedunculated, ball-on-the-wall or thin stalk</td><td>&le;9 mm</td><td>No follow-up</td></tr>
+<tr><td>10&ndash;14 mm</td><td>Follow-up US at 6, 12, and 24 months (surgical consultation may be an option)</td></tr>
+<tr><td>&ge;15 mm</td><td>Surgical consultation</td></tr>
+<tr><td rowspan="4"><b>Low risk</b><br>Pedunculated with thick/wide stalk, or sessile</td><td>&le;6 mm</td><td>No follow-up</td></tr>
+<tr><td>7&ndash;9 mm</td><td>Follow-up US at 12 months</td></tr>
+<tr><td>10&ndash;14 mm</td><td>Follow-up US at 6, 12, 24, and 36 months, or surgical consultation</td></tr>
+<tr><td>&ge;15 mm</td><td>Surgical consultation</td></tr>
+<tr><td rowspan="2"><b>Indeterminate risk</b><br>Focal wall thickening &ge;4 mm adjacent to the polyp</td><td>&le;6 mm</td><td>Follow-up US at 6, 12, 24, and 36 months, or surgical consultation</td></tr>
+<tr><td>&ge;7 mm</td><td>Surgical consultation</td></tr>
+</table>
+<p style="font-size:13px;opacity:.85">On follow-up, growth &ge;4 mm within 12 months, or reaching the category's threshold size, prompts surgical consultation; a decrease &ge;4 mm ends follow-up. Round size to the nearest mm; manage by the largest polyp (number and vascularity do not change the category). If the category is unclear, use low risk. Optional: extremely low risk polyps may be managed as low risk in patients of North Indian or Indigenous North/South American heritage. Excluded: primary sclerosing cholangitis (ACG guideline), suspected invasive malignancy, and polyps indistinguishable from tumefactive sludge or adenomyomatosis.</p>
+<a class="src" href="https://doi.org/10.1148/radiol.213079" target="_blank" rel="noopener">Source: Kamaya et al., SRU consensus conference recommendations, Radiology 2022;305:277</a>
+<a class="src" href="https://radiopaedia.org/articles/sru-management-guidelines-for-gallbladder-polyps" target="_blank" rel="noopener">Summary table: Radiopaedia, SRU management guidelines for gallbladder polyps</a>
 </details>
-
-<details class="card" id="tiradsCard"><summary class="chartbtn">ACR TI-RADS 2017 Calculator</summary>
-<p style="font-size:13px;opacity:.8">Choose one feature in each category; for echogenic foci choose all that apply. Size is the largest dimension.</p>
-<div class="optgrp"><div class="optlbl">1. Composition</div><div class="opts" data-g="comp">
-<button type="button" class="opt" data-v="0" aria-pressed="false">Cystic or almost completely cystic<small>0</small></button>
-<button type="button" class="opt" data-v="0s" aria-pressed="false">Spongiform<small>0</small></button>
-<button type="button" class="opt" data-v="1" aria-pressed="false">Mixed cystic and solid<small>1</small></button>
-<button type="button" class="opt" data-v="2" aria-pressed="false">Solid or almost completely solid<small>2</small></button></div></div>
-<div class="optgrp"><div class="optlbl">2. Echogenicity</div><div class="opts" data-g="echo">
-<button type="button" class="opt" data-v="0" aria-pressed="false">Anechoic<small>0</small></button>
-<button type="button" class="opt" data-v="1" aria-pressed="false">Hyperechoic or isoechoic<small>1</small></button>
-<button type="button" class="opt" data-v="2" aria-pressed="false">Hypoechoic<small>2</small></button>
-<button type="button" class="opt" data-v="3" aria-pressed="false">Very hypoechoic<small>3</small></button></div></div>
-<div class="optgrp"><div class="optlbl">3. Shape</div><div class="opts" data-g="shape">
-<button type="button" class="opt" data-v="0" aria-pressed="false">Wider-than-tall<small>0</small></button>
-<button type="button" class="opt" data-v="3" aria-pressed="false">Taller-than-wide<small>3</small></button></div></div>
-<div class="optgrp"><div class="optlbl">4. Margin <span style="font-weight:400;color:var(--mute)">(if more than one, the most suspicious)</span></div><div class="opts" data-g="margin">
-<button type="button" class="opt" data-v="0" aria-pressed="false">Smooth<small>0</small></button>
-<button type="button" class="opt" data-v="0" aria-pressed="false">Ill-defined<small>0</small></button>
-<button type="button" class="opt" data-v="2" aria-pressed="false">Lobulated or irregular<small>2</small></button>
-<button type="button" class="opt" data-v="3" aria-pressed="false">Extra-thyroidal extension<small>3</small></button></div></div>
-<div class="optgrp"><div class="optlbl">5. Echogenic foci <span style="font-weight:400;color:var(--mute)">(choose all that apply)</span></div><div class="opts" data-g="foci">
-<button type="button" class="opt" data-v="0" aria-pressed="false">None or large comet-tail artifacts<small>0</small></button>
-<button type="button" class="opt" data-v="1" aria-pressed="false">Macrocalcifications<small>1</small></button>
-<button type="button" class="opt" data-v="2" aria-pressed="false">Peripheral (rim) calcifications<small>2</small></button>
-<button type="button" class="opt" data-v="3" aria-pressed="false">Punctate echogenic foci<small>3</small></button></div></div>
-<input id="trSize" class="inl" type="number" step="any" min="0" inputmode="decimal" placeholder="Largest dimension (cm), optional">
-<div class="toolout" aria-live="polite"><p class="big" id="trBig">&mdash;</p><p class="rec" id="trRec">Select the nodule features.</p><p class="sub2" id="trSub"></p></div>
-<div class="actrow"><button type="button" class="copybtn" id="trCopy">Copy for report</button><button type="button" class="clrbtn" id="trClear">Clear</button></div>
-<p style="font-size:13px;opacity:.8">If composition cannot be determined, score as solid (2); if echogenicity cannot be determined, score as isoechoic (1); if margin cannot be determined, score as ill-defined (0). Spongiform nodules: do not add points for other categories. Nodules with definite extra-thyroidal extension should be considered malignant until proven otherwise. TR5 nodules 5&ndash;9 mm: see the ACR discussion of papillary microcarcinomas. ACR TI-RADS does not address previously biopsied nodules.</p>
-<a class="src" href="https://doi.org/10.1016/j.jacr.2017.01.046" target="_blank" rel="noopener">Source: Tessler et al., ACR TI-RADS white paper, JACR 2017;14:587</a>
-<a class="src" href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/TI-RADS/TI-RADS-Assessment-Categories-Alternative-chart.pdf" target="_blank" rel="noopener">Source: ACR TI-RADS assessment categories chart (PDF)</a>
+<details class="card" open data-cat="incidentalomas"><summary class="chartbtn">ACR Adrenal Incidentaloma Pathway (2017)</summary>
+<p style="font-size:13px;opacity:.85">Incidental, asymptomatic adrenal mass &ge;1 cm on CT or MRI in an adult. Consider biochemical evaluation for functional status, and exclude pheochromocytoma before biopsy or resection.</p>
+<table class="qt"><tr><th>Finding</th><th>Recommendation</th></tr>
+<tr><td><b>Diagnostic benign features</b></td><td>Myelolipoma, no enhancement (cyst/hemorrhage), calcification, &le;10 HU, or signal drop on chemical-shift MRI: benign, no follow-up.</td></tr>
+<tr><td><b>&ge;4 cm</b>, indeterminate</td><td>No cancer history: consider resection. Cancer history: consider biopsy or PET-CT.</td></tr>
+<tr><td><b>1 to &lt;4 cm</b>, prior imaging stable &ge;1 year</td><td>Benign, no follow-up.</td></tr>
+<tr><td><b>1 to &lt;4 cm</b>, new or enlarging</td><td>No cancer history: consider follow-up adrenal CT or resection. Cancer history: consider biopsy or PET-CT.</td></tr>
+<tr><td><b>1&ndash;2 cm</b>, no prior imaging, no cancer history</td><td>Probably benign: consider 12-month follow-up adrenal CT.</td></tr>
+<tr><td><b>&gt;2 to &lt;4 cm</b>, no prior imaging, no cancer history</td><td>Adrenal CT. Reduced-dose noncontrast &le;10 HU: benign adenoma, no follow-up. &gt;10 HU: adrenal CT washout. APW &ge;60% / RPW &ge;40%: benign adenoma, no follow-up. APW &lt;60% / RPW &lt;40%: imaging follow-up, biopsy, PET-CT, or resection depending on the clinical scenario. Chemical-shift MRI may be considered.</td></tr>
+<tr><td><b>No prior imaging, cancer history</b>, isolated adrenal mass</td><td>Managed per the cancer-history branches (biopsy or PET-CT considered).</td></tr>
+</table>
+<div class="actrow"><a class="lnkbtn" href="#calc" data-goto="calc-washout">Open CT Washout calculator</a><a class="lnkbtn" href="#calc" data-goto="calc-cs">Open MRI Chemical Shift calculator</a></div>
+<a class="src" href="https://doi.org/10.1016/j.jacr.2017.05.001" target="_blank" rel="noopener">Source: Mayo-Smith et al., ACR Incidental Findings Committee white paper, JACR 2017;14:1038 (Fig 1)</a>
 </details>
-<details class="card" id="fleischCard"><summary class="chartbtn">Fleischner 2017 Nodule Picker</summary>
-<p style="font-size:13px;opacity:.8">Incidental pulmonary nodules in adults. Size = average of long and short axes, rounded to the nearest mm.</p>
-<div class="optgrp"><div class="optlbl">1. Nodule type</div><div class="opts" data-f="type">
-<button type="button" class="opt" data-v="solid" aria-pressed="false">Solid</button>
-<button type="button" class="opt" data-v="ggn" aria-pressed="false">Ground-glass</button>
-<button type="button" class="opt" data-v="ps" aria-pressed="false">Part-solid</button></div></div>
-<div class="optgrp"><div class="optlbl">2. Number</div><div class="opts" data-f="num">
-<button type="button" class="opt" data-v="single" aria-pressed="false">Single</button>
-<button type="button" class="opt" data-v="multiple" aria-pressed="false">Multiple</button></div></div>
-<div class="optgrp"><div class="optlbl">3. Size</div><div class="opts" data-f="size">
-<button type="button" class="opt" data-v="lt6" aria-pressed="false">&lt;6 mm</button>
-<button type="button" class="opt" data-v="mid" aria-pressed="false" id="flMid">6&ndash;8 mm</button>
-<button type="button" class="opt" data-v="gt8" aria-pressed="false" id="flHi">&gt;8 mm</button></div></div>
-<div class="optgrp" id="flRiskGrp"><div class="optlbl">4. Risk <span style="font-weight:400;color:var(--mute)">(solid nodules)</span></div><div class="opts" data-f="risk">
-<button type="button" class="opt" data-v="low" aria-pressed="false">Low risk</button>
-<button type="button" class="opt" data-v="high" aria-pressed="false">High risk</button></div></div>
-<div class="optgrp" id="flSolidGrp" style="display:none"><div class="optlbl">4. Solid component <span style="font-weight:400;color:var(--mute)">(part-solid, optional)</span></div><div class="opts" data-f="sc">
-<button type="button" class="opt" data-v="lt6" aria-pressed="false">&lt;6 mm</button>
-<button type="button" class="opt" data-v="ge6" aria-pressed="false">&ge;6 mm</button></div></div>
-<div class="toolout" aria-live="polite"><p class="big" id="flBig">&mdash;</p><p class="rec" id="flRec">Select nodule type, number, and size.</p><p class="sub2" id="flSub"></p></div>
-<div class="actrow"><button type="button" class="copybtn" id="flCopy">Copy for report</button><button type="button" class="clrbtn" id="flClear">Clear</button></div>
-<p style="font-size:13px;opacity:.8">These guidelines do not apply to lung cancer screening, patients younger than 35 years, immunocompromised patients, or patients with known primary cancer. Multiple nodules: use the most suspicious nodule as the guide to management. Solid nodules &lt;6 mm in high-risk patients with suspicious morphology and/or upper lobe location may warrant 12-month follow-up. Suspicious ground-glass nodules &lt;6 mm: consider follow-up at 2 and 4 years. Typical perifissural or juxtapleural nodules with intrapulmonary lymph node morphology do not need follow-up.</p>
-<a class="src" href="https://doi.org/10.1148/radiol.2017161659" target="_blank" rel="noopener">Source: MacMahon et al., Fleischner Society 2017, Radiology 2017;284:228</a>
-</details>
-</div></section>
-<section class="panel" id="heart"><h2 class="sec">Heart &amp; coronary risk</h2><div class="cards">
-<details class="card"><summary class="chartbtn">Interpretation of CAC Score Results</summary>
+</div>
+</div>
+</div>
+</section>
+<section class="panel" id="heart"><h2 class="sec">Cardiovascular</h2>
+<div class="wheel dyn " id="heartWheel" role="group" aria-label="Cardiovascular">
+<button type="button" class="wnode" aria-pressed="true" data-n="0" data-g="cac"><b>CAC Score</b><span>Interpretation</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="1" data-g="cadrads"><b>CAD-RADS</b><span>2.0</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="2" data-g="cardiacnorm"><b>Cardiac</b><span>Normal Sizes</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="3" data-g="plaque"><b>High-Risk</b><span>Plaque</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="4" data-g="mesapct"><b>MESA CAC</b><span>Percentile</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="5" data-g="prevent"><b>ASCVD</b><span>PREVENT</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="6" data-g="mesachd"><b>MESA CHD</b><span>10-Year Risk</span></button>
+<div class="hub" aria-live="polite"><small>Cardiovascular</small><b>CAC Score</b><span>Interpretation</span></div>
+</div>
+<div class="wstage" id="heartStage">
+<div class="wgroup on" data-g="cac" data-wheel="heart">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">Interpretation of CAC Score Results</summary>
 <table><tr style="color:var(--mute)"><td>Visual score</td><td>Absolute CAC score (Agatston)</td><td>MESA percentile (sex, age, ethnicity)</td><td>Clinical interpretation</td></tr><tr><td style="font-weight:bold">None</td><td>0*</td><td>0</td><td>Very low risk of future coronary events</td></tr><tr><td style="font-weight:bold">Mild</td><td>1&ndash;100</td><td>&le;75</td><td>Low risk of future coronary events; low probability of myocardial ischemia</td></tr><tr><td style="font-weight:bold">Moderate</td><td>101&ndash;400</td><td>76&ndash;90</td><td>Increased risk of future coronary events; consider reclassifying the individual as being at high risk</td></tr><tr><td style="font-weight:bold">Severe</td><td>&gt;400</td><td>&gt;90</td><td>Increased probability of myocardial ischemia</td></tr></table>
 <p style="font-size:12px;color:var(--mute)">*CAC scores must be interpreted after the patient&rsquo;s clinical risk factors are incorporated. A score of 0 does not imply zero risk. Table 4, adapted and reprinted with permission from the source&rsquo;s reference 7.</p>
 <a class="src" href="https://pubs.rsna.org/doi/10.1148/rg.210122" target="_blank">Source: RadioGraphics, doi:10.1148/rg.210122 (Table 4)</a>
 </details>
-<details class="card"><summary class="chartbtn">CAD-RADS 2.0 Stenosis Categories</summary>
+</div>
+</div>
+<div class="wgroup" data-g="cadrads" data-wheel="heart">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">CAD-RADS 2.0 Stenosis Categories</summary>
 <table><tr style="color:var(--mute)"><td>Category</td><td>Max stenosis / finding</td></tr>
 <tr><td><b>0</b></td><td>0% &mdash; no plaque or stenosis (P not required)</td></tr>
 <tr><td><b>1</b></td><td>1&ndash;24% &mdash; minimal stenosis</td></tr>
@@ -571,7 +650,11 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9627235/" target="_blank">Source: Cury et al., CAD-RADS 2.0 &ndash; 2022 (SCCT/ACC/ACR/NASCI)</a>
 <a class="src" href="https://doi.org/10.1148/rg.220202" target="_blank">Source: RadioGraphics Update: Pictorial Guide to CAD-RADS 2.0</a>
 </details>
-<details class="card"><summary class="chartbtn">Normal Cardiac &amp; Great Vessel Measurements</summary>
+</div>
+</div>
+<div class="wgroup" data-g="cardiacnorm" data-wheel="heart">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">Normal Cardiac &amp; Great Vessel Measurements</summary>
 <table><tr style="color:var(--mute)"><td>Structure</td><td>Normal / cutoff</td><td>Modality</td></tr>
 <tr><td><b>Ascending thoracic aorta</b></td><td>Aneurysm cutoff <b>&ge;4.5 cm</b>*; CT upper limit of normal 3.6 cm (root at sinuses 3.7 cm; descending 2.5 cm)</td><td>CT</td></tr>
 <tr><td><b>Main pulmonary artery</b></td><td>Dilated <b>&ge;3.1 cm</b>&dagger; (ACR: &ge;3.0 cm or &ge; ascending aorta diameter)</td><td>CT</td></tr>
@@ -584,7 +667,11 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 <a class="src" href="https://doi.org/10.1016/j.echo.2014.11.015" target="_blank">Source: ASE/EACVI 2015, Multimodality Imaging of the Thoracic Aorta (CT normal limits)</a>
 <a class="src" href="https://doi.org/10.1016/j.echo.2014.10.003" target="_blank">Source: Lang et al., ASE/EACVI 2015 Cardiac Chamber Quantification (Tables 2, 4, 8, 13)</a>
 </details>
-<details class="card"><summary class="chartbtn">High-Risk Coronary Plaque Features (CCTA)</summary>
+</div>
+</div>
+<div class="wgroup" data-g="plaque" data-wheel="heart">
+<div class="cards">
+<details class="card" open><summary class="chartbtn">High-Risk Coronary Plaque Features (CCTA)</summary>
 <table><tr style="color:var(--mute)"><td>Feature</td><td>Definition / criteria</td></tr>
 <tr><td><b>Low-attenuation plaque</b></td><td>Non-calcified plaque with internal attenuation &lt;30 HU</td></tr>
 <tr><td><b>Positive remodeling</b></td><td>Remodeling index = outer vessel diameter at plaque ÷ mean outer diameter of proximal &amp; distal reference &gt;1.1 &mdash; Av/[(Ap+Ad)/2] &gt;1.1</td></tr>
@@ -596,10 +683,80 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 <a class="src" href="https://doi.org/10.1007/s12471-024-01903-6" target="_blank">Source: Neth Heart J 2024, &ldquo;Moving towards a uniform diagnosis of CAD on coronary CTA&rdquo; (spotty Ca &lt;3 mm)</a>
 <a class="src" href="https://doi.org/10.1148/rg.220202" target="_blank">Source: RadioGraphics Update: Pictorial Guide to CAD-RADS 2.0</a>
 </details>
+</div>
+</div>
+<div class="wgroup" data-g="mesapct" data-wheel="heart">
+<div class="cards">
 <div class="tile"><a href="https://www.mesa-nhlbi.org/Calcium/input.aspx" target="_blank"><b>MESA CAC Percentile</b><p>Score percentile by age, sex, ethnicity</p></a><a class="src" href="https://www.mesa-nhlbi.org/Calcium/input.aspx" target="_blank">Source: MESA (NHLBI)</a></div>
+</div>
+</div>
+<div class="wgroup" data-g="prevent" data-wheel="heart">
+<div class="cards">
 <div class="tile"><a href="https://tools.acc.org/CVD-Risk-Estimator-Plus/" target="_blank"><b>ASCVD Risk (PREVENT)</b><p>ACC CVD Risk Estimator Plus — PREVENT equations preferred per 2026 guideline (Pooled Cohort Equations are the older 2013 method)</p></a><a class="src" href="https://doi.org/10.1016/j.jacc.2025.11.016" target="_blank">Source: 2026 ACC/AHA Dyslipidemia Guideline, JACC</a></div>
+</div>
+</div>
+<div class="wgroup" data-g="mesachd" data-wheel="heart">
+<div class="cards">
 <div class="tile"><a href="https://www.mesa-nhlbi.org/MESACHDRisk/MesaRiskScore/RiskScore.aspx" target="_blank"><b>MESA 10-Year CHD Risk</b><p>Official MESA risk score with CAC</p></a><a class="src" href="https://doi.org/10.1016/j.jacc.2015.08.035" target="_blank">Source: McClelland et al., J Am Coll Cardiol 2015</a></div>
-</div></section>
+</div>
+</div>
+</div>
+</section>
+<section class="panel" id="links"><h2 class="sec">Important Links</h2>
+<div class="wheel dyn " id="linksWheel" role="group" aria-label="Important Links">
+<button type="button" class="wnode" aria-pressed="true" data-n="0" data-g="rg"><b>Radio<br>Graphics</b><span>RSNA Journal</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="1" data-g="statdx"><b>STATdx</b><span>Diagnoses</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="2" data-g="rp"><b>Radio<br>paedia</b><span>Cases</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="3" data-g="ra"><b>Radiology<br>Assistant</b><span>Reviews</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="4" data-g="cerv"><b>Cervical</b><span>Nodes</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="5" data-g="lseg"><b>Liver</b><span>Segments</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="6" data-g="kidney"><b>AAST</b><span>Kidney 2025</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="7" data-g="acrif"><b>ACR</b><span>Incidental</span></button>
+<div class="hub" aria-live="polite"><small>Important Links</small><b>Radio<br>Graphics</b><span>RSNA Journal</span></div>
+</div>
+<div class="wstage" id="linksStage">
+<div class="wgroup on" data-g="rg" data-wheel="links">
+<div class="grid lgrid">
+<a href="https://pubs.rsna.org/journal/radiographics" target="_blank"><b>RadioGraphics</b><p>RSNA education journal</p></a>
+</div>
+</div>
+<div class="wgroup" data-g="statdx" data-wheel="links">
+<div class="grid lgrid">
+<a href="https://my.statdx.com" target="_blank"><b>STATdx</b><p>Differentials and diagnoses</p></a>
+</div>
+</div>
+<div class="wgroup" data-g="rp" data-wheel="links">
+<div class="grid lgrid">
+<a href="https://radiopaedia.org" target="_blank"><b>Radiopaedia</b><p>Articles and cases</p></a>
+</div>
+</div>
+<div class="wgroup" data-g="ra" data-wheel="links">
+<div class="grid lgrid">
+<a href="https://radiologyassistant.nl" target="_blank"><b>Radiology Assistant</b><p>Teaching reviews</p></a>
+</div>
+</div>
+<div class="wgroup" data-g="cerv" data-wheel="links">
+<div class="grid lgrid">
+<div class="tile"><a href="https://radiologyassistant.nl/head-neck/cervical-node-mapping/cervical-node-map" target="_blank"><b>Cervical Node Levels</b><p>Radiology Assistant illustrated neck node map (levels I–X)</p></a><a class="src" href="https://doi.org/10.1016/j.radonc.2013.10.010" target="_blank">Source: Grégoire et al., Radiother Oncol 2014 (consensus)</a><a class="src" href="https://doi.org/10.1001/archotol.125.4.388" target="_blank">Source: Som et al., Arch Otolaryngol HNS 1999 (imaging classification)</a></div>
+</div>
+</div>
+<div class="wgroup" data-g="lseg" data-wheel="links">
+<div class="grid lgrid">
+<div class="tile"><a href="https://radiologyassistant.nl/abdomen/liver/segmental-anatomy" target="_blank"><b>Liver Segments</b><p>Radiology Assistant illustrated Couinaud segmental anatomy</p></a><a class="src" href="https://radiologyassistant.nl/abdomen/liver/segmental-anatomy" target="_blank">Source: Radiology Assistant, Liver segmental anatomy (Couinaud classification)</a></div>
+</div>
+</div>
+<div class="wgroup" data-g="kidney" data-wheel="links">
+<div class="grid lgrid">
+<div class="tile"><a href="https://journals.lww.com/jtrauma/abstract/2025/03000/kidney_organ_injury_scaling__2025_update.15.aspx" target="_blank"><b>AAST Kidney Injury Scale 2025</b><p>Renal trauma OIS 2025 update (J Trauma)</p></a><a class="src" href="https://doi.org/10.1097/TA.0000000000004509" target="_blank">Source: Keihani et al., J Trauma Acute Care Surg 2025;98(3):448</a></div>
+</div>
+</div>
+<div class="wgroup" data-g="acrif" data-wheel="links">
+<div class="grid lgrid">
+<div class="tile"><a href="https://www.acr.org/clinical-resources/clinical-tools-and-reference/Incidental-Findings" target="_blank" rel="noopener"><b>ACR Incidental Findings</b><p>ACR Incidental Findings Committee white papers hub</p></a><a class="src" href="https://www.acr.org/clinical-resources/clinical-tools-and-reference/Incidental-Findings" target="_blank" rel="noopener">Source: American College of Radiology</a></div>
+</div>
+</div>
+</div>
+</section>
 <section class="panel" id="rads"><h2 class="sec">ACR RADS &middot; tap any RADS</h2>
 <div class="wheel" id="wheel" role="group" aria-label="ACR RADS">
 <button type="button" class="wnode" aria-pressed="true" data-i="0"><b>BI-RADS</b><span>Breast</span></button>
@@ -618,8 +775,21 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 </section>
 
 <section id="followup" class="panel">
-<h2 class="sec">Followup Manager &mdash; ACR Incidental Findings &amp; Fleischner</h2>
-<div class="fu-grid" id="fuGrid" role="group" aria-label="Select organ system"></div>
+<h2 class="sec">Followup Manager</h2>
+<div class="wheel dyn n11" id="fuWheel" role="group" aria-label="Followup Manager organs">
+<button type="button" class="wnode" aria-pressed="true" data-n="0" data-fu="lung"><b>Lung</b><span>Fleischner</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="1" data-fu="adrenal"><b>Adrenal</b><span>ACR 2017</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="2" data-fu="renal"><b>Renal</b><span>Bosniak</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="3" data-fu="liver"><b>Liver</b><span>ACR 2017</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="4" data-fu="pancreas"><b>Pancreas</b><span>ACR 2017</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="5" data-fu="thyroid"><b>Thyroid</b><span>ACR 2015</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="6" data-fu="ovarian"><b>Ovarian</b><span>ACR 2020</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="7" data-fu="spleen"><b>Spleen</b><span>ACR 2013</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="8" data-fu="gb"><b class="lng">Gallbladder</b><span>Polyps/CBD</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="9" data-fu="ln"><b>Lymph</b><span>Nodes</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="10" data-fu="pituitary"><b>Pituitary</b><span>&amp; Pineal</span></button>
+<div class="hub" aria-live="polite"><small>Followup</small><b>Lung</b><span>Fleischner</span></div>
+</div>
 <div class="fu-card" id="fuCard" aria-live="polite">
   <div class="fu-head">
     <div><h3 id="fuTitle">Lung Nodules</h3><div class="fu-sub" id="fuSub"></div></div>
@@ -696,21 +866,25 @@ function cs(){
 }
 </script>
 <script>
-function show(p){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));
+const TABMAP={res:'links',charts:'tools',calc:'tools'};
+function normTab(p){p=TABMAP[p]||p;return ['rads','followup','tools','heart','links'].includes(p)?p:null;}
+function show(p){p=normTab(p)||'rads';document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));
 document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id===p));document.body.classList.toggle('rads-on',p==='rads');try{localStorage.tab=p}catch(e){}}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.p));
-const h=location.hash.slice(1);show(['res','rads','followup','charts','calc','heart'].includes(h)?h:(localStorage.tab||'res'));if(location.hash){scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),0)}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{show(t.dataset.p);try{history.replaceState(null,'','#'+t.dataset.p)}catch(e){}});
+const h=location.hash.slice(1);let saved=null;try{saved=localStorage.tab}catch(e){}
+show(normTab(h)||normTab(saved)||'rads');
+addEventListener('hashchange',()=>{const t=normTab(location.hash.slice(1));if(t)show(t);});if(location.hash){scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),0)}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 </script>
 <script>
 const RADS=[{"n": "BI-RADS", "org": "Breast", "ver": "v2025 Manual", "scope": "Standardized breast imaging terminology, reporting, assessment and management for mammography, ultrasound, MRI and CEM.", "links": [["Quick Ref. Guide (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/BI-RADS/BIRADS-Quick-Reference-Guide.pdf"], ["What&rsquo;s New in v2025 (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/BI-RADS/BIRADS-v2025-Whats-New.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS"}, {"n": "C-RADS", "org": "CT Colonography", "ver": "v2023", "scope": "Standardized reporting of colonic and extracolonic findings on CT colonography.", "links": [["v2023 Categories (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/C-RADS/C-RADS-v2023-Colonic-and-Extracolonic-Assessment-Categories.pdf"], ["v2023 Summary of Changes (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/C-RADS/C-RADS-v2023-Summary-of-Changes.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/C-RADS"}, {"n": "LI-RADS", "org": "Liver", "ver": "CT/MRI v2018 &middot; US &amp; TRA v2024 &middot; CEUS v2027", "scope": "Liver imaging reporting for HCC surveillance, diagnosis and treatment response.", "links": [["CT/MRI v2018 (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CT-MRI-2018-Core.pdf"], ["US Surveillance v2024 (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-US-Surveillance-v2024-Core.pdf"], ["TRA Non-radiation (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CTMR-Nonradiation-TRA-v2024-Core.pdf"], ["TRA Radiation (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CTMR-Radiation-TRA-v2024-Core.pdf"], ["CEUS v2027 Core (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/CEUS-LI-RADS-2027-Core.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS"}, {"n": "Lung-RADS", "org": "Lung CT Screening", "ver": "v2026", "scope": "Assessment categories and management for lung cancer screening CT.", "links": [["v2026 Categories (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-2026-Assessment-Categories.pdf"], ["v2026 Table and Notes (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-v2026-Table-and-Notes.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/Lung-RADS"}, {"n": "NI-RADS", "org": "Head &amp; Neck", "ver": "MRI v2025", "scope": "Post-treatment surveillance categories for head and neck cancer.", "links": [["MRI v2025 (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/NI-RADS/NIRADS-MRI-2025-Assessment-Categories.pdf"], ["PET/CT Management Table (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/NI-RADS/NIRADS-PET-CT-Management-Table.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/NI-RADS"}, {"n": "O-RADS", "org": "Ovarian &amp; Adnexal", "ver": "US v2022 &middot; MRI", "scope": "Risk assessment of ovarian and adnexal lesions on ultrasound and MRI.", "links": [["US v2022 Categories (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/O-RADS/O-RADS--Ultrasound-v2022-Assessment-Categories.pdf"], ["MRI Risk Stratification (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/O-RADS/O-RADS-MRI-Risk-Score-Assessment.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/O-RADS"}, {"n": "PE-RADS", "org": "Pulmonary Embolism", "ver": "v2026", "scope": "Assessment categories for acute pulmonary embolism on CT and MR angiography.", "links": [["v2026 Categories (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/PE-RADS/PE-RADS-Assessment-Categories.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/pe-rads"}, {"n": "PI-RADS", "org": "Prostate", "ver": "v2.1", "scope": "Assessment of prostate MRI for clinically significant prostate cancer.", "links": [["v2.1 Full Document (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/PI-RADS/PIRADS-2019.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/PI-RADS"}, {"n": "TI-RADS", "org": "Thyroid", "ver": "2017", "scope": "Thyroid nodule ultrasound risk stratification and FNA/follow-up guidance.", "links": [["Assessment Categories Chart (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/TI-RADS/TI-RADS-Assessment-Categories-Alternative-chart.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/TI-RADS"}, {"n": "VI-RADS", "org": "Bladder (Vesical)", "ver": "ACR VI-RADS", "scope": "Multiparametric MRI scoring of the likelihood of muscle-invasive bladder cancer.", "links": [["ACR VI-RADS Steering Committee article", "https://www.europeanurology.com/article/S0302-2838(24)02606-X/fulltext"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/vi-rads"}];
 function showRads(i){const r=RADS[i];
-document.querySelectorAll('.wnode').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+document.querySelectorAll('#rads .wnode').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
 hubN.textContent=r.n;hubO.innerHTML=r.org;
 rcard.innerHTML='<div class="rtop"><h3>'+r.n+' <span style="font-weight:400;color:var(--silver);font-size:15px">'+r.org+'</span></h3><span class="rver">'+r.ver+'</span></div><p>'+r.scope+'</p><div class="rlinks">'
 +r.links.map(l=>'<a class="rbtn" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>').join('')
 +'<a class="rbtn page" href="'+r.page+'" target="_blank" rel="noopener">ACR '+r.n+' page</a></div>';}
-document.querySelectorAll('.wnode').forEach(b=>b.onclick=()=>showRads(+b.dataset.i));
+document.querySelectorAll('#rads .wnode').forEach(b=>b.onclick=()=>showRads(+b.dataset.i));
 showRads(0);
 </script>
 
@@ -1354,7 +1528,7 @@ FU_ORGANS.forEach(o => {
   o.fields.forEach(f => { state[o.id][f.k] = f.opts[0][0]; });
 });
 
-const grid = document.getElementById('fuGrid');
+const grid = document.getElementById('fuWheel');
 const titleEl = document.getElementById('fuTitle');
 const subEl = document.getElementById('fuSub');
 const formEl = document.getElementById('fuForm');
@@ -1367,24 +1541,19 @@ const resetBtn = document.getElementById('fuReset');
 let lastReport = '';
 
 function renderGrid(){
-  grid.innerHTML = '';
-  FU_ORGANS.forEach(o => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'fu-btn';
-    b.dataset.fu = o.id;
-    b.setAttribute('aria-pressed', o.id === activeId ? 'true' : 'false');
-    b.innerHTML = '<b>' + o.short + '</b><span>' + o.sub + '</span>';
-    b.onclick = () => selectFu(o.id);
-    grid.appendChild(b);
+  grid.querySelectorAll('.wnode[data-fu]').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.fu === activeId ? 'true' : 'false');
+    b.onclick = () => selectFu(b.dataset.fu);
   });
-  const hub = document.createElement('a');
-  hub.className = 'fu-btn fu-hub';
-  hub.href = ACR_HUB;
-  hub.target = '_blank';
-  hub.rel = 'noopener';
-  hub.innerHTML = '<b>ACR Hub ↗</b><span>All White Papers</span>';
-  grid.appendChild(hub);
+  updateFuHub();
+}
+function updateFuHub(){
+  const org = FU_ORGANS.find(o => o.id === activeId);
+  const hub = grid.querySelector('.hub');
+  if(!org || !hub) return;
+  const node = grid.querySelector('.wnode[data-fu="' + activeId + '"]');
+  hub.querySelector('b').innerHTML = node ? node.querySelector('b').innerHTML : org.short;
+  hub.querySelector('span').innerHTML = node ? node.querySelector('span').innerHTML : org.sub;
 }
 
 function renderAnswer(){
@@ -1447,7 +1616,8 @@ function renderForm(){
 function selectFu(id){
   if(!FU_ORGANS.some(o => o.id === id)) return;
   activeId = id;
-  grid.querySelectorAll('.fu-btn[data-fu]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fu === id ? 'true' : 'false'));
+  grid.querySelectorAll('.wnode[data-fu]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fu === id ? 'true' : 'false'));
+  updateFuHub();
   renderForm();
 }
 window.selectFu = selectFu;
@@ -1547,8 +1717,8 @@ function copyText(txt, btn){
 
 /* ---------- tag existing items ---------- */
 window.__copyText = copyText;
-const panelName = {res:'Resources', rads:'ACR RADS', followup:'Followup', charts:'Charts', calc:'Calculators', heart:'Heart'};
-document.querySelectorAll('#charts .tile').forEach(t=>{
+const panelName = {links:'Important Links', rads:'ACR RADS', followup:'Followup Manager', tools:'Common Tools', heart:'Cardiovascular'};
+document.querySelectorAll('#tools .tile, #links .tile').forEach(t=>{
   const n=t.querySelector('b').textContent;
   if(/AAST/.test(n)) t.dataset.cat='trauma';
   else if(/Fleischner/.test(n)) t.dataset.cat='incidentalomas';
@@ -1556,7 +1726,7 @@ document.querySelectorAll('#charts .tile').forEach(t=>{
   else t.dataset.cat='oncology';
 });
 const catByName = {'Breast Density':'oncology','Amniotic Fluid':'measurements','DEXA':'oncology','Tumor Markers':'oncology','Liver Injury':'trauma','Spleen Injury':'trauma'};
-document.querySelectorAll('#charts details.card').forEach(c=>{
+document.querySelectorAll('#tools details.card').forEach(c=>{
   if(c.dataset.cat) return;
   const n=c.querySelector('summary').textContent;
   for(const k in catByName){ if(n.includes(k)) c.dataset.cat=catByName[k]; }
@@ -1576,14 +1746,15 @@ function addItem(el, label, panel, kind, extra){
   items.push(Object.assign({id, label, panel, el, kind, text:(el.textContent||'')}, extra||{}));
   return id;
 }
-document.querySelectorAll('#res .grid > a').forEach(a=>addItem(a, a.querySelector('b').textContent.trim(), 'res', 'link'));
-items.forEach(it=>{ if(it.panel==='res') it.noStar=true; });
-document.querySelectorAll('#charts .tile').forEach(t=>addItem(t, t.querySelector('b').textContent.trim(), 'charts', 'tile'));
-document.querySelectorAll('#heart .tile').forEach(t=>addItem(t, t.querySelector('b').textContent.trim(), 'heart', 'tile'));
-document.querySelectorAll('#charts details.card').forEach(c=>addItem(c, c.querySelector('summary').textContent.trim(), 'charts', 'card'));
-document.querySelectorAll('#heart details.card').forEach(c=>addItem(c, c.querySelector('summary').textContent.trim(), 'heart', 'card'));
+document.querySelectorAll('#links .grid > a').forEach(a=>addItem(a, a.querySelector('b').textContent.trim(), 'links', 'link', {id:'res-'+slug(a.querySelector('b').textContent.trim())}));
+items.forEach(it=>{ if(it.panel==='links' && it.kind==='link') it.noStar=true; });
+document.querySelectorAll('#tools .tile, #links .tile').forEach(t=>{ if(t.closest('#links') && /AAST Kidney/.test(t.querySelector('b').textContent)) return; const n=t.querySelector('b').textContent.trim(); addItem(t, n, t.closest('.panel').id, 'tile', {id:'charts-'+slug(n)}); });
+document.querySelectorAll('#heart .tile').forEach(t=>{ const n=t.querySelector('b').textContent.trim(); addItem(t, n, 'heart', 'tile', {id:'heart-'+slug(n)}); });
 const calcIds=['calc-ellipsoid','calc-washout','calc-cs','calc-tirads','calc-fleischner'];
-document.querySelectorAll('#calc details.card').forEach((c,i)=>addItem(c, c.querySelector('summary').textContent.trim(), 'calc', 'card', {id:calcIds[i]}));
+const calcCardsAll=[...document.querySelectorAll('#tools details.card')].filter(x=>x.id==='tiradsCard'||x.id==='fleischCard'||/^(Ellipsoid Volume|Adrenal Washout|Adrenal MRI)/.test(x.querySelector('summary').textContent));
+calcCardsAll.forEach((c,i)=>addItem(c, c.querySelector('summary').textContent.trim(), 'tools', 'card', {id:calcIds[i]}));
+document.querySelectorAll('#tools details.card').forEach(c=>{ if(c.dataset.favid) return; const n=c.querySelector('summary').textContent.trim(); addItem(c, n, 'tools', 'card', {id:'charts-'+slug(n)}); });
+document.querySelectorAll('#heart details.card').forEach(c=>addItem(c, c.querySelector('summary').textContent.trim(), 'heart', 'card'));
 document.querySelectorAll('#rads .wnode').forEach(b=>{
   const i=+b.dataset.i, n=b.querySelector('b').textContent.trim();
   items.push({id:'rads-'+slug(n), label:n, panel:'rads', el:b, kind:'rads', radsIndex:i, text:n+' '+b.textContent+' ACR RADS'});
@@ -1637,6 +1808,7 @@ function renderFavs(){
 
 /* ---------- navigation ---------- */
 function setFilter(cat){
+  if(!document.getElementById('fpills')) return;
   document.querySelectorAll('#fpills .fpill').forEach(p=>p.setAttribute('aria-pressed', p.dataset.cat===cat));
   document.querySelectorAll('#charts .tile[data-cat], #charts details.card[data-cat]').forEach(el=>{ el.classList.toggle('hidden-f', cat!=='all' && el.dataset.cat!==cat); });
   const qr=document.querySelector('#charts h2.sec[style]');
@@ -1647,8 +1819,9 @@ function setFilter(cat){
 function goTo(id){
   const it=items.find(x=>x.id===id); if(!it) return;
   show(it.panel);
-  if(it.panel==='charts') setFilter('all');
   let target=it.el;
+  const grp=it.el.closest && it.el.closest('.wgroup');
+  if(grp && window.__selectGroup){ window.__selectGroup(grp.dataset.wheel, grp.dataset.g); }
   if(it.kind==='card'){ it.el.open=true; }
   if(it.kind==='rads'){ showRads(it.radsIndex); placeRadsStar(); target=document.getElementById('wheel'); }
   if(it.kind==='followup'){ if(window.selectFu) window.selectFu(it.fuId); target=document.getElementById('fuCard'); }
@@ -1692,7 +1865,7 @@ function addActions(card, copyFn, clearFn){
   anchor.insertAdjacentElement('afterend', row);
   return row;
 }
-const calcCards=[...document.querySelectorAll('#calc details.card')];
+const calcCards=[...document.querySelectorAll('#tools details.card')];
 // Ellipsoid: single-line quick entry
 const ell=calcCards[0];
 const quick=document.createElement('input'); quick.id='eQ'; quick.type='text'; quick.inputMode='decimal'; quick.placeholder='Quick entry: e.g. 4.2 x 3.1 x 3.8'; quick.autocomplete='off';
@@ -1788,6 +1961,47 @@ $('#flClear').onclick=()=>{ flState.type=flState.num=flState.size=flState.risk=f
 /* ---------- init ---------- */
 flLayout(); flUpdate(); trUpdate();
 placeRadsStar(); if(window.__fuApi) placeFuStar(window.__fuApi.FU_ORGANS[0].id); renderFavs(); syncStars();
+})();
+</script>
+<script id="wheel5js">
+(function(){
+/* Shared radial wheel: N nodes at angle -pi/2 + i*2pi/N */
+function layout(wheel){
+  const nodes=[...wheel.querySelectorAll('.wnode')];
+  const N=nodes.length; if(!N) return;
+  const rx=39, ry=41;
+  nodes.forEach((n,i)=>{
+    const a=-Math.PI/2 + i*2*Math.PI/N;
+    n.style.left=(50+rx*Math.cos(a)).toFixed(2)+'%';
+    n.style.top=(50+ry*Math.sin(a)).toFixed(2)+'%';
+  });
+}
+document.querySelectorAll('.wheel.dyn').forEach(layout);
+
+const WHEELS={tools:'toolsWheel', heart:'heartWheel', links:'linksWheel'};
+function selectGroup(panel, g){
+  const wid=WHEELS[panel]; if(!wid) return;
+  const wheel=document.getElementById(wid); if(!wheel) return;
+  const nodes=[...wheel.querySelectorAll('.wnode')];
+  const node=nodes.find(n=>n.dataset.g===g) || nodes[0];
+  if(!node) return;
+  nodes.forEach(n=>n.setAttribute('aria-pressed', n===node ? 'true':'false'));
+  const hub=wheel.querySelector('.hub');
+  hub.querySelector('b').innerHTML=node.querySelector('b').innerHTML;
+  hub.querySelector('span').innerHTML=node.querySelector('span').innerHTML;
+  document.querySelectorAll('.wgroup[data-wheel="'+panel+'"]').forEach(gr=>{
+    const on=gr.dataset.g===node.dataset.g;
+    gr.classList.toggle('on', on);
+    if(on) gr.querySelectorAll('details.card').forEach(d=>{ d.open=true; });
+  });
+}
+window.__selectGroup=selectGroup;
+Object.keys(WHEELS).forEach(panel=>{
+  const wheel=document.getElementById(WHEELS[panel]); if(!wheel) return;
+  wheel.querySelectorAll('.wnode').forEach(n=>n.addEventListener('click', ()=>selectGroup(panel, n.dataset.g)));
+  const first=wheel.querySelector('.wnode[aria-pressed="true"]') || wheel.querySelector('.wnode');
+  if(first) selectGroup(panel, first.dataset.g);
+});
 })();
 </script>
 </body></html>
