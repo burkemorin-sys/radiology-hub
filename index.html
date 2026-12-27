@@ -115,6 +115,57 @@ body.rads-on #q{display:none}
 .wnode[data-i="8"]{left:12.91%;top:37.33%}
 .wnode[data-i="9"]{left:27.08%;top:16.83%}
 </style>
+
+<style id="ux14">
+#q{margin:0 0 10px}
+body.rads-on #q{display:block}
+.qhint{font-size:12px;color:var(--mute);margin:-4px 0 8px}
+#qres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+#qres:empty{display:none}
+.qpill,.favbtn,.fpill,.opt,.copybtn,.clrbtn{font-family:inherit;cursor:pointer;border-radius:12px;border:1px solid #6b717b;color:#f2f4f7;
+background:linear-gradient(180deg,#3a3f47 0%,#1c1f24 55%,#0d0e11 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #000}
+.qpill{min-height:46px;padding:6px 14px;font-size:15px;font-weight:600;text-align:left}
+.qpill small{display:block;font-weight:400;color:#b8bec7;font-size:12px}
+#favwrap{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.favlbl{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+#favs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;flex:1}
+.favbtn{flex:0 0 auto;min-height:46px;padding:6px 14px;font-size:15px;font-weight:700;white-space:nowrap;background:linear-gradient(180deg,#f4f6f8 0%,#c4c9d1 45%,#8d939c 100%);color:#000;border-color:#e6e9ee;box-shadow:inset 0 1px 0 #fff,0 3px 0 #3a3d42}
+.favbtn:active,.qpill:active,.opt:active,.copybtn:active,.clrbtn:active{transform:translateY(2px)}
+.favempty{color:var(--mute);font-size:14px;align-self:center}
+.favstar{flex:0 0 auto;min-width:48px;min-height:44px;margin-left:8px;border-radius:10px;border:1px solid #6b717b;background:#0d0e11;color:#8d939c;font-size:24px;line-height:1;cursor:pointer}
+.favstar[aria-pressed=true]{color:#ffd75a;border-color:#ffd75a;background:#1a1708}
+summary.chartbtn .favstar{margin-left:auto;margin-right:10px}
+summary.chartbtn{gap:6px}
+.tile{position:relative}
+.tile>.favstar{position:absolute;top:8px;right:8px;z-index:2;width:48px;height:44px}
+.tile>a:first-child{padding-right:64px}
+.rstar{display:flex;justify-content:flex-end;margin:0 0 6px}
+#fpills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.fpill{min-height:46px;padding:6px 14px;font-size:15px;font-weight:700}
+.fpill[aria-pressed=true]{background:linear-gradient(180deg,#f4f6f8 0%,#c4c9d1 45%,#8d939c 100%);color:#000;border-color:#e6e9ee}
+.hidden-f{display:none!important}
+.card table.qt td,.card table.qt th{padding:8px 6px!important;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.card table.qt th{color:var(--mute);font-size:13px}
+.card h3.sub{margin:14px 0 6px;font-size:16px;color:#fff}
+.optgrp{margin:10px 0}
+.optlbl{font-size:14px;font-weight:700;color:#dfe3e8;margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:46px;padding:6px 12px;font-size:15px;font-weight:600}
+.opt small{font-weight:400;opacity:.8;margin-left:4px}
+.opt[aria-pressed=true]{background:linear-gradient(180deg,#ffffff,#d0d0d0 45%,#9a9a9a 75%,#7a7a7a);color:#000;border-color:#fff}
+.card input.inl{margin:0 0 8px}
+.toolout{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid #6b717b;background:#0b0c0f}
+.toolout .big{font-size:24px;font-weight:800;color:#fff;margin:0}
+.toolout .rec{font-size:17px;color:#f2f4f7;margin:6px 0 0}
+.toolout .sub2{font-size:13px;color:#b8bec7;margin:6px 0 0}
+.actrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.copybtn,.clrbtn{min-height:46px;padding:6px 16px;font-size:15px;font-weight:700}
+.copybtn.done{background:linear-gradient(180deg,#ffffff,#d0d0d0 45%,#9a9a9a 75%,#7a7a7a);color:#000}
+.bclass{border-top:1px solid var(--line);padding-top:4px}.bclass p{font-size:14px;margin:6px 0}.lnkbtn{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border-radius:10px;border:1px solid #6b717b;color:#f2f4f7;text-decoration:none;font-weight:600;font-size:14px;background:#15171b}
+.flash{outline:3px solid #ffd75a;outline-offset:3px;transition:outline .2s}
+@media (max-width:760px){#favs{flex-wrap:wrap;overflow-x:visible}.favlbl{display:none}.opt{font-size:14px;padding:6px 10px}}
+details.card,.tile,.wheel{scroll-margin-top:84px}
+</style>
 </head><body>
 <header><div class="bar"><h1>Radiology Hub</h1>
 <nav class="tabs" role="tablist">
@@ -125,14 +176,16 @@ body.rads-on #q{display:none}
 <button class="tab" role="tab" aria-selected="false" data-p="rads">ACR RADS</button>
 </nav></div></header>
 <main>
-<input id="q" placeholder="Search all three (press Enter)…" onkeydown="if(event.key==='Enter'){const v=encodeURIComponent(this.value);open('https://radiopaedia.org/search?q='+v);open('https://my.statdx.com/search?q='+v);open('https://www.google.com/search?q=site:radiologyassistant.nl+'+v)}">
+<input id="q" type="search" autocomplete="off" placeholder="Search the hub: RADS, charts, calculators…">
+<div id="qres" aria-live="polite"></div>
+<div id="favwrap"><span class="favlbl">&#9733; Favorites</span><div id="favs" aria-label="Favorites"></div></div>
 <section class="panel on" id="res"><h2 class="sec">Resources</h2><div class="grid">
 <a href="https://pubs.rsna.org/journal/radiographics" target="_blank"><b>RadioGraphics</b><p>RSNA education journal</p></a>
 <a href="https://my.statdx.com" target="_blank"><b>STATdx</b><p>Differentials and diagnoses</p></a>
 <a href="https://radiopaedia.org" target="_blank"><b>Radiopaedia</b><p>Articles and cases</p></a>
 <a href="https://radiologyassistant.nl" target="_blank"><b>Radiology Assistant</b><p>Teaching reviews</p></a>
 </div></section>
-<section class="panel" id="charts"><h2 class="sec">Reporting charts &amp; guidelines</h2><div class="grid">
+<section class="panel" id="charts"><h2 class="sec">Reporting charts &amp; guidelines</h2><div id="fpills" role="group" aria-label="Chart categories"><button type="button" class="fpill" data-cat="all" aria-pressed="true">All</button><button type="button" class="fpill" data-cat="incidentalomas" aria-pressed="false">Incidentalomas</button><button type="button" class="fpill" data-cat="trauma" aria-pressed="false">Trauma &amp; Grading</button><button type="button" class="fpill" data-cat="measurements" aria-pressed="false">Measurements</button><button type="button" class="fpill" data-cat="oncology" aria-pressed="false">Oncology &amp; Bone</button></div><div class="grid">
 
 
 
@@ -237,6 +290,109 @@ body.rads-on #q{display:none}
 <a class="src" href="https://www.aast.org/static/journal_pdf_1ea6c353-e5b1-40d7-85ab-2a7cb76e886a/1ea6c353-e5b1-40d7-85ab-2a7cb76e886a.pdf" target="_blank">Full text (AAST-hosted PDF)</a>
 <a class="src" href="https://www.aast.org/resources/trauma-tools/injury-scoring-scale.html" target="_blank">AAST Injury Scoring Scales</a>
 </details>
+
+<details class="card" data-cat="incidentalomas"><summary class="chartbtn">Bosniak Classification v2019 (Renal Cysts)</summary>
+<div class="bclass"><h3 class="sub">Bosniak I</h3><p><b>CT:</b> Well-defined, thin (&le;2 mm) smooth wall; homogeneous simple fluid (&minus;9 to 20 HU); no septa or calcifications; wall may enhance.</p><p><b>MRI:</b> Well-defined, thin (&le;2 mm) smooth wall; homogeneous simple fluid (signal similar to CSF); no septa or calcifications; wall may enhance.</p><p><b>Report:</b> Benign simple renal cyst requiring no follow-up.</p></div>
+<div class="bclass"><h3 class="sub">Bosniak II</h3><p><b>CT</b> &mdash; well-defined, thin (&le;2 mm) smooth walls. Six types: (1) cystic masses with thin (&le;2 mm) and few (1&ndash;3) septa; septa and wall may enhance; calcification of any type; (2) homogeneous hyperattenuating (&ge;70 HU) masses at noncontrast CT; (3) homogeneous nonenhancing masses &gt;20 HU at renal mass protocol CT, may have calcification of any type; (4) homogeneous masses &minus;9 to 20 HU at noncontrast CT; (5) homogeneous masses 21 to 30 HU at portal venous phase CT; (6) homogeneous low-attenuation masses too small to characterize.</p><p><b>MRI</b> &mdash; well-defined, thin (&le;2 mm) smooth walls. Three types: (1) cystic masses with thin (&le;2 mm) and few (1&ndash;3) enhancing septa; any nonenhancing septa; calcification of any type; (2) homogeneous masses markedly hyperintense at T2-weighted imaging (similar to CSF) at noncontrast MRI; (3) homogeneous masses markedly hyperintense at T1-weighted imaging (approximately &times;2.5 normal renal parenchymal signal intensity) at noncontrast MRI.</p><p><b>Report:</b> Benign (or likely benign) Bosniak II renal cyst/mass requiring no follow-up.</p></div>
+<div class="bclass"><h3 class="sub">Bosniak IIF</h3><p><b>CT:</b> Cystic masses with a smooth minimally thickened (3 mm) enhancing wall, or smooth minimally thickened (3 mm) enhancing septa, or many (&ge;4) smooth thin (&le;2 mm) enhancing septa.</p><p><b>MRI:</b> (1) Same as CT; or (2) cystic masses heterogeneously hyperintense at unenhanced fat-saturated T1-weighted imaging.</p><p><b>Report:</b> Bosniak IIF cystic renal mass. Large majority are benign; when malignant, nearly all are indolent. Generally followed by imaging at 6 and 12 months, then annually for a total of 5 years to assess for morphologic change.</p></div>
+<div class="bclass"><h3 class="sub">Bosniak III</h3><p><b>CT and MRI:</b> One or more enhancing thick (&ge;4 mm) or enhancing irregular (displaying &le;3 mm obtusely margined convex protrusions) walls or septa.</p><p><b>Report:</b> Bosniak III cystic renal mass. Intermediate probability of being malignant. If not already obtained, consider urology consultation.</p></div>
+<div class="bclass"><h3 class="sub">Bosniak IV</h3><p><b>CT and MRI:</b> One or more enhancing nodule(s): &ge;4 mm convex protrusion with obtuse margins, or a convex protrusion of any size with acute margins.</p><p><b>Report:</b> Bosniak IV cystic renal mass. Large majority are malignant. If not already obtained, consider urology consultation.</p></div>
+<p style="font-size:13px;opacity:.85">Apply after infectious, inflammatory, or vascular etiologies and necrotic solid masses are excluded. If features of more than one class are present, assign the highest class. Abundant thick or nodular calcification, a hyperattenuating homogeneous nonenhancing mass, or a heterogeneous mass on CT may be better assessed with MRI before assigning a class. A cystic mass is one in which less than ~25% is enhancing tissue.</p>
+<a class="src" href="https://doi.org/10.1148/radiol.2019182646" target="_blank" rel="noopener">Source: Silverman et al., Bosniak Classification of Cystic Renal Masses, Version 2019, Radiology 2019;292:475 (Tables 2 and 4)</a>
+</details>
+<details class="card" data-cat="incidentalomas"><summary class="chartbtn">ACR Incidental Pancreatic Cysts (2017)</summary>
+<p style="font-size:13px;opacity:.85">For incidentally detected cysts in asymptomatic adults (&ge;18 y). Not for cysts with related symptoms (jaundice, weight loss, palpable mass, steatorrhea) or abnormal labs (e.g., elevated amylase).</p>
+<table class="qt"><tr><th>Size at presentation</th><th>Summary of recommendation</th></tr>
+<tr><td><b>&lt;1.5 cm</b></td><td>Age &lt;65: reimage yearly &times;5; if stable over the initial 5 years, reimage every 2 years &times;2; stop if stable over a minimum of 9 years. Age 65&ndash;79: reimage every 2 years &times;5; stop if stable over 10 years. Interval growth that stays &lt;1.5 cm: reimage yearly or EUS/FNA. Growth to &ge;1.5 cm: move to the 1.5&ndash;2.5 cm pathway or EUS/FNA.</td></tr>
+<tr><td><b>1.5&ndash;2.5 cm</b>, MPD communication established</td><td>1.5&ndash;1.9 cm: reimage yearly &times;5, then every 2 years &times;2; stop if stable over 9 years. 2.0&ndash;2.5 cm: reimage every 6 months &times;4, then yearly &times;2, then every 2 years &times;3; stop if stable over 10 years. Growth: EUS/FNA (or continued imaging if still &lt;2.5 cm in the 1.5&ndash;1.9 cm group).</td></tr>
+<tr><td><b>1.5&ndash;2.5 cm</b>, MPD communication absent or indeterminate</td><td>Imaging follow-up or EUS/FNA. Imaging arm: reimage every 6 months &times;4, then yearly &times;2, then every 2 years &times;3; stop if stable over 10 years. EUS/FNA arm: if SCA, cPNET, or pseudocyst, manage by diagnosis; if mucinous or indeterminate, reimage every 6 months &times;4, then yearly &times;2; stop if stable over 10 years.</td></tr>
+<tr><td><b>&gt;2.5 cm</b></td><td>SCA &gt;4 cm: surgical consultation for consideration of resection. Low-risk by imaging: reimage every 6 months &times;4; if stable over the initial 2 years, reimage yearly &times;2, then every 2 years &times;3; stop if stable over 10 years. High-risk by imaging, or growth: EUS/FNA &plusmn; surgical consultation. Many centers aspirate all cysts &gt;3 cm.</td></tr>
+<tr><td><b>Age &ge;80</b> at presentation</td><td>Separate chart. &le;2.5 cm: reimage every 2 years; stop if stable. &gt;2.5 cm low-risk: reimage every 2 years; stop if stable. Growth or high-risk: EUS/FNA &plusmn; surgical consultation, only if the patient is a surgical candidate.</td></tr>
+</table>
+<h3 class="sub">Worrisome features</h3>
+<p style="font-size:14px">Cyst &ge;3 cm &middot; thickened/enhancing cyst wall &middot; nonenhancing mural nodule &middot; main pancreatic duct caliber &gt;7 mm.</p>
+<h3 class="sub">High-risk stigmata</h3>
+<p style="font-size:14px">Obstructive jaundice with cyst in head of pancreas &middot; enhancing solid component within cyst &middot; main pancreatic duct caliber &ge;10 mm in absence of obstruction.</p>
+<p style="font-size:13px;opacity:.85">Any mural nodule, wall thickening, MPD dilation &ge;7 mm, or biliary obstruction/jaundice should prompt immediate EUS/FNA and surgical evaluation regardless of size or growth. Growth: cysts &lt;0.5 cm, 100% increase in long-axis diameter; 0.5 to &lt;1.5 cm, 50% increase; &ge;1.5 cm, 20% increase. Growth &gt;2 mm/year suggests a more aggressive cyst. Most patients: follow-up for 9&ndash;10 years, stopping at age 80.</p>
+<a class="src" href="https://doi.org/10.1016/j.jacr.2017.03.010" target="_blank" rel="noopener">Source: Megibow et al., ACR Incidental Findings Committee white paper, JACR 2017;14:911 (Charts 1&ndash;4, Table 1)</a>
+</details>
+<details class="card" data-cat="incidentalomas"><summary class="chartbtn">Gallbladder Polyps &mdash; SRU 2022 Consensus</summary>
+<table class="qt"><tr><th>Risk category (morphology)</th><th>Size</th><th>Recommendation</th></tr>
+<tr><td rowspan="3"><b>Extremely low risk</b><br>Pedunculated, ball-on-the-wall or thin stalk</td><td>&le;9 mm</td><td>No follow-up</td></tr>
+<tr><td>10&ndash;14 mm</td><td>Follow-up US at 6, 12, and 24 months (surgical consultation may be an option)</td></tr>
+<tr><td>&ge;15 mm</td><td>Surgical consultation</td></tr>
+<tr><td rowspan="4"><b>Low risk</b><br>Pedunculated with thick/wide stalk, or sessile</td><td>&le;6 mm</td><td>No follow-up</td></tr>
+<tr><td>7&ndash;9 mm</td><td>Follow-up US at 12 months</td></tr>
+<tr><td>10&ndash;14 mm</td><td>Follow-up US at 6, 12, 24, and 36 months, or surgical consultation</td></tr>
+<tr><td>&ge;15 mm</td><td>Surgical consultation</td></tr>
+<tr><td rowspan="2"><b>Indeterminate risk</b><br>Focal wall thickening &ge;4 mm adjacent to the polyp</td><td>&le;6 mm</td><td>Follow-up US at 6, 12, 24, and 36 months, or surgical consultation</td></tr>
+<tr><td>&ge;7 mm</td><td>Surgical consultation</td></tr>
+</table>
+<p style="font-size:13px;opacity:.85">On follow-up, growth &ge;4 mm within 12 months, or reaching the category's threshold size, prompts surgical consultation; a decrease &ge;4 mm ends follow-up. Round size to the nearest mm; manage by the largest polyp (number and vascularity do not change the category). If the category is unclear, use low risk. Optional: extremely low risk polyps may be managed as low risk in patients of North Indian or Indigenous North/South American heritage. Excluded: primary sclerosing cholangitis (ACG guideline), suspected invasive malignancy, and polyps indistinguishable from tumefactive sludge or adenomyomatosis.</p>
+<a class="src" href="https://doi.org/10.1148/radiol.213079" target="_blank" rel="noopener">Source: Kamaya et al., SRU consensus conference recommendations, Radiology 2022;305:277</a>
+<a class="src" href="https://radiopaedia.org/articles/sru-management-guidelines-for-gallbladder-polyps" target="_blank" rel="noopener">Summary table: Radiopaedia, SRU management guidelines for gallbladder polyps</a>
+</details>
+<details class="card" data-cat="incidentalomas"><summary class="chartbtn">ACR Adrenal Incidentaloma Pathway (2017)</summary>
+<p style="font-size:13px;opacity:.85">Incidental, asymptomatic adrenal mass &ge;1 cm on CT or MRI in an adult. Consider biochemical evaluation for functional status, and exclude pheochromocytoma before biopsy or resection.</p>
+<table class="qt"><tr><th>Finding</th><th>Recommendation</th></tr>
+<tr><td><b>Diagnostic benign features</b></td><td>Myelolipoma, no enhancement (cyst/hemorrhage), calcification, &le;10 HU, or signal drop on chemical-shift MRI: benign, no follow-up.</td></tr>
+<tr><td><b>&ge;4 cm</b>, indeterminate</td><td>No cancer history: consider resection. Cancer history: consider biopsy or PET-CT.</td></tr>
+<tr><td><b>1 to &lt;4 cm</b>, prior imaging stable &ge;1 year</td><td>Benign, no follow-up.</td></tr>
+<tr><td><b>1 to &lt;4 cm</b>, new or enlarging</td><td>No cancer history: consider follow-up adrenal CT or resection. Cancer history: consider biopsy or PET-CT.</td></tr>
+<tr><td><b>1&ndash;2 cm</b>, no prior imaging, no cancer history</td><td>Probably benign: consider 12-month follow-up adrenal CT.</td></tr>
+<tr><td><b>&gt;2 to &lt;4 cm</b>, no prior imaging, no cancer history</td><td>Adrenal CT. Reduced-dose noncontrast &le;10 HU: benign adenoma, no follow-up. &gt;10 HU: adrenal CT washout. APW &ge;60% / RPW &ge;40%: benign adenoma, no follow-up. APW &lt;60% / RPW &lt;40%: imaging follow-up, biopsy, PET-CT, or resection depending on the clinical scenario. Chemical-shift MRI may be considered.</td></tr>
+<tr><td><b>No prior imaging, cancer history</b>, isolated adrenal mass</td><td>Managed per the cancer-history branches (biopsy or PET-CT considered).</td></tr>
+</table>
+<div class="actrow"><a class="lnkbtn" href="#calc" data-goto="calc-washout">Open CT Washout calculator</a><a class="lnkbtn" href="#calc" data-goto="calc-cs">Open MRI Chemical Shift calculator</a></div>
+<a class="src" href="https://doi.org/10.1016/j.jacr.2017.05.001" target="_blank" rel="noopener">Source: Mayo-Smith et al., ACR Incidental Findings Committee white paper, JACR 2017;14:1038 (Fig 1)</a>
+</details>
+<details class="card" data-cat="trauma"><summary class="chartbtn">ASPECTS &amp; Modified Fisher Scale (Neuro)</summary>
+<h3 class="sub">ASPECTS &mdash; Alberta Stroke Program Early CT Score</h3>
+<p style="font-size:14px">Start at 10 and subtract 1 point for each MCA region with early ischemic change (focal swelling or parenchymal hypoattenuation). Normal CT = 10; 0 = involvement of all regions. Scored on two standardized axial levels: the basal ganglia (ganglionic) level and the level just above the ganglionic structures.</p>
+<table class="qt"><tr><th>Region</th><th>Description</th></tr>
+<tr><td><b>C</b></td><td>Caudate head</td></tr>
+<tr><td><b>L</b></td><td>Lentiform nucleus</td></tr>
+<tr><td><b>IC</b></td><td>Internal capsule</td></tr>
+<tr><td><b>I</b></td><td>Insular ribbon</td></tr>
+<tr><td><b>M1</b></td><td>Anterior MCA cortex (ganglionic level)</td></tr>
+<tr><td><b>M2</b></td><td>MCA cortex lateral to the insular ribbon (ganglionic level)</td></tr>
+<tr><td><b>M3</b></td><td>Posterior MCA cortex (ganglionic level)</td></tr>
+<tr><td><b>M4, M5, M6</b></td><td>Anterior, lateral, and posterior MCA territories approximately 2 cm superior to M1, M2, and M3 (supraganglionic level)</td></tr>
+</table>
+<a class="src" href="https://doi.org/10.1016/S0140-6736(00)02237-6" target="_blank" rel="noopener">Source: Barber et al., Lancet 2000;355:1670</a>
+<a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7974585/" target="_blank" rel="noopener">Source: Pexman et al., AJNR 2001;22:1534 (region definitions)</a>
+<h3 class="sub">Modified Fisher Scale &mdash; aneurysmal SAH</h3>
+<table class="qt"><tr><th>Grade</th><th>CT appearance</th><th>Symptomatic vasospasm</th></tr>
+<tr><td><b>0</b></td><td>No SAH, no IVH</td><td>~0%</td></tr>
+<tr><td><b>1</b></td><td>Focal or diffuse thin SAH, no IVH</td><td>~24%</td></tr>
+<tr><td><b>2</b></td><td>Focal or diffuse thin SAH, with IVH</td><td>~33%</td></tr>
+<tr><td><b>3</b></td><td>Thick SAH, no IVH</td><td>~33%</td></tr>
+<tr><td><b>4</b></td><td>Thick SAH, with IVH</td><td>~40%</td></tr>
+</table>
+<p style="font-size:13px;opacity:.85">Any IVH, however small, counts. The original study did not define a measured threshold for thin vs thick. Incidence figures are as reported from the Frontera cohort summaries.</p>
+<a class="src" href="https://doi.org/10.1227/01.neu.0000243277.86222.6c" target="_blank" rel="noopener">Source: Frontera et al., Neurosurgery 2006;59:21</a>
+<a class="src" href="https://radiopaedia.org/articles/modified-fisher-scale" target="_blank" rel="noopener">Summary: Radiopaedia, modified Fisher scale</a>
+</details>
+<details class="card" data-cat="measurements"><summary class="chartbtn">Abdomen &amp; Hepatobiliary Normal Measurements</summary>
+<div class="bclass"><h3 class="sub">Common duct (CBD/CHD)</h3><p><b>Adults usually &lt;6&ndash;7 mm internal diameter; oft-quoted &lt;6 mm (inner wall to inner wall, US) mostly refers to the CHD</b></p><p>Older teaching allowed up to +4 mm after cholecystectomy and +1 mm per decade after age 60; later studies suggest only ~1 mm increase after cholecystectomy and 0.1&ndash;0.2 mm per decade. Some investigators propose 7 mm as a better cutoff. Children: neonate &lt;1 mm, &lt;1 y &lt;2 mm, 1&ndash;10 y &lt;3 mm, older children &lt;4 mm.</p></div>
+<div class="bclass"><h3 class="sub">Main portal vein</h3><p><b>7&ndash;13 mm</b></p><p>May vary up to 15 mm or more; mean diameter on CT is larger (up to 15.5 &plusmn; 1.9 mm).</p></div>
+<div class="bclass"><h3 class="sub">Liver</h3><p><b>Craniocaudal length 10&ndash;12.5 cm (mean); 15&ndash;16 cm upper limit of normal</b></p><p>Transverse diameter 20&ndash;23 cm.</p></div>
+<div class="bclass"><h3 class="sub">Spleen</h3><p><b>Length &le;12 cm generally upper limit of normal (US)</b></p><p>Up to 14 cm can be normal in taller males. Massive splenomegaly variously &gt;14.5 cm craniocaudal on coronal CT.</p></div>
+<div class="bclass"><h3 class="sub">Gallbladder wall</h3><p><b>&le;3 mm</b></p><p>Thickening usually &gt;3 mm; postprandial contraction causes pseudothickening. Some studies suggested 3.5 mm.</p></div>
+<div class="bclass"><h3 class="sub">Appendix</h3><p><b>&gt;6 mm outer diameter suggests appendicitis (US)</b></p><p>Normal appendices can measure up to ~13 mm; nearly 50% of asymptomatic patients have diameter &gt;6 mm on CT. Use ancillary signs (non-compressibility, periappendiceal fat stranding, wall thickening &ge;3 mm).</p></div>
+<div class="bclass"><h3 class="sub">Abdominal aorta</h3><p><b>Aneurysm: &gt;3 cm maximum diameter, or 50% greater than the proximal normal segment</b></p><p>ACR 2013 incidental AAA follow-up: 2.5&ndash;2.9 cm 5 y; 3.0&ndash;3.4 cm 3 y; 3.5&ndash;3.9 cm 2 y; 4.0&ndash;4.4 cm 1 y; 4.5&ndash;4.9 cm 6 mo; 5.0&ndash;5.5 cm 3&ndash;6 mo; &gt;5.5 cm treatment.</p></div>
+<div class="bclass"><h3 class="sub">Kidney</h3><p><b>Length 10&ndash;14 cm (males), 9&ndash;13 cm (females)</b></p><p>Width 3&ndash;5 cm; AP thickness ~3 cm. Length discrepancy &gt;2 cm between kidneys is abnormal.</p></div>
+<div class="bclass"><h3 class="sub">IVC</h3><p><b>&le;2.1 cm at end-expiration (echo, subxiphoid)</b></p><p>Used with collapsibility to estimate right atrial pressure: &le;2.1 cm with &gt;50% collapse suggests normal RA pressure (0&ndash;5 mmHg). Varies with respiration and volume status.</p></div>
+<a class="src" href="https://radiopaedia.org/articles/common-bile-duct-2" target="_blank" rel="noopener">Source: Radiopaedia, Common bile duct</a>
+<a class="src" href="https://radiopaedia.org/articles/portal-vein" target="_blank" rel="noopener">Source: Radiopaedia, Portal vein</a>
+<a class="src" href="https://radiopaedia.org/articles/liver" target="_blank" rel="noopener">Source: Radiopaedia, Liver</a>
+<a class="src" href="https://radiopaedia.org/articles/splenomegaly" target="_blank" rel="noopener">Source: Radiopaedia, Splenomegaly</a>
+<a class="src" href="https://radiopaedia.org/articles/gallbladder-wall-thickening" target="_blank" rel="noopener">Source: Radiopaedia, Gallbladder wall thickening</a>
+<a class="src" href="https://radiopaedia.org/articles/acute-appendicitis" target="_blank" rel="noopener">Source: Radiopaedia, Acute appendicitis</a>
+<a class="src" href="https://radiopaedia.org/articles/abdominal-aortic-aneurysm" target="_blank" rel="noopener">Source: Radiopaedia, Abdominal aortic aneurysm (ACR 2013 intervals)</a>
+<a class="src" href="https://radiopaedia.org/articles/kidney" target="_blank" rel="noopener">Source: Radiopaedia, Kidney</a>
+<a class="src" href="https://www.asecho.org/guideline/guidelines-for-the-echocardiographic-assessment-of-the-right-heart-in-adults/" target="_blank" rel="noopener">Source: ASE right heart guideline (IVC &le;2.1 cm)</a>
+</details>
 </div></section>
 <section class="panel" id="calc"><h2 class="sec">Calculators</h2><div class="cards">
 <details class="card"><summary class="chartbtn">Ellipsoid Volume</summary>
@@ -272,6 +428,63 @@ body.rads-on #q{display:none}
 <a class="src" href="https://doi.org/10.1016/j.jacr.2017.05.001" target="_blank">Source: Mayo-Smith et al., ACR incidental adrenal mass white paper, JACR 2017</a>
 <a class="src" href="https://doi.org/10.2214/AJR.14.12941" target="_blank">Source: Ream et al., AJR 2015 (1.5 T vs 3 T thresholds)</a>
 <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11899669/" target="_blank">Source: Grazzini et al., Cancers 2025 (SII &gt;16.5%, ASR &lt;0.71; lipid-containing malignancies)</a>
+</details>
+
+<details class="card" id="tiradsCard"><summary class="chartbtn">ACR TI-RADS 2017 Calculator</summary>
+<p style="font-size:13px;opacity:.8">Choose one feature in each category; for echogenic foci choose all that apply. Size is the largest dimension.</p>
+<div class="optgrp"><div class="optlbl">1. Composition</div><div class="opts" data-g="comp">
+<button type="button" class="opt" data-v="0" aria-pressed="false">Cystic or almost completely cystic<small>0</small></button>
+<button type="button" class="opt" data-v="0s" aria-pressed="false">Spongiform<small>0</small></button>
+<button type="button" class="opt" data-v="1" aria-pressed="false">Mixed cystic and solid<small>1</small></button>
+<button type="button" class="opt" data-v="2" aria-pressed="false">Solid or almost completely solid<small>2</small></button></div></div>
+<div class="optgrp"><div class="optlbl">2. Echogenicity</div><div class="opts" data-g="echo">
+<button type="button" class="opt" data-v="0" aria-pressed="false">Anechoic<small>0</small></button>
+<button type="button" class="opt" data-v="1" aria-pressed="false">Hyperechoic or isoechoic<small>1</small></button>
+<button type="button" class="opt" data-v="2" aria-pressed="false">Hypoechoic<small>2</small></button>
+<button type="button" class="opt" data-v="3" aria-pressed="false">Very hypoechoic<small>3</small></button></div></div>
+<div class="optgrp"><div class="optlbl">3. Shape</div><div class="opts" data-g="shape">
+<button type="button" class="opt" data-v="0" aria-pressed="false">Wider-than-tall<small>0</small></button>
+<button type="button" class="opt" data-v="3" aria-pressed="false">Taller-than-wide<small>3</small></button></div></div>
+<div class="optgrp"><div class="optlbl">4. Margin <span style="font-weight:400;color:var(--mute)">(if more than one, the most suspicious)</span></div><div class="opts" data-g="margin">
+<button type="button" class="opt" data-v="0" aria-pressed="false">Smooth<small>0</small></button>
+<button type="button" class="opt" data-v="0" aria-pressed="false">Ill-defined<small>0</small></button>
+<button type="button" class="opt" data-v="2" aria-pressed="false">Lobulated or irregular<small>2</small></button>
+<button type="button" class="opt" data-v="3" aria-pressed="false">Extra-thyroidal extension<small>3</small></button></div></div>
+<div class="optgrp"><div class="optlbl">5. Echogenic foci <span style="font-weight:400;color:var(--mute)">(choose all that apply)</span></div><div class="opts" data-g="foci">
+<button type="button" class="opt" data-v="0" aria-pressed="false">None or large comet-tail artifacts<small>0</small></button>
+<button type="button" class="opt" data-v="1" aria-pressed="false">Macrocalcifications<small>1</small></button>
+<button type="button" class="opt" data-v="2" aria-pressed="false">Peripheral (rim) calcifications<small>2</small></button>
+<button type="button" class="opt" data-v="3" aria-pressed="false">Punctate echogenic foci<small>3</small></button></div></div>
+<input id="trSize" class="inl" type="number" step="any" min="0" inputmode="decimal" placeholder="Largest dimension (cm), optional">
+<div class="toolout" aria-live="polite"><p class="big" id="trBig">&mdash;</p><p class="rec" id="trRec">Select the nodule features.</p><p class="sub2" id="trSub"></p></div>
+<div class="actrow"><button type="button" class="copybtn" id="trCopy">Copy for report</button><button type="button" class="clrbtn" id="trClear">Clear</button></div>
+<p style="font-size:13px;opacity:.8">If composition cannot be determined, score as solid (2); if echogenicity cannot be determined, score as isoechoic (1); if margin cannot be determined, score as ill-defined (0). Spongiform nodules: do not add points for other categories. Nodules with definite extra-thyroidal extension should be considered malignant until proven otherwise. TR5 nodules 5&ndash;9 mm: see the ACR discussion of papillary microcarcinomas. ACR TI-RADS does not address previously biopsied nodules.</p>
+<a class="src" href="https://doi.org/10.1016/j.jacr.2017.01.046" target="_blank" rel="noopener">Source: Tessler et al., ACR TI-RADS white paper, JACR 2017;14:587</a>
+<a class="src" href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/TI-RADS/TI-RADS-Assessment-Categories-Alternative-chart.pdf" target="_blank" rel="noopener">Source: ACR TI-RADS assessment categories chart (PDF)</a>
+</details>
+<details class="card" id="fleischCard"><summary class="chartbtn">Fleischner 2017 Nodule Picker</summary>
+<p style="font-size:13px;opacity:.8">Incidental pulmonary nodules in adults. Size = average of long and short axes, rounded to the nearest mm.</p>
+<div class="optgrp"><div class="optlbl">1. Nodule type</div><div class="opts" data-f="type">
+<button type="button" class="opt" data-v="solid" aria-pressed="false">Solid</button>
+<button type="button" class="opt" data-v="ggn" aria-pressed="false">Ground-glass</button>
+<button type="button" class="opt" data-v="ps" aria-pressed="false">Part-solid</button></div></div>
+<div class="optgrp"><div class="optlbl">2. Number</div><div class="opts" data-f="num">
+<button type="button" class="opt" data-v="single" aria-pressed="false">Single</button>
+<button type="button" class="opt" data-v="multiple" aria-pressed="false">Multiple</button></div></div>
+<div class="optgrp"><div class="optlbl">3. Size</div><div class="opts" data-f="size">
+<button type="button" class="opt" data-v="lt6" aria-pressed="false">&lt;6 mm</button>
+<button type="button" class="opt" data-v="mid" aria-pressed="false" id="flMid">6&ndash;8 mm</button>
+<button type="button" class="opt" data-v="gt8" aria-pressed="false" id="flHi">&gt;8 mm</button></div></div>
+<div class="optgrp" id="flRiskGrp"><div class="optlbl">4. Risk <span style="font-weight:400;color:var(--mute)">(solid nodules)</span></div><div class="opts" data-f="risk">
+<button type="button" class="opt" data-v="low" aria-pressed="false">Low risk</button>
+<button type="button" class="opt" data-v="high" aria-pressed="false">High risk</button></div></div>
+<div class="optgrp" id="flSolidGrp" style="display:none"><div class="optlbl">4. Solid component <span style="font-weight:400;color:var(--mute)">(part-solid, optional)</span></div><div class="opts" data-f="sc">
+<button type="button" class="opt" data-v="lt6" aria-pressed="false">&lt;6 mm</button>
+<button type="button" class="opt" data-v="ge6" aria-pressed="false">&ge;6 mm</button></div></div>
+<div class="toolout" aria-live="polite"><p class="big" id="flBig">&mdash;</p><p class="rec" id="flRec">Select nodule type, number, and size.</p><p class="sub2" id="flSub"></p></div>
+<div class="actrow"><button type="button" class="copybtn" id="flCopy">Copy for report</button><button type="button" class="clrbtn" id="flClear">Clear</button></div>
+<p style="font-size:13px;opacity:.8">These guidelines do not apply to lung cancer screening, patients younger than 35 years, immunocompromised patients, or patients with known primary cancer. Multiple nodules: use the most suspicious nodule as the guide to management. Solid nodules &lt;6 mm in high-risk patients with suspicious morphology and/or upper lobe location may warrant 12-month follow-up. Suspicious ground-glass nodules &lt;6 mm: consider follow-up at 2 and 4 years. Typical perifissural or juxtapleural nodules with intrapulmonary lymph node morphology do not need follow-up.</p>
+<a class="src" href="https://doi.org/10.1148/radiol.2017161659" target="_blank" rel="noopener">Source: MacMahon et al., Fleischner Society 2017, Radiology 2017;284:228</a>
 </details>
 </div></section>
 <section class="panel" id="heart"><h2 class="sec">Heart &amp; coronary risk</h2><div class="cards">
@@ -413,5 +626,315 @@ rcard.innerHTML='<div class="rtop"><h3>'+r.n+' <span style="font-weight:400;colo
 +'<a class="rbtn page" href="'+r.page+'" target="_blank" rel="noopener">ACR '+r.n+' page</a></div>';}
 document.querySelectorAll('.wnode').forEach(b=>b.onclick=()=>showRads(+b.dataset.i));
 showRads(0);
+</script>
+
+<script id="ux14js">
+(function(){
+/* ---------- pure clinical logic (unit-tested in node) ---------- */
+function tiradsLevel(pts){
+  if(pts<=1) return {tr:'TR1', name:'Benign', fna:null, fu:null, note: pts===1 ? '1 point is not listed on the ACR chart; like TR1/TR2, neither FNA nor follow-up is recommended.' : ''};
+  if(pts===2) return {tr:'TR2', name:'Not Suspicious', fna:null, fu:null, note:''};
+  if(pts===3) return {tr:'TR3', name:'Mildly Suspicious', fna:2.5, fu:1.5, sched:'1, 3, and 5 years', note:''};
+  if(pts<=6) return {tr:'TR4', name:'Moderately Suspicious', fna:1.5, fu:1.0, sched:'1, 2, 3, and 5 years', note:''};
+  return {tr:'TR5', name:'Highly Suspicious', fna:1.0, fu:0.5, sched:'annually for up to 5 years', note:''};
+}
+function tiradsScore(s){
+  // s: {comp:'0'|'0s'|'1'|'2', echo:'0'..'3', shape:'0'|'3', margin:'0'|'2'|'3', foci:[..]}
+  const spongiform = s.comp==='0s';
+  let pts = spongiform ? 0 : (+s.comp||0);
+  if(!spongiform){
+    pts += (+s.echo||0) + (+s.shape||0) + (+s.margin||0);
+    (s.foci||[]).forEach(f=>pts+=(+f||0));
+  }
+  return pts;
+}
+function tiradsRecommend(pts, sizeCm){
+  const L = tiradsLevel(pts);
+  let rec;
+  if(L.fna===null){ rec = 'No FNA or follow-up.'; }
+  else if(sizeCm==null || !isFinite(sizeCm)){
+    rec = 'FNA if \u2265' + L.fna.toFixed(1) + ' cm; follow-up if \u2265' + L.fu.toFixed(1) + ' cm; no FNA or follow-up below ' + L.fu.toFixed(1) + ' cm.';
+  } else if(sizeCm >= L.fna){ rec = 'Recommend FNA (' + L.tr + ' \u2265' + L.fna.toFixed(1) + ' cm).'; }
+  else if(sizeCm >= L.fu){ rec = 'Follow-up ultrasound ' + (L.sched.startsWith('annually') ? '' : 'at ') + L.sched + ' (' + L.tr + ' \u2265' + L.fu.toFixed(1) + ' cm and <' + L.fna.toFixed(1) + ' cm).'; }
+  else { rec = 'No FNA or follow-up (' + L.tr + ' <' + L.fu.toFixed(1) + ' cm).'; }
+  return {tr:L.tr, name:L.name, rec:rec, note:L.note};
+}
+function fleischner(o){
+  // o: {type:'solid'|'ggn'|'ps', num:'single'|'multiple', size:'lt6'|'mid'|'gt8', risk:'low'|'high', sc:'lt6'|'ge6'|null}
+  const small = o.size==='lt6';
+  const sub = o.type!=='solid';
+  let rec='', note='';
+  if(!sub && o.num==='single'){
+    if(small){ rec = o.risk==='high' ? 'Optional CT at 12 months.' : 'No routine follow-up.'; if(o.risk==='high') note='Nodules <6 mm do not require routine follow-up, but high-risk patients with suspicious morphology and/or upper lobe location may warrant 12-month follow-up.'; }
+    else if(o.size==='mid'){ rec = o.risk==='high' ? 'CT at 6\u201312 months, then CT at 18\u201324 months.' : 'CT at 6\u201312 months, then consider CT at 18\u201324 months.'; }
+    else { rec = 'Consider CT at 3 months, PET/CT, or tissue sampling.'; }
+  } else if(!sub && o.num==='multiple'){
+    if(small){ rec = o.risk==='high' ? 'Optional CT at 12 months.' : 'No routine follow-up.'; }
+    else { rec = o.risk==='high' ? 'CT at 3\u20136 months, then CT at 18\u201324 months.' : 'CT at 3\u20136 months, then consider CT at 18\u201324 months.'; }
+    note='Use the most suspicious nodule as the guide to management; follow-up intervals may vary according to size and risk.';
+  } else if(o.type==='ggn' && o.num==='single'){
+    if(small){ rec='No routine follow-up.'; note='In certain suspicious nodules <6 mm, consider follow-up at 2 and 4 years. If a solid component or growth develops, consider resection.'; }
+    else { rec='CT at 6\u201312 months to confirm persistence, then CT every 2 years until 5 years.'; note='If a solid component or growth develops, consider resection.'; }
+  } else if(o.type==='ps' && o.num==='single'){
+    if(small){ rec='No routine follow-up.'; note='In practice, part-solid nodules cannot be defined as such until \u22656 mm, and nodules <6 mm do not usually require follow-up.'; }
+    else { rec='CT at 3\u20136 months to confirm persistence. If unchanged and the solid component remains <6 mm, annual CT for 5 years.';
+      if(o.sc==='ge6') note='Persistent part-solid nodules with solid components \u22656 mm should be considered highly suspicious.';
+      else note='Persistent part-solid nodules with solid components \u22656 mm should be considered highly suspicious.'; }
+  } else if(sub && o.num==='multiple'){
+    if(small){ rec='CT at 3\u20136 months. If stable, consider CT at 2 and 4 years.'; note='Multiple <6 mm pure ground-glass nodules are usually benign, but consider follow-up in selected high-risk patients at 2 and 4 years.'; }
+    else { rec='CT at 3\u20136 months. Subsequent management based on the most suspicious nodule(s).'; }
+  }
+  return {rec:rec, note:note};
+}
+function parseDims(str){
+  const m = String(str||'').replace(/,/g,' ').match(/\d*\.?\d+/g);
+  if(!m) return [];
+  return m.map(Number).filter(n=>isFinite(n));
+}
+const api = {tiradsLevel, tiradsScore, tiradsRecommend, fleischner, parseDims};
+if(typeof module!=='undefined' && module.exports){ module.exports = api; }
+if(typeof document==='undefined') return;
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+function slug(t){return t.toLowerCase().replace(/&amp;/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);}
+function flash(el){ if(!el) return; el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1600); }
+function copyText(txt, btn){
+  const done=()=>{ const old=btn.textContent; btn.textContent='Copied!'; btn.classList.add('done'); setTimeout(()=>{btn.textContent=old; btn.classList.remove('done');},1400); };
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){} ta.remove(); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, fallback); } else fallback();
+}
+
+/* ---------- tag existing items ---------- */
+const panelName = {res:'Resources', charts:'Charts', calc:'Calculators', heart:'Heart', rads:'ACR RADS'};
+document.querySelectorAll('#charts .tile').forEach(t=>{
+  const n=t.querySelector('b').textContent;
+  if(/AAST/.test(n)) t.dataset.cat='trauma';
+  else if(/Fleischner/.test(n)) t.dataset.cat='incidentalomas';
+  else if(/Liver Segments/.test(n)) t.dataset.cat='measurements';
+  else t.dataset.cat='oncology';
+});
+const catByName = {'Breast Density':'oncology','Amniotic Fluid':'measurements','DEXA':'oncology','Tumor Markers':'oncology','Liver Injury':'trauma','Spleen Injury':'trauma'};
+document.querySelectorAll('#charts details.card').forEach(c=>{
+  if(c.dataset.cat) return;
+  const n=c.querySelector('summary').textContent;
+  for(const k in catByName){ if(n.includes(k)) c.dataset.cat=catByName[k]; }
+});
+
+/* ---------- favorites ---------- */
+const FKEY='radhub-favs';
+const DEFAULT_FAVS=['calc-ellipsoid','calc-washout','calc-tirads','calc-fleischner'];
+let favs;
+try{ const s=JSON.parse(localStorage.getItem(FKEY)); favs = Array.isArray(s)? s : DEFAULT_FAVS.slice(); }catch(e){ favs=DEFAULT_FAVS.slice(); }
+function saveFavs(){ try{ localStorage.setItem(FKEY, JSON.stringify(favs)); }catch(e){} }
+
+const items=[]; // {id,label,sub,panel,el,kind,radsIndex}
+function addItem(el, label, panel, kind, extra){
+  const id = (extra && extra.id) || (panel + '-' + slug(label));
+  el.dataset.favid = id;
+  items.push(Object.assign({id, label, panel, el, kind, text:(el.textContent||'')}, extra||{}));
+  return id;
+}
+document.querySelectorAll('#res .grid > a').forEach(a=>addItem(a, a.querySelector('b').textContent.trim(), 'res', 'link'));
+items.forEach(it=>{ if(it.panel==='res') it.noStar=true; });
+document.querySelectorAll('#charts .tile').forEach(t=>addItem(t, t.querySelector('b').textContent.trim(), 'charts', 'tile'));
+document.querySelectorAll('#heart .tile').forEach(t=>addItem(t, t.querySelector('b').textContent.trim(), 'heart', 'tile'));
+document.querySelectorAll('#charts details.card').forEach(c=>addItem(c, c.querySelector('summary').textContent.trim(), 'charts', 'card'));
+document.querySelectorAll('#heart details.card').forEach(c=>addItem(c, c.querySelector('summary').textContent.trim(), 'heart', 'card'));
+const calcIds=['calc-ellipsoid','calc-washout','calc-cs','calc-tirads','calc-fleischner'];
+document.querySelectorAll('#calc details.card').forEach((c,i)=>addItem(c, c.querySelector('summary').textContent.trim(), 'calc', 'card', {id:calcIds[i]}));
+document.querySelectorAll('#rads .wnode').forEach(b=>{
+  const i=+b.dataset.i, n=b.querySelector('b').textContent.trim();
+  items.push({id:'rads-'+slug(n), label:n, panel:'rads', el:b, kind:'rads', radsIndex:i, text:n+' '+b.textContent+' ACR RADS'});
+});
+
+function starBtn(id){
+  const b=document.createElement('button'); b.type='button'; b.className='favstar'; b.dataset.fav=id;
+  b.setAttribute('aria-label','Pin to favorites'); b.title='Pin to favorites';
+  b.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); toggleFav(id); });
+  return b;
+}
+items.forEach(it=>{
+  if(it.kind==='rads' || it.noStar) return;
+  const s=starBtn(it.id);
+  if(it.kind==='card'){ it.el.querySelector('summary').appendChild(s); }
+  else { it.el.appendChild(s); }
+});
+// RADS star lives in the detail card
+const rcard=document.getElementById('rcard');
+function currentRadsId(){ const p=document.querySelector('#rads .wnode[aria-pressed=true]'); const n=p?p.querySelector('b').textContent.trim():'BI-RADS'; return 'rads-'+slug(n); }
+function placeRadsStar(){
+  let w=rcard.querySelector('.rstar');
+  if(!w){ w=document.createElement('div'); w.className='rstar'; rcard.insertBefore(w, rcard.firstChild); }
+  const id=currentRadsId();
+  w.innerHTML=''; w.appendChild(starBtn(id));
+  syncStars();
+}
+document.querySelectorAll('#rads .wnode').forEach(b=>b.addEventListener('click', ()=>setTimeout(placeRadsStar,0)));
+
+function syncStars(){
+  document.querySelectorAll('.favstar').forEach(s=>{ const on=favs.includes(s.dataset.fav); s.setAttribute('aria-pressed', on); s.textContent = on ? '\u2605' : '\u2606'; s.title = on ? 'Unpin from favorites' : 'Pin to favorites'; });
+}
+function toggleFav(id){ const i=favs.indexOf(id); if(i>=0) favs.splice(i,1); else favs.push(id); saveFavs(); renderFavs(); syncStars(); }
+function renderFavs(){
+  const box=document.getElementById('favs'); box.innerHTML='';
+  const list=favs.map(id=>items.find(x=>x.id===id)).filter(Boolean);
+  if(!list.length){ const e=document.createElement('span'); e.className='favempty'; e.textContent='Tap \u2606 on any tool to pin it here'; box.appendChild(e); return; }
+  list.forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.className='favbtn'; b.textContent='\u2605 '+it.label.replace(/\s*\(.*\)$/, m=>it.label.length>34?'':m); b.dataset.goto=it.id; b.onclick=()=>goTo(it.id); box.appendChild(b); });
+}
+
+/* ---------- navigation ---------- */
+function setFilter(cat){
+  document.querySelectorAll('#fpills .fpill').forEach(p=>p.setAttribute('aria-pressed', p.dataset.cat===cat));
+  document.querySelectorAll('#charts .tile[data-cat], #charts details.card[data-cat]').forEach(el=>{ el.classList.toggle('hidden-f', cat!=='all' && el.dataset.cat!==cat); });
+  const qr=document.querySelector('#charts h2.sec[style]');
+  if(qr){ const any=[...document.querySelectorAll('#charts .cards > details.card')].some(c=>!c.classList.contains('hidden-f')); qr.style.display=any?'':'none'; }
+  const grid=document.querySelector('#charts .grid');
+  if(grid){ const any=[...grid.querySelectorAll('.tile')].some(c=>!c.classList.contains('hidden-f')); grid.style.display=any?'':'none'; }
+}
+function goTo(id){
+  const it=items.find(x=>x.id===id); if(!it) return;
+  show(it.panel);
+  if(it.panel==='charts') setFilter('all');
+  let target=it.el;
+  if(it.kind==='card'){ it.el.open=true; }
+  if(it.kind==='rads'){ showRads(it.radsIndex); placeRadsStar(); target=document.getElementById('wheel'); }
+  setTimeout(()=>{ target.scrollIntoView({behavior:'smooth', block: it.kind==='rads' ? 'center' : 'start'}); flash(it.kind==='rads' ? it.el : target); }, 30);
+  const q=document.getElementById('q'); q.value=''; renderSearch('');
+}
+document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); goTo(a.dataset.goto); }));
+
+/* ---------- search ---------- */
+function norm(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+function renderSearch(v){
+  const box=document.getElementById('qres'); box.innerHTML='';
+  const q=norm(v); if(!q) return;
+  const terms=q.split(' ');
+  const hits=items.filter(it=>{ const hay=norm(it.label+' '+it.text+' '+panelName[it.panel]); return terms.every(t=>hay.includes(t)); })
+    .sort((a,b)=>{ const an=norm(a.label).includes(q)?0:1, bn=norm(b.label).includes(q)?0:1; return an-bn; }).slice(0,14);
+  hits.forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.className='qpill'; b.innerHTML=''; b.appendChild(document.createTextNode(it.label)); const s=document.createElement('small'); s.textContent=panelName[it.panel]; b.appendChild(s); b.onclick=()=>goTo(it.id); box.appendChild(b); });
+  if(!hits.length){
+    const s=document.createElement('span'); s.className='favempty'; s.textContent='No match in the hub. '; box.appendChild(s);
+    [['Radiopaedia','https://radiopaedia.org/search?q='],['STATdx','https://my.statdx.com/search?q='],['Radiology Assistant','https://www.google.com/search?q=site:radiologyassistant.nl+']].forEach(([n,u])=>{ const b=document.createElement('button'); b.type='button'; b.className='qpill'; b.textContent='Search '+n; b.onclick=()=>open(u+encodeURIComponent(v)); box.appendChild(b); });
+  }
+}
+const q=document.getElementById('q');
+q.placeholder='Search the hub: RADS, charts, calculators\u2026';
+q.removeAttribute('onkeydown');
+q.setAttribute('aria-label','Search the Radiology Hub');
+q.addEventListener('input', ()=>renderSearch(q.value));
+q.addEventListener('keydown', e=>{ if(e.key==='Enter'){ const f=document.querySelector('#qres .qpill'); if(f) f.click(); } if(e.key==='Escape'){ q.value=''; renderSearch(''); } });
+
+/* ---------- charts filter pills ---------- */
+document.querySelectorAll('#fpills .fpill').forEach(p=>p.onclick=()=>setFilter(p.dataset.cat));
+
+/* ---------- copy buttons for existing calculators ---------- */
+function addActions(card, copyFn, clearFn){
+  const row=document.createElement('div'); row.className='actrow';
+  const c=document.createElement('button'); c.type='button'; c.className='copybtn'; c.textContent='Copy for report';
+  c.onclick=()=>{ const t=copyFn(); if(t) copyText(t, c); else { const o=c.textContent; c.textContent='Nothing to copy'; setTimeout(()=>c.textContent=o,1200);} };
+  row.appendChild(c);
+  if(clearFn){ const k=document.createElement('button'); k.type='button'; k.className='clrbtn'; k.textContent='Clear'; k.onclick=clearFn; row.appendChild(k); }
+  const anchor=card.querySelector('p[id$="R"]');
+  anchor.insertAdjacentElement('afterend', row);
+  return row;
+}
+const calcCards=[...document.querySelectorAll('#calc details.card')];
+// Ellipsoid: single-line quick entry
+const ell=calcCards[0];
+const quick=document.createElement('input'); quick.id='eQ'; quick.type='text'; quick.inputMode='decimal'; quick.placeholder='Quick entry: e.g. 4.2 x 3.1 x 3.8'; quick.autocomplete='off';
+ell.querySelector('#eL').insertAdjacentElement('beforebegin', quick);
+function ellFromQuick(){ const d=parseDims(quick.value); if(d.length>=3){ eL.value=d[0]; eW.value=d[1]; eH.value=d[2]; } else if(quick.value.trim()===''){ } ev(); }
+quick.addEventListener('input', ellFromQuick);
+['eL','eW','eH'].forEach(id=>document.getElementById(id).addEventListener('input', ()=>{ quick.value=''; }));
+addActions(ell, ()=>{ const l=+eL.value,w=+eW.value,h=+eH.value; if(!(l&&w&&h)) return ''; return 'Ellipsoid volume: '+l+' x '+w+' x '+h+' cm = '+(l*w*h*Math.PI/6).toFixed(1)+' mL.'; },
+  ()=>{ quick.value=''; eL.value=''; eW.value=''; eH.value=''; ev(); quick.focus(); });
+addActions(calcCards[1], ()=>{ const t=awR.textContent.trim(); if(!t || t==='\u2014') return ''; const ins=[]; if(awU.value.trim()) ins.push('unenhanced '+awU.value.trim()+' HU'); if(awE.value.trim()) ins.push('enhanced '+awE.value.trim()+' HU'); if(awD.value.trim()) ins.push('delayed '+awD.value.trim()+' HU'); return 'Adrenal CT washout ('+ins.join(', ')+'): '+t+'.'+(awI.textContent.trim()?' '+awI.textContent.trim():''); },
+  ()=>{ awU.value=''; awE.value=''; awD.value=''; aw(); });
+addActions(calcCards[2], ()=>{ const t=csR.textContent.trim(); if(!t || t==='\u2014') return ''; const ins=['adrenal IP '+csAIP.value.trim(), 'adrenal OP '+csAOP.value.trim()]; if(csSIP.value.trim()) ins.push('spleen IP '+csSIP.value.trim()); if(csSOP.value.trim()) ins.push('spleen OP '+csSOP.value.trim()); return 'Adrenal MRI chemical shift ('+ins.join(', ')+'): '+t+'.'+(csI.textContent.trim()?' '+csI.textContent.trim():''); },
+  ()=>{ csAIP.value=''; csAOP.value=''; csSIP.value=''; csSOP.value=''; cs(); });
+
+/* ---------- TI-RADS ---------- */
+const trState={comp:null, echo:null, shape:null, margin:null, foci:[]};
+let trReport='';
+document.querySelectorAll('#tiradsCard .opts').forEach(g=>{
+  const key=g.dataset.g;
+  g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click', ()=>{
+    if(key==='foci'){
+      const v=b.dataset.v;
+      if(v==='0'){ trState.foci = b.getAttribute('aria-pressed')==='true' ? [] : ['0']; }
+      else { trState.foci = trState.foci.filter(x=>x!=='0'); const i=trState.foci.indexOf(v); if(i>=0) trState.foci.splice(i,1); else trState.foci.push(v); if(!trState.foci.length) trState.foci=['0']; }
+      g.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed', trState.foci.includes(x.dataset.v)));
+    } else {
+      trState[key]=b.dataset.v;
+      g.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    }
+    trUpdate();
+  }));
+});
+document.getElementById('trSize').addEventListener('input', trUpdate);
+function trUpdate(){
+  const big=$('#trBig'), rec=$('#trRec'), sub=$('#trSub');
+  const missing=[]; if(trState.comp==null) missing.push('composition'); if(trState.echo==null) missing.push('echogenicity'); if(trState.shape==null) missing.push('shape'); if(trState.margin==null) missing.push('margin'); if(!trState.foci.length) missing.push('echogenic foci');
+  if(missing.length){ big.textContent='\u2014'; rec.textContent='Still needed: '+missing.join(', ')+'.'; sub.textContent=''; trReport=''; return; }
+  const pts=tiradsScore(trState);
+  const raw=$('#trSize').value.trim(); const size= raw===''?null:+raw;
+  const r=tiradsRecommend(pts, size!=null && isFinite(size) && size>0 ? size : null);
+  big.textContent=r.tr+' \u00b7 '+r.name+' \u00b7 '+pts+' point'+(pts===1?'':'s');
+  rec.textContent=r.rec;
+  const notes=[]; if(r.note) notes.push(r.note); if(trState.comp==='0s') notes.push('Spongiform: points from other categories are not added.'); if(trState.margin==='3') notes.push('Definite extra-thyroidal extension: consider malignant until proven otherwise.');
+  if(r.tr==='TR5' && size!=null && size>=0.5 && size<1.0) notes.push('TR5 nodules 5\u20139 mm: see the ACR discussion of papillary microcarcinomas.');
+  sub.textContent=notes.join(' ');
+  trReport='ACR TI-RADS: '+r.tr+' ('+r.name.toLowerCase()+'), '+pts+' point'+(pts===1?'':'s')+(size!=null && isFinite(size) && size>0 ? ', '+size+' cm' : '')+'. '+r.rec;
+}
+$('#trCopy').onclick=()=>{ if(trReport) copyText(trReport, $('#trCopy')); else { const b=$('#trCopy'), o=b.textContent; b.textContent='Nothing to copy'; setTimeout(()=>b.textContent=o,1200);} };
+$('#trClear').onclick=()=>{ trState.comp=trState.echo=trState.shape=trState.margin=null; trState.foci=[]; $('#trSize').value=''; document.querySelectorAll('#tiradsCard .opt').forEach(x=>x.setAttribute('aria-pressed','false')); trUpdate(); };
+
+/* ---------- Fleischner ---------- */
+const flState={type:null, num:null, size:null, risk:null, sc:null};
+let flReport='';
+function flLayout(){
+  const sub = flState.type && flState.type!=='solid';
+  $('#flMid').textContent = sub ? '\u22656 mm' : '6\u20138 mm';
+  $('#flHi').style.display = sub ? 'none' : '';
+  if(sub && flState.size==='gt8'){ flState.size='mid'; }
+  document.querySelectorAll('#fleischCard [data-f=size] .opt').forEach(x=>x.setAttribute('aria-pressed', x.dataset.v===flState.size));
+  $('#flRiskGrp').style.display = (flState.type==='solid') ? '' : 'none';
+  $('#flSolidGrp').style.display = (flState.type==='ps' && flState.num==='single' && flState.size==='mid') ? '' : 'none';
+}
+document.querySelectorAll('#fleischCard .opts').forEach(g=>{
+  const key=g.dataset.f;
+  g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click', ()=>{
+    flState[key] = (key==='sc' && flState.sc===b.dataset.v) ? null : b.dataset.v;
+    g.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed', x.dataset.v===flState[key]));
+    flLayout(); flUpdate();
+  }));
+});
+function flLabel(){
+  const t={solid:'solid', ggn:'ground-glass', ps:'part-solid'}[flState.type];
+  const sub=flState.type!=='solid';
+  const sz = flState.size==='lt6' ? '<6 mm' : sub ? '\u22656 mm' : flState.size==='mid' ? '6\u20138 mm' : '>8 mm';
+  let s = flState.num+' '+t+' nodule'+(flState.num==='multiple'?'s':'')+', '+sz;
+  if(flState.type==='solid') s += ', '+flState.risk+' risk';
+  if(flState.type==='ps' && flState.num==='single' && flState.sc) s += ', solid component '+(flState.sc==='ge6'?'\u22656 mm':'<6 mm');
+  return s;
+}
+function flUpdate(){
+  const big=$('#flBig'), rec=$('#flRec'), sub=$('#flSub');
+  const missing=[]; if(!flState.type) missing.push('nodule type'); if(!flState.num) missing.push('single or multiple'); if(!flState.size) missing.push('size'); if(flState.type==='solid' && !flState.risk) missing.push('risk');
+  if(missing.length){ big.textContent='\u2014'; rec.textContent='Still needed: '+missing.join(', ')+'.'; sub.textContent=''; flReport=''; return; }
+  const r=fleischner(flState);
+  big.textContent = r.rec.split('. ')[0].replace(/\.$/,'');
+  rec.textContent = r.rec;
+  sub.textContent = r.note;
+  flReport = 'Fleischner 2017 ('+flLabel()+'): '+r.rec;
+}
+$('#flCopy').onclick=()=>{ if(flReport) copyText(flReport, $('#flCopy')); else { const b=$('#flCopy'), o=b.textContent; b.textContent='Nothing to copy'; setTimeout(()=>b.textContent=o,1200);} };
+$('#flClear').onclick=()=>{ flState.type=flState.num=flState.size=flState.risk=flState.sc=null; document.querySelectorAll('#fleischCard .opt').forEach(x=>x.setAttribute('aria-pressed','false')); flLayout(); flUpdate(); };
+
+/* ---------- init ---------- */
+flLayout(); flUpdate(); trUpdate();
+placeRadsStar(); renderFavs(); syncStars();
+})();
 </script>
 </body></html>
