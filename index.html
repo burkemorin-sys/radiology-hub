@@ -122,24 +122,13 @@ body.rads-on #q{display:block}
 .qhint{font-size:12px;color:var(--mute);margin:-4px 0 8px}
 #qres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 #qres:empty{display:none}
-.qpill,.favbtn,.fpill,.opt,.copybtn,.clrbtn{font-family:inherit;cursor:pointer;border-radius:12px;border:1px solid #6b717b;color:#f2f4f7;
+.qpill,.fpill,.opt,.copybtn,.clrbtn{font-family:inherit;cursor:pointer;border-radius:12px;border:1px solid #6b717b;color:#f2f4f7;
 background:linear-gradient(180deg,#3a3f47 0%,#1c1f24 55%,#0d0e11 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #000}
 .qpill{min-height:46px;padding:6px 14px;font-size:15px;font-weight:600;text-align:left}
 .qpill small{display:block;font-weight:400;color:#b8bec7;font-size:12px}
-#favwrap{display:flex;align-items:center;gap:8px;margin:0 0 14px}
-.favlbl{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-#favs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;flex:1}
-.favbtn{flex:0 0 auto;min-height:46px;padding:6px 14px;font-size:15px;font-weight:700;white-space:nowrap;background:linear-gradient(180deg,#f4f6f8 0%,#c4c9d1 45%,#8d939c 100%);color:#000;border-color:#e6e9ee;box-shadow:inset 0 1px 0 #fff,0 3px 0 #3a3d42}
-.favbtn:active,.qpill:active,.opt:active,.copybtn:active,.clrbtn:active{transform:translateY(2px)}
-.favempty{color:var(--mute);font-size:14px;align-self:center}
-.favstar{flex:0 0 auto;min-width:48px;min-height:44px;margin-left:8px;border-radius:10px;border:1px solid #6b717b;background:#0d0e11;color:#8d939c;font-size:24px;line-height:1;cursor:pointer}
-.favstar[aria-pressed=true]{color:#ffd75a;border-color:#ffd75a;background:#1a1708}
-summary.chartbtn .favstar{margin-left:auto;margin-right:10px}
+.qpill:active,.opt:active,.copybtn:active,.clrbtn:active{transform:translateY(2px)}
+.qempty{color:var(--mute);font-size:14px;align-self:center}
 summary.chartbtn{gap:6px}
-.tile{position:relative}
-.tile>.favstar{position:absolute;top:8px;right:8px;z-index:2;width:48px;height:44px}
-.tile>a:first-child{padding-right:64px}
-.rstar{display:flex;justify-content:flex-end;margin:0 0 6px}
 #fpills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .fpill{min-height:46px;padding:6px 14px;font-size:15px;font-weight:700}
 .fpill[aria-pressed=true]{background:linear-gradient(180deg,#f4f6f8 0%,#c4c9d1 45%,#8d939c 100%);color:#000;border-color:#e6e9ee}
@@ -163,7 +152,7 @@ summary.chartbtn{gap:6px}
 .copybtn.done{background:linear-gradient(180deg,#ffffff,#d0d0d0 45%,#9a9a9a 75%,#7a7a7a);color:#000}
 .bclass{border-top:1px solid var(--line);padding-top:4px}.bclass p{font-size:14px;margin:6px 0}.lnkbtn{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border-radius:10px;border:1px solid #6b717b;color:#f2f4f7;text-decoration:none;font-weight:600;font-size:14px;background:#15171b}
 .flash{outline:3px solid #ffd75a;outline-offset:3px;transition:outline .2s}
-@media (max-width:760px){#favs{flex-wrap:wrap;overflow-x:visible}.favlbl{display:none}.opt{font-size:14px;padding:6px 10px}}
+@media (max-width:760px){.opt{font-size:14px;padding:6px 10px}}
 details.card,.tile,.wheel{scroll-margin-top:84px}
 </style>
 
@@ -293,6 +282,52 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 #aortaCard .src{display:inline-block;margin:6px 10px 0 0}
 @media (max-width:520px){.ao-form{grid-template-columns:1fr}.ao-head{font-size:16.5px}}
 </style>
+
+<style id="sheet9">
+/* RB-9: fixed, non-scrolling wheel view on every tab + 2-tap overlay sheet */
+html{height:100%;overflow:hidden}
+body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding-bottom:0}
+header{position:relative;flex:0 0 auto}
+main{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;position:relative;padding:12px 20px 10px;overflow:hidden}
+#q{flex:0 0 auto;min-height:48px;margin:0 0 6px;font-size:17px}
+#qres{position:absolute;z-index:15;left:20px;right:20px;top:66px;margin:0;max-width:760px;margin-inline:auto;
+  max-height:calc(100% - 76px);overflow-y:auto;padding:10px;border-radius:16px;border:1px solid #8c939e;
+  background:#0b0c0f;box-shadow:0 18px 40px rgba(0,0,0,.85),0 0 0 1px #000}
+.panel.on{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.panel > h2.sec{flex:0 0 auto;margin:0 0 8px}
+.panel.on > .wheel{flex:0 1 auto;min-height:0;min-width:0;height:100%;width:auto;max-width:94vw;max-height:min(94vw,560px);aspect-ratio:1/1;margin:0 auto}
+.wstage, #rcard, #fuCard, .panel .wgroup, .panel .wgroup.on{display:none}
+#sheetBody > .wgroup{display:block}
+#sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:14px 14px 14px;
+  background:rgba(0,0,0,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#sheet[hidden]{display:none}
+#sheetPanel{width:min(820px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;
+  background:linear-gradient(180deg,#15171b 0%,#0a0b0d 100%);border:1px solid #8c939e;border-top:2px solid #e6e9ee;
+  box-shadow:0 24px 60px rgba(0,0,0,.9),0 0 0 1px #000}
+#sheetBar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #3a3f47;
+  background:linear-gradient(180deg,#23262c,#121418)}
+#sheetBack{flex:0 0 auto;min-height:48px;min-width:112px;padding:0 18px;border-radius:12px;cursor:pointer;font-family:inherit;
+  font-size:18px;font-weight:800;color:#000;border:1px solid #fff;border-top:2px solid #fff;
+  background:linear-gradient(180deg,#ffffff,#d0d0d0 45%,#9a9a9a 75%,#7a7a7a);box-shadow:0 3px 0 #4a4a4a,0 6px 10px rgba(0,0,0,.7)}
+#sheetBack:active{transform:translateY(2px)}
+#sheetBack:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#sheetTitle{flex:1 1 auto;min-width:0;font-size:16px;font-weight:700;color:#e6e9ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+#sheetBody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px}
+#sheetBody > .wgroup{display:block;margin:0}
+#sheetBody > #rcard, #sheetBody > #fuCard{display:block;margin:0 auto;max-width:760px}
+#sheetBody .wgroup .cards, #sheetBody .wgroup .grid.lgrid{margin:0 auto}
+@media (min-width:761px){#sheet{top:var(--hdrH,77px)}}
+@media (max-width:760px){
+  #sheet{bottom:calc(73px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  main{padding:8px 12px 8px}
+  #q{min-height:46px;font-size:16px}
+  #qres{left:12px;right:12px;top:60px;max-height:calc(100% - 68px)}
+  #sheet{padding:8px 8px 8px}
+  #sheetBody{padding:10px}
+  #sheetTitle{font-size:14px}
+}
+</style>
 </head><body>
 <header><div class="bar"><h1>Radiology Hub</h1>
 <nav class="tabs" role="tablist">
@@ -305,7 +340,6 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 <main>
 <input id="q" type="search" autocomplete="off" placeholder="Search the hub: RADS, charts, calculators…">
 <div id="qres" aria-live="polite"></div>
-<div id="favwrap"><span class="favlbl">&#9733; Favorites</span><div id="favs" aria-label="Favorites"></div></div>
 <section class="panel" id="tools"><h2 class="sec">Common Tools</h2>
 <div class="wheel dyn n12" id="toolsWheel" role="group" aria-label="Common Tools">
 <button type="button" class="wnode" aria-pressed="true" data-n="0" data-g="ellipsoid"><b>Ellipsoid</b><span>Volume</span></button>
@@ -943,7 +977,6 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 <div class="fu-card" id="fuCard" aria-live="polite">
   <div class="fu-head">
     <div><h3 id="fuTitle">Lung Nodules</h3><div class="fu-sub" id="fuSub"></div></div>
-    <div id="fuStarWrap"></div>
   </div>
   <div class="fu-form" id="fuForm"></div>
   <div class="fu-ans" id="fuAns">
@@ -1760,7 +1793,6 @@ function renderForm(){
     linksEl.appendChild(a);
   });
   renderAnswer();
-  if(window.__placeFuStar) window.__placeFuStar(org.id);
 }
 
 function selectFu(id){
@@ -1882,13 +1914,7 @@ document.querySelectorAll('#tools details.card').forEach(c=>{
   for(const k in catByName){ if(n.includes(k)) c.dataset.cat=catByName[k]; }
 });
 
-/* ---------- favorites ---------- */
-const FKEY='radhub-favs';
-const DEFAULT_FAVS=['calc-ellipsoid','calc-washout','calc-tirads','calc-fleischner'];
-let favs;
-try{ const s=JSON.parse(localStorage.getItem(FKEY)); favs = Array.isArray(s)? s : DEFAULT_FAVS.slice(); }catch(e){ favs=DEFAULT_FAVS.slice(); }
-function saveFavs(){ try{ localStorage.setItem(FKEY, JSON.stringify(favs)); }catch(e){} }
-
+/* ---------- search index ---------- */
 const items=[]; // {id,label,sub,panel,el,kind,radsIndex}
 function addItem(el, label, panel, kind, extra){
   const id = (extra && extra.id) || (panel + '-' + slug(label));
@@ -1897,7 +1923,6 @@ function addItem(el, label, panel, kind, extra){
   return id;
 }
 document.querySelectorAll('#links .grid > a').forEach(a=>addItem(a, a.querySelector('b').textContent.trim(), 'links', 'link', {id:'res-'+slug(a.querySelector('b').textContent.trim())}));
-items.forEach(it=>{ if(it.panel==='links' && it.kind==='link') it.noStar=true; });
 document.querySelectorAll('#tools .tile, #links .tile').forEach(t=>{ if(t.closest('#links') && /AAST Kidney/.test(t.querySelector('b').textContent)) return; const n=t.querySelector('b').textContent.trim(); addItem(t, n, t.closest('.panel').id, 'tile', {id:'charts-'+slug(n)}); });
 document.querySelectorAll('#heart .tile').forEach(t=>{ const n=t.querySelector('b').textContent.trim(); addItem(t, n, 'heart', 'tile', {id:'heart-'+slug(n)}); });
 const calcIds=['calc-ellipsoid','calc-washout','calc-cs','calc-tirads','calc-fleischner'];
@@ -1913,47 +1938,6 @@ if(window.__fuApi){
   window.__fuApi.FU_ORGANS.forEach(o=>{
     items.push({id:'fu-'+o.id, label:o.title, panel:'followup', el:document.getElementById('fuCard'), kind:'followup', fuId:o.id, text:o.title+' '+o.short+' '+o.guide+' '+o.keywords+' followup manager acr white paper'});
   });
-}
-
-function starBtn(id){
-  const b=document.createElement('button'); b.type='button'; b.className='favstar'; b.dataset.fav=id;
-  b.setAttribute('aria-label','Pin to favorites'); b.title='Pin to favorites';
-  b.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); toggleFav(id); });
-  return b;
-}
-items.forEach(it=>{
-  if(it.kind==='rads' || it.kind==='followup' || it.noStar) return;
-  const s=starBtn(it.id);
-  if(it.kind==='card'){ it.el.querySelector('summary').appendChild(s); }
-  else { it.el.appendChild(s); }
-});
-// RADS star lives in the detail card
-const rcard=document.getElementById('rcard');
-function currentRadsId(){ const p=document.querySelector('#rads .wnode[aria-pressed=true]'); const n=p?p.querySelector('b').textContent.trim():'BI-RADS'; return 'rads-'+slug(n); }
-function placeRadsStar(){
-  let w=rcard.querySelector('.rstar');
-  if(!w){ w=document.createElement('div'); w.className='rstar'; rcard.insertBefore(w, rcard.firstChild); }
-  const id=currentRadsId();
-  w.innerHTML=''; w.appendChild(starBtn(id));
-  syncStars();
-}
-document.querySelectorAll('#rads .wnode').forEach(b=>b.addEventListener('click', ()=>setTimeout(placeRadsStar,0)));
-function placeFuStar(orgId){
-  const w=document.getElementById('fuStarWrap'); if(!w) return;
-  w.innerHTML=''; w.appendChild(starBtn('fu-'+orgId));
-  syncStars();
-}
-window.__placeFuStar = placeFuStar;
-
-function syncStars(){
-  document.querySelectorAll('.favstar').forEach(s=>{ const on=favs.includes(s.dataset.fav); s.setAttribute('aria-pressed', on); s.textContent = on ? '\u2605' : '\u2606'; s.title = on ? 'Unpin from favorites' : 'Pin to favorites'; });
-}
-function toggleFav(id){ const i=favs.indexOf(id); if(i>=0) favs.splice(i,1); else favs.push(id); saveFavs(); renderFavs(); syncStars(); }
-function renderFavs(){
-  const box=document.getElementById('favs'); box.innerHTML='';
-  const list=favs.map(id=>items.find(x=>x.id===id)).filter(Boolean);
-  if(!list.length){ const e=document.createElement('span'); e.className='favempty'; e.textContent='Tap \u2606 on any tool to pin it here'; box.appendChild(e); return; }
-  list.forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.className='favbtn'; b.textContent='\u2605 '+it.label.replace(/\s*\(.*\)$/, m=>it.label.length>34?'':m); b.dataset.goto=it.id; b.onclick=()=>goTo(it.id); box.appendChild(b); });
 }
 
 /* ---------- navigation ---------- */
@@ -1973,9 +1957,9 @@ function goTo(id){
   const grp=it.el.closest && it.el.closest('.wgroup');
   if(grp && window.__selectGroup){ window.__selectGroup(grp.dataset.wheel, grp.dataset.g); }
   if(it.kind==='card'){ it.el.open=true; }
-  if(it.kind==='rads'){ showRads(it.radsIndex); placeRadsStar(); target=document.getElementById('wheel'); }
+  if(it.kind==='rads'){ showRads(it.radsIndex); target=document.getElementById('wheel'); }
   if(it.kind==='followup'){ if(window.selectFu) window.selectFu(it.fuId); target=document.getElementById('fuCard'); }
-  setTimeout(()=>{ target.scrollIntoView({behavior:'smooth', block: it.kind==='rads' ? 'center' : 'start'}); flash(it.kind==='rads' ? it.el : target); }, 30);
+  if(window.__openForItem) window.__openForItem(it);
   const q=document.getElementById('q'); q.value=''; renderSearch('');
 }
 document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); goTo(a.dataset.goto); }));
@@ -1990,7 +1974,7 @@ function renderSearch(v){
     .sort((a,b)=>{ const an=norm(a.label).includes(q)?0:1, bn=norm(b.label).includes(q)?0:1; return an-bn; }).slice(0,14);
   hits.forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.className='qpill'; b.innerHTML=''; b.appendChild(document.createTextNode(it.label)); const s=document.createElement('small'); s.textContent=panelName[it.panel]; b.appendChild(s); b.onclick=()=>goTo(it.id); box.appendChild(b); });
   if(!hits.length){
-    const s=document.createElement('span'); s.className='favempty'; s.textContent='No match in the hub. '; box.appendChild(s);
+    const s=document.createElement('span'); s.className='qempty'; s.textContent='No match in the hub. '; box.appendChild(s);
     [['Radiopaedia','https://radiopaedia.org/search?q='],['STATdx','https://my.statdx.com/search?q='],['Radiology Assistant','https://www.google.com/search?q=site:radiologyassistant.nl+']].forEach(([n,u])=>{ const b=document.createElement('button'); b.type='button'; b.className='qpill'; b.textContent='Search '+n; b.onclick=()=>open(u+encodeURIComponent(v)); box.appendChild(b); });
   }
 }
@@ -2110,7 +2094,6 @@ $('#flClear').onclick=()=>{ flState.type=flState.num=flState.size=flState.risk=f
 
 /* ---------- init ---------- */
 flLayout(); flUpdate(); trUpdate();
-placeRadsStar(); if(window.__fuApi) placeFuStar(window.__fuApi.FU_ORGANS[0].id); renderFavs(); syncStars();
 })();
 </script>
 <script id="wheel5js">
@@ -2405,5 +2388,80 @@ fillSeg(THOR,'asc');
 update();
 })();
 
+</script>
+<div id="sheet" hidden>
+  <div id="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div id="sheetBar"><button type="button" id="sheetBack" aria-label="Back to wheel">&#8592; Back</button><span id="sheetTitle"></span></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<script id="sheet9js">
+(function(){
+const sheet=document.getElementById('sheet'), body=document.getElementById('sheetBody'), title=document.getElementById('sheetTitle');
+const back=document.getElementById('sheetBack');
+let holder=null, lastFocus=null;
+function panelOf(el){ const p=el.closest('.panel'); return p; }
+function nodeLabel(n){ return n ? n.textContent.trim().replace(/\s+/g,' ') : ''; }
+function restore(){
+  if(!holder) return;
+  holder.parent.insertBefore(holder.el, holder.next && holder.next.parentNode===holder.parent ? holder.next : null);
+  holder=null;
+}
+function closeSheet(){
+  if(sheet.hidden) return;
+  restore();
+  sheet.hidden=true;
+  document.body.classList.remove('sheet-on');
+  if(lastFocus && document.contains(lastFocus)){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  lastFocus=null;
+}
+function openSheet(el, label, focusFrom){
+  if(!el) return;
+  if(holder && holder.el===el){ return; }
+  restore();
+  holder={el, parent:el.parentNode, next:el.nextSibling};
+  body.appendChild(el);
+  el.querySelectorAll('details.card').forEach(d=>{ d.open=true; });
+  title.textContent=label||'';
+  if(sheet.hidden){ lastFocus = focusFrom || document.activeElement; }
+  sheet.hidden=false;
+  document.body.classList.add('sheet-on');
+  body.scrollTop=0;
+  try{ back.focus({preventScroll:true}); }catch(e){}
+}
+function openForNode(n){
+  const panel=panelOf(n); if(!panel) return;
+  if(panel.id==='rads') openSheet(document.getElementById('rcard'), 'ACR RADS · '+nodeLabel(n), n);
+  else if(panel.id==='followup') openSheet(document.getElementById('fuCard'), 'Followup Manager · '+nodeLabel(n), n);
+  else { const g=panel.querySelector('.wgroup.on'); openSheet(g, nodeLabel(n), n); }
+}
+document.querySelectorAll('.wheel .wnode').forEach(n=>n.addEventListener('click', ()=>openForNode(n)));
+window.__openForItem=function(it){
+  if(it.kind==='rads'){ openSheet(document.getElementById('rcard'), 'ACR RADS · '+it.label); return; }
+  if(it.kind==='followup'){ openSheet(document.getElementById('fuCard'), 'Followup Manager · '+it.label); return; }
+  const grp=it.el.closest && it.el.closest('.wgroup');
+  if(grp){ const panel=grp.dataset.wheel; const node=document.querySelector('#'+panel+' .wheel .wnode[data-g="'+grp.dataset.g+'"]'); openSheet(grp, node?nodeLabel(node):it.label); return; }
+  openSheet(it.el, it.label);
+};
+window.__closeSheet=closeSheet;
+function setHdr(){ const hd=document.querySelector('header'); if(hd) document.documentElement.style.setProperty('--hdrH', Math.round(hd.getBoundingClientRect().height)+'px'); }
+setHdr(); addEventListener('resize', setHdr);
+back.addEventListener('click', closeSheet);
+sheet.addEventListener('click', e=>{ if(e.target===sheet) closeSheet(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !sheet.hidden){ closeSheet(); } });
+// Switching tabs (tab buttons, hashes, programmatic show) always closes the sheet and search results
+if(typeof show==='function'){
+  const _show=show;
+  show=function(p){ closeSheet(); const q=document.getElementById('q'); if(q && q.value){ q.value=''; q.dispatchEvent(new Event('input')); } _show(p); window.scrollTo(0,0); };
+}
+// Close floating search results when tapping outside the search area
+document.addEventListener('click', e=>{
+  const q=document.getElementById('q'), qr=document.getElementById('qres');
+  if(!q || !qr || !qr.children.length) return;
+  if(e.target===q || qr.contains(e.target)) return;
+  if(e.target.closest && e.target.closest('.wheel .wnode')) return; // node handler opens sheet; clear below
+  q.value=''; q.dispatchEvent(new Event('input'));
+});
+})();
 </script>
 </body></html>
