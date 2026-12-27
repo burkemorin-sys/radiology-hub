@@ -61,13 +61,68 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .grid>a:hover,.tile>a:first-child:hover,summary.chartbtn:hover,.tab:hover{transform:translateY(-2px);background:linear-gradient(180deg,#5a5a5a,#2e2e2e 45%,#181818 70%,#0c0c0c) !important}
 .grid>a:active,.tile>a:first-child:active,summary.chartbtn:active,.tab:active{transform:translateY(9px);box-shadow:0 1px 0 #000,0 3px 6px rgba(0,0,0,.8),inset 0 2px 4px rgba(0,0,0,.6) !important}
 .tab[aria-selected="true"]{background:linear-gradient(180deg,#ffffff,#d0d0d0 45%,#9a9a9a 75%,#7a7a7a) !important;color:#000 !important;text-shadow:0 1px 0 #fff}
-</style></head><body>
+</style>
+<style id="radsWheel">
+.bar{flex-wrap:nowrap}
+.tabs{flex-wrap:nowrap}
+.tab{white-space:nowrap}
+@media (min-width:761px){.bar{gap:14px}.tabs{min-width:0;justify-content:flex-end}.tab{min-width:0;padding:0 14px}}
+@media (max-width:760px){.tabs{gap:3px;padding-left:4px;padding-right:4px}.tab{font-size:clamp(11px,3.3vw,14px);padding:0 1px;letter-spacing:0}}
+#rads .sec{margin:2px 0 6px;text-align:center}
+.wheel{position:relative;margin:0 auto;width:min(94vw,400px,calc((100dvh - 330px) * 1.1));min-width:250px;aspect-ratio:1/1;
+ background:radial-gradient(circle at 50% 42%,#1b1e24 0%,#0c0d10 62%,#050506 100%);border-radius:50%;
+ border:1px solid #5b616b;box-shadow:0 0 0 6px #0a0b0d,0 0 0 8px #6d737c,0 0 0 10px #1a1c20,0 18px 40px rgba(0,0,0,.8),inset 0 2px 10px rgba(255,255,255,.06)}
+.wheel::before{content:"";position:absolute;inset:15%;border-radius:50%;border:1px dashed rgba(201,206,214,.28);pointer-events:none}
+.wnode{position:absolute;transform:translate(-50%,-50%);width:21.5%;height:15.5%;min-height:44px;padding:2px 1px;border-radius:12px;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:#eef1f5;font-family:inherit;
+ background:linear-gradient(180deg,#4a4a4a 0%,#262626 45%,#141414 70%,#0a0a0a 100%);border:1px solid #8a8a8a;border-top:2px solid #f0f0f0;
+ box-shadow:0 2px 0 #5a5a5a,0 4px 0 #3a3a3a,0 6px 0 #1a1a1a,0 10px 14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.4);
+ transition:transform .08s,box-shadow .08s}
+.wnode b{font-size:clamp(11px,3.3vw,15px);letter-spacing:.2px;white-space:nowrap}
+.wnode span{font-size:clamp(9px,2.6vw,12px);color:#b9c0ca;margin-top:2px;white-space:nowrap}
+.wnode:active{transform:translate(-50%,calc(-50% + 3px))}
+.wnode[aria-pressed=true]{background:linear-gradient(180deg,#ffffff,#d0d0d0 45%,#9a9a9a 75%,#7a7a7a);color:#000;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 3px 0 #6a6a6a,0 6px 0 #3a3a3a,0 10px 16px rgba(0,0,0,.8)}
+.wnode[aria-pressed=true] span{color:#1a1a1a}
+.wnode:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:31%;aspect-ratio:1/1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ background:radial-gradient(circle at 50% 35%,#3a3d44,#15171b 70%);border:2px solid #c9ced6;box-shadow:0 0 0 4px #0a0b0d,0 0 0 5px #5b616b,inset 0 2px 6px rgba(255,255,255,.15);pointer-events:none}
+.hub small{font-size:clamp(8px,2.2vw,11px);letter-spacing:1.5px;color:#9aa1ab;text-transform:uppercase}
+.hub b{font-size:clamp(13px,4vw,20px);background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0}
+.hub span{font-size:clamp(9px,2.6vw,12px);color:var(--silver)}
+.rcard{max-width:560px;margin:16px auto 0;background:var(--panel);border:1px solid var(--line);border-top:2px solid #c9ced6;border-radius:16px;padding:12px 14px}
+.rcard .rtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rcard h3{margin:0;font-size:20px}
+.rcard .rver{font-size:13px;font-weight:700;color:#000;background:var(--metal);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.rcard p{margin:6px 0 8px;color:var(--silver);font-size:14px;line-height:1.35}
+.rlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;padding-bottom:6px}.rlinks a:last-child:nth-child(odd){grid-column:1/-1}
+a.rbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border-radius:10px;color:#f2f4f7;text-decoration:none;font-size:14px;font-weight:600;text-align:center;
+ background:linear-gradient(180deg,#4a4a4a 0%,#262626 45%,#141414 70%,#0a0a0a 100%);border:1px solid #8a8a8a;border-top:2px solid #f0f0f0;
+ box-shadow:0 2px 0 #5a5a5a,0 4px 0 #3a3a3a,0 6px 0 #1a1a1a,0 9px 12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.4)}
+a.rbtn.page{background:linear-gradient(180deg,#ffffff,#d0d0d0 45%,#9a9a9a 75%,#7a7a7a);color:#000;text-shadow:0 1px 0 #fff}
+a.rbtn:active{transform:translateY(4px)}
+a.rbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:760px){.rcard{margin-top:10px;padding:8px 10px}.rcard h3{font-size:18px}.rcard p{margin:4px 0 6px}a.rbtn{font-size:12.5px;padding:4px 4px;min-height:42px}.rlinks{gap:8px 6px;padding-bottom:4px}}
+body.rads-on #q{display:none}
+@media (max-height:700px) and (max-width:760px){.wheel{width:min(94vw,calc(100dvh - 350px))}}
+.wnode[data-i="0"]{left:50.00%;top:9.00%}
+.wnode[data-i="1"]{left:72.92%;top:16.83%}
+.wnode[data-i="2"]{left:87.09%;top:37.33%}
+.wnode[data-i="3"]{left:87.09%;top:62.67%}
+.wnode[data-i="4"]{left:72.92%;top:83.17%}
+.wnode[data-i="5"]{left:50.00%;top:91.00%}
+.wnode[data-i="6"]{left:27.08%;top:83.17%}
+.wnode[data-i="7"]{left:12.91%;top:62.67%}
+.wnode[data-i="8"]{left:12.91%;top:37.33%}
+.wnode[data-i="9"]{left:27.08%;top:16.83%}
+</style>
+</head><body>
 <header><div class="bar"><h1>Radiology Hub</h1>
 <nav class="tabs" role="tablist">
 <button class="tab" role="tab" aria-selected="true" data-p="res">Resources</button>
 <button class="tab" role="tab" aria-selected="false" data-p="charts">Charts</button>
 <button class="tab" role="tab" aria-selected="false" data-p="calc">Calculators</button>
 <button class="tab" role="tab" aria-selected="false" data-p="heart">Heart</button>
+<button class="tab" role="tab" aria-selected="false" data-p="rads">ACR RADS</button>
 </nav></div></header>
 <main>
 <input id="q" placeholder="Search all three (press Enter)…" onkeydown="if(event.key==='Enter'){const v=encodeURIComponent(this.value);open('https://radiopaedia.org/search?q='+v);open('https://my.statdx.com/search?q='+v);open('https://www.google.com/search?q=site:radiologyassistant.nl+'+v)}">
@@ -78,17 +133,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 <a href="https://radiologyassistant.nl" target="_blank"><b>Radiology Assistant</b><p>Teaching reviews</p></a>
 </div></section>
 <section class="panel" id="charts"><h2 class="sec">Reporting charts &amp; guidelines</h2><div class="grid">
-<div class="tile"><a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CT-MRI-2018-Core.pdf" target="_blank"><b>LI-RADS CT/MRI v2018</b><p>ACR core chart (PDF)</p></a><a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS" target="_blank">Source: ACR LI-RADS</a></div>
-<div class="tile"><a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-US-Surveillance-v2024-Core.pdf" target="_blank"><b>LI-RADS US Surveillance v2024</b><p>ACR HCC surveillance US core (PDF)</p></a><a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS" target="_blank">Source: ACR LI-RADS page</a></div>
-<div class="tile"><a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CTMR-Nonradiation-TRA-v2024-Core.pdf" target="_blank"><b>LI-RADS Treatment Response v2024 (Non-radiation)</b><p>CT/MRI TRA core, ablation/embolization (PDF)</p></a><a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS" target="_blank">Source: ACR LI-RADS page</a></div>
-<div class="tile"><a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CTMR-Radiation-TRA-v2024-Core.pdf" target="_blank"><b>LI-RADS Treatment Response v2024 (Radiation)</b><p>CT/MRI TRA core, SBRT/TARE (PDF)</p></a><a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS" target="_blank">Source: ACR LI-RADS page</a></div>
-<div class="tile"><a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/CEUS-LI-RADS-2027-Core.pdf" target="_blank"><b>CEUS LI-RADS v2027</b><p>Contrast-enhanced US LI-RADS core, with Adequacy Score, Occult Nodule Algorithm and revised LR-M criteria (PDF)</p></a><a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS" target="_blank">Source: ACR LI-RADS page</a></div>
-<div class="tile"><a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/PE-RADS/PE-RADS-Assessment-Categories.pdf" target="_blank"><b>PE-RADS v2026</b><p>Acute PE on CT/MR angiography, assessment categories (PDF)</p></a><a class="src" href="https://doi.org/10.1148/radiol.252721" target="_blank">Source: Radiology 2026;320(1):e252721 · ACR PE-RADS</a></div>
-<div class="tile"><a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/NI-RADS/NIRADS-MRI-2025-Assessment-Categories.pdf" target="_blank"><b>NI-RADS MRI v2025</b><p>Head & neck cancer post-treatment MRI categories (PDF)</p></a><a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/NI-RADS" target="_blank">Source: ACR NI-RADS page</a></div>
+
+
+
+
+
+
+
 <div class="tile"><a href="https://journals.lww.com/jtrauma/abstract/2025/03000/kidney_organ_injury_scaling__2025_update.15.aspx" target="_blank"><b>AAST Kidney Injury Scale 2025</b><p>Renal trauma OIS 2025 update (J Trauma)</p></a><a class="src" href="https://doi.org/10.1097/TA.0000000000004509" target="_blank">Source: Keihani et al., J Trauma Acute Care Surg 2025;98(3):448</a></div>
-<div class="tile"><a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-2026-Assessment-Categories.pdf" target="_blank"><b>Lung-RADS v2026</b><p>ACR Lung-RADS v2026 assessment categories (PDF)</p></a><a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/Lung-RADS" target="_blank">Source: ACR Lung-RADS page</a></div>
-<div class="tile"><a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/PI-RADS/PIRADS-2019.pdf" target="_blank"><b>PI-RADS v2.1</b><p>ACR/ESUR prostate MRI full document, 2019 (PDF)</p></a><a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/PI-RADS" target="_blank">Source: ACR PI-RADS page</a></div>
-<div class="tile"><a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/TI-RADS/TI-RADS-Assessment-Categories-Alternative-chart.pdf" target="_blank"><b>ACR TI-RADS (2017)</b><p>Thyroid nodule points & FNA chart (PDF)</p></a><a class="src" href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/TI-RADS" target="_blank">Source: ACR TI-RADS page</a></div>
+
+
+
 <div class="tile"><a href="https://doi.org/10.1148/radiol.2017161659" target="_blank"><b>Fleischner 2017</b><p>Incidental pulmonary nodule guidelines – Radiology (Table 1)</p></a><a class="src" href="https://doi.org/10.1148/radiol.2017161659" target="_blank">Source: MacMahon et al., Radiology 2017;284:228</a></div>
 <div class="tile"><a href="https://radiologyassistant.nl/head-neck/cervical-node-mapping/cervical-node-map" target="_blank"><b>Cervical Node Levels</b><p>Radiology Assistant illustrated neck node map (levels I–X)</p></a><a class="src" href="https://doi.org/10.1016/j.radonc.2013.10.010" target="_blank">Source: Grégoire et al., Radiother Oncol 2014 (consensus)</a><a class="src" href="https://doi.org/10.1001/archotol.125.4.388" target="_blank">Source: Som et al., Arch Otolaryngol HNS 1999 (imaging classification)</a></div>
 <div class="tile"><a href="https://radiologyassistant.nl/abdomen/liver/segmental-anatomy" target="_blank"><b>Liver Segments</b><p>Radiology Assistant illustrated Couinaud segmental anatomy</p></a><a class="src" href="https://radiologyassistant.nl/abdomen/liver/segmental-anatomy" target="_blank">Source: Radiology Assistant, Liver segmental anatomy (Couinaud classification)</a></div>
@@ -253,6 +308,22 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 <div class="tile"><a href="https://tools.acc.org/CVD-Risk-Estimator-Plus/" target="_blank"><b>ASCVD Risk (PREVENT)</b><p>ACC CVD Risk Estimator Plus — PREVENT equations preferred per 2026 guideline (Pooled Cohort Equations are the older 2013 method)</p></a><a class="src" href="https://doi.org/10.1016/j.jacc.2025.11.016" target="_blank">Source: 2026 ACC/AHA Dyslipidemia Guideline, JACC</a></div>
 <div class="tile"><a href="https://www.mesa-nhlbi.org/MESACHDRisk/MesaRiskScore/RiskScore.aspx" target="_blank"><b>MESA 10-Year CHD Risk</b><p>Official MESA risk score with CAC</p></a><a class="src" href="https://doi.org/10.1016/j.jacc.2015.08.035" target="_blank">Source: McClelland et al., J Am Coll Cardiol 2015</a></div>
 </div></section>
+<section class="panel" id="rads"><h2 class="sec">ACR RADS &middot; tap any RADS</h2>
+<div class="wheel" id="wheel" role="group" aria-label="ACR RADS">
+<button type="button" class="wnode" aria-pressed="true" data-i="0"><b>BI-RADS</b><span>Breast</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-i="1"><b>C-RADS</b><span>CT Colon</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-i="2"><b>LI-RADS</b><span>Liver</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-i="3"><b>Lung-RADS</b><span>Screening</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-i="4"><b>NI-RADS</b><span>Head &amp; Neck</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-i="5"><b>O-RADS</b><span>Ovarian</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-i="6"><b>PE-RADS</b><span>Embolism</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-i="7"><b>PI-RADS</b><span>Prostate</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-i="8"><b>TI-RADS</b><span>Thyroid</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-i="9"><b>VI-RADS</b><span>Bladder</span></button>
+<div class="hub" aria-live="polite"><small>ACR RADS</small><b id="hubN">BI-RADS</b><span id="hubO">Breast</span></div>
+</div>
+<div class="rcard" id="rcard" aria-live="polite"></div>
+</section>
 </main>
 <script>function ev(){const l=+eL.value,w=+eW.value,h=+eH.value;eR.textContent=(l&&w&&h)?(l*w*h*Math.PI/6).toFixed(2)+' mL (cm\u00b3)':'\u2014'};
 function aw(){
@@ -284,9 +355,20 @@ function aw(){
 </script>
 <script>
 function show(p){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));
-document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id===p));try{localStorage.tab=p}catch(e){}}
+document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id===p));document.body.classList.toggle('rads-on',p==='rads');try{localStorage.tab=p}catch(e){}}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.p));
-const h=location.hash.slice(1);show(['res','charts','calc','heart'].includes(h)?h:(localStorage.tab||'res'));
+const h=location.hash.slice(1);show(['res','charts','calc','heart','rads'].includes(h)?h:(localStorage.tab||'res'));if(location.hash){scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),0)}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script>
+<script>
+const RADS=[{"n": "BI-RADS", "org": "Breast", "ver": "v2025 Manual", "scope": "Standardized breast imaging terminology, reporting, assessment and management for mammography, ultrasound, MRI and CEM.", "links": [["Quick Ref. Guide (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/BI-RADS/BIRADS-Quick-Reference-Guide.pdf"], ["What&rsquo;s New in v2025 (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/BI-RADS/BIRADS-v2025-Whats-New.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS"}, {"n": "C-RADS", "org": "CT Colonography", "ver": "v2023", "scope": "Standardized reporting of colonic and extracolonic findings on CT colonography.", "links": [["v2023 Categories (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/C-RADS/C-RADS-v2023-Colonic-and-Extracolonic-Assessment-Categories.pdf"], ["v2023 Summary of Changes (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/C-RADS/C-RADS-v2023-Summary-of-Changes.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/C-RADS"}, {"n": "LI-RADS", "org": "Liver", "ver": "CT/MRI v2018 &middot; US &amp; TRA v2024 &middot; CEUS v2027", "scope": "Liver imaging reporting for HCC surveillance, diagnosis and treatment response.", "links": [["CT/MRI v2018 (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CT-MRI-2018-Core.pdf"], ["US Surveillance v2024 (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-US-Surveillance-v2024-Core.pdf"], ["TRA Non-radiation (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CTMR-Nonradiation-TRA-v2024-Core.pdf"], ["TRA Radiation (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CTMR-Radiation-TRA-v2024-Core.pdf"], ["CEUS v2027 Core (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/CEUS-LI-RADS-2027-Core.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS"}, {"n": "Lung-RADS", "org": "Lung CT Screening", "ver": "v2026", "scope": "Assessment categories and management for lung cancer screening CT.", "links": [["v2026 Categories (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-2026-Assessment-Categories.pdf"], ["v2026 Table and Notes (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-v2026-Table-and-Notes.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/Lung-RADS"}, {"n": "NI-RADS", "org": "Head &amp; Neck", "ver": "MRI v2025", "scope": "Post-treatment surveillance categories for head and neck cancer.", "links": [["MRI v2025 (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/NI-RADS/NIRADS-MRI-2025-Assessment-Categories.pdf"], ["PET/CT Management Table (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/NI-RADS/NIRADS-PET-CT-Management-Table.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/NI-RADS"}, {"n": "O-RADS", "org": "Ovarian &amp; Adnexal", "ver": "US v2022 &middot; MRI", "scope": "Risk assessment of ovarian and adnexal lesions on ultrasound and MRI.", "links": [["US v2022 Categories (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/O-RADS/O-RADS--Ultrasound-v2022-Assessment-Categories.pdf"], ["MRI Risk Stratification (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/O-RADS/O-RADS-MRI-Risk-Score-Assessment.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/O-RADS"}, {"n": "PE-RADS", "org": "Pulmonary Embolism", "ver": "v2026", "scope": "Assessment categories for acute pulmonary embolism on CT and MR angiography.", "links": [["v2026 Categories (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/PE-RADS/PE-RADS-Assessment-Categories.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/pe-rads"}, {"n": "PI-RADS", "org": "Prostate", "ver": "v2.1", "scope": "Assessment of prostate MRI for clinically significant prostate cancer.", "links": [["v2.1 Full Document (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/PI-RADS/PIRADS-2019.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/PI-RADS"}, {"n": "TI-RADS", "org": "Thyroid", "ver": "2017", "scope": "Thyroid nodule ultrasound risk stratification and FNA/follow-up guidance.", "links": [["Assessment Categories Chart (PDF)", "https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/TI-RADS/TI-RADS-Assessment-Categories-Alternative-chart.pdf"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/TI-RADS"}, {"n": "VI-RADS", "org": "Bladder (Vesical)", "ver": "ACR VI-RADS", "scope": "Multiparametric MRI scoring of the likelihood of muscle-invasive bladder cancer.", "links": [["ACR VI-RADS Steering Committee article", "https://www.europeanurology.com/article/S0302-2838(24)02606-X/fulltext"]], "page": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/vi-rads"}];
+function showRads(i){const r=RADS[i];
+document.querySelectorAll('.wnode').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+hubN.textContent=r.n;hubO.innerHTML=r.org;
+rcard.innerHTML='<div class="rtop"><h3>'+r.n+' <span style="font-weight:400;color:var(--silver);font-size:15px">'+r.org+'</span></h3><span class="rver">'+r.ver+'</span></div><p>'+r.scope+'</p><div class="rlinks">'
++r.links.map(l=>'<a class="rbtn" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>').join('')
++'<a class="rbtn page" href="'+r.page+'" target="_blank" rel="noopener">ACR '+r.n+' page</a></div>';}
+document.querySelectorAll('.wnode').forEach(b=>b.onclick=()=>showRads(+b.dataset.i));
+showRads(0);
 </script>
 </body></html>
