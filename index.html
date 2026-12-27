@@ -251,6 +251,48 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 #followup .fu-card{max-width:760px;margin:14px auto 0}
 @media (max-width:760px){.wstage{margin-top:10px}#followup .fu-card{margin-top:10px}}
 </style>
+<style id="aortaCss">
+.ao-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.ao-seg button,.ao-chk{font-family:inherit;cursor:pointer;min-height:48px;border-radius:12px;color:#f2f4f7;font-weight:700;font-size:15px;
+ background:linear-gradient(180deg,#4a4a4a 0%,#262626 45%,#141414 70%,#0a0a0a 100%);border:1px solid #8a8a8a;border-top:2px solid #f0f0f0;
+ box-shadow:0 2px 0 #5a5a5a,0 4px 0 #3a3a3a,0 6px 10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.ao-seg button[aria-pressed=true]{background:linear-gradient(180deg,#ffffff,#d0d0d0 45%,#9a9a9a 75%,#7a7a7a);color:#000}
+.ao-seg button:focus-visible,.ao-chk:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ao-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0 0 12px}
+.ao-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ao-field[hidden],.ao-chk[hidden]{display:none !important}
+.ao-field label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--silver)}
+.ao-field select,.ao-field input{width:100%;min-height:48px;padding:8px 12px;font-family:inherit;font-size:16px;font-weight:600;color:#f2f4f7;background-color:#0d0e11;border:1px solid #6b717b;border-radius:12px;box-sizing:border-box}
+.ao-field select{padding-right:34px;cursor:pointer;appearance:none;-webkit-appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c9ced6' d='M1 1l5 5 5-5' stroke='%23c9ced6' stroke-width='1.5' stroke-linecap='round' fill-opacity='.9'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 12px center}
+.ao-field select:focus-visible,.ao-field input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ao-checks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ao-chk{min-height:44px;padding:6px 12px;font-size:14px}
+.ao-chk[aria-pressed=true]{background:linear-gradient(180deg,#ffffff,#d0d0d0 45%,#9a9a9a 75%,#7a7a7a);color:#000}
+.ao-out{background:linear-gradient(180deg,#1f232a,#12151a);border:1px solid #8c939e;border-left:5px solid #e6e9ee;border-radius:14px;padding:14px;margin:0 0 10px}
+.ao-out.repair{border-left-color:#ff9ea8}
+.ao-out.consider{border-left-color:#ffd97d}
+.ao-out.surveil{border-left-color:#9ec5ff}
+.ao-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin:0 0 8px;background:#2a2f37;color:#f2f4f7;border:1px solid #6b717b}
+.ao-badge.repair{background:#301518;color:#ff9ea8;border-color:#8a303a}
+.ao-badge.consider{background:#2d2410;color:#ffd97d;border-color:#7a5f1f}
+.ao-badge.surveil{background:#1a2233;color:#9ec5ff;border-color:#3a578a}
+.ao-head{font-size:18px;font-weight:700;color:#fff;line-height:1.35;margin:0 0 8px}
+.ao-out h4,.ao-ref h4{margin:10px 0 4px;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--silver)}
+.ao-out ul,.ao-ref ul{margin:0 0 6px;padding-left:18px;color:#e6e9ee;font-size:14px;line-height:1.4}
+.ao-out li{margin:2px 0}
+.ao-callout{border:1px solid #ffd75a;border-radius:12px;padding:8px 12px;margin:8px 0 12px;font-size:14px;color:#ffe9a8;background:#1a1708}
+.ao-ref{margin-top:14px}
+.ao-ref h3{margin:14px 0 6px;font-size:17px;color:#fff}
+.ao-ref .tblwrap{overflow-x:auto;max-width:100%}
+.ao-ref table{width:100%;border-collapse:collapse;font-size:13.5px}
+.ao-ref td,.ao-ref th{border:1px solid var(--line);padding:6px 7px;vertical-align:top;text-align:left}
+.ao-ref th{color:var(--mute);font-weight:700}
+.ao-ref td b{color:#fff}
+#aortaCard .src{display:inline-block;margin:6px 10px 0 0}
+@media (max-width:520px){.ao-form{grid-template-columns:1fr}.ao-head{font-size:16.5px}}
+</style>
 </head><body>
 <header><div class="bar"><h1>Radiology Hub</h1>
 <nav class="tabs" role="tablist">
@@ -622,6 +664,7 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 <button type="button" class="wnode" aria-pressed="false" data-n="4" data-g="mesapct"><b>MESA CAC</b><span>Percentile</span></button>
 <button type="button" class="wnode" aria-pressed="false" data-n="5" data-g="prevent"><b>ASCVD</b><span>PREVENT</span></button>
 <button type="button" class="wnode" aria-pressed="false" data-n="6" data-g="mesachd"><b>MESA CHD</b><span>10-Year Risk</span></button>
+<button type="button" class="wnode" aria-pressed="false" data-n="7" data-g="aorta"><b>Aortic</b><span>Aneurysm</span></button>
 <div class="hub" aria-live="polite"><small>Cardiovascular</small><b>CAC Score</b><span>Interpretation</span></div>
 </div>
 <div class="wstage" id="heartStage">
@@ -699,6 +742,113 @@ details.card,.tile,.wheel{scroll-margin-top:84px}
 <div class="cards">
 <div class="tile"><a href="https://www.mesa-nhlbi.org/MESACHDRisk/MesaRiskScore/RiskScore.aspx" target="_blank"><b>MESA 10-Year CHD Risk</b><p>Official MESA risk score with CAC</p></a><a class="src" href="https://doi.org/10.1016/j.jacc.2015.08.035" target="_blank">Source: McClelland et al., J Am Coll Cardiol 2015</a></div>
 </div>
+</div>
+</div>
+<div class="wgroup" data-g="aorta" data-wheel="heart">
+<div class="cards">
+<details class="card" open id="aortaCard"><summary class="chartbtn">Aortic Aneurysm Standards (TAA &amp; AAA)</summary>
+
+<div class="ao-callout"><b>Practice cutoff:</b> ascending thoracic aorta aneurysm is defined here as <b>&ge;4.5 cm</b>. The 2022 ACC/AHA guideline uses the same definition (root/ascending &ge;4.5 cm = aneurysm; 4.0&ndash;4.4 cm = dilated), while repair thresholds are higher (see below).</div>
+
+<div class="ao-seg" role="group" aria-label="Aortic region">
+<button type="button" id="aoThor" aria-pressed="true">Thoracic / TAAA</button>
+<button type="button" id="aoAbd" aria-pressed="false">Abdominal / Iliac</button>
+</div>
+
+<div class="ao-form">
+<div class="ao-field"><label for="aoSeg">Segment</label><select id="aoSeg"></select></div>
+<div class="ao-field" id="aoEtWrap"><label for="aoEt">Etiology</label><select id="aoEt">
+<option value="sporadic">Sporadic / tricuspid valve</option>
+<option value="bav">Bicuspid aortic valve</option>
+<option value="marfan">Marfan syndrome</option>
+<option value="lds">Loeys-Dietz syndrome</option>
+</select></div>
+<div class="ao-field" id="aoGeneWrap" hidden><label for="aoGene">Loeys-Dietz gene</label><select id="aoGene">
+<option value="tgfbr">TGFBR1 / TGFBR2</option>
+<option value="smad3">SMAD3</option>
+<option value="tgfb2">TGFB2</option>
+<option value="tgfb3">TGFB3</option>
+</select></div>
+<div class="ao-field" id="aoSexWrap" hidden><label for="aoSex">Sex</label><select id="aoSex">
+<option value="male">Man</option>
+<option value="female">Woman</option>
+</select></div>
+<div class="ao-field"><label for="aoDiam">Max diameter (cm)</label><input id="aoDiam" type="number" inputmode="decimal" step="0.1" min="0.5" max="15" placeholder="e.g. 4.8" autocomplete="off"></div>
+<div class="ao-field"><label for="aoMorph">Morphology</label><select id="aoMorph">
+<option value="fusiform">Fusiform</option>
+<option value="saccular">Saccular</option>
+</select></div>
+</div>
+
+<div class="ao-checks" role="group" aria-label="Additional features">
+<button type="button" class="ao-chk" id="aoRapid" aria-pressed="false">Rapid growth</button>
+<button type="button" class="ao-chk" id="aoSym" aria-pressed="false">Symptoms</button>
+<button type="button" class="ao-chk" id="aoConc" aria-pressed="false">Concomitant valve surgery</button>
+<button type="button" class="ao-chk" id="aoLdsRisk" aria-pressed="false" hidden>LDS high-risk features</button>
+<button type="button" class="ao-chk" id="aoRupt" aria-pressed="false" hidden>Ruptured</button>
+</div>
+
+<div class="ao-out" id="aoOut" aria-live="polite">
+<span class="ao-badge" id="aoBadge">Enter diameter</span>
+<p class="ao-head" id="aoHead">Enter the maximum diameter to see surveillance and repair guidance.</p>
+<div id="aoBody"></div>
+</div>
+<div class="actrow">
+<button type="button" class="copybtn" id="aoCopy">Copy for report</button>
+<button type="button" class="clrbtn" id="aoClear">Clear</button>
+</div>
+
+<div class="ao-ref">
+<h3>Thoracic aortic aneurysm &mdash; 2022 ACC/AHA</h3>
+<div class="tblwrap"><table>
+<tr><th>Segment / etiology</th><th>Repair threshold</th><th>Surveillance</th></tr>
+<tr><td><b>Root / ascending, sporadic (tricuspid)</b></td><td>&ge;5.5 cm: surgery indicated (COR 1). &ge;5.0 cm: reasonable at an experienced Multidisciplinary Aortic Team (COR 2a). Growth &ge;0.5 cm in 1 yr, or &ge;0.3 cm/yr over 2 consecutive yrs: indicated (COR 1). Symptoms attributable to aneurysm: indicated (COR 1). Concomitant tricuspid aortic valve surgery with ascending aneurysm &ge;4.5 cm: reasonable at an experienced team (COR 2a); &ge;5.0 cm reasonable. Other cardiac surgery &ge;5.0 cm: may be reasonable (COR 2b). Area/height &ge;10 cm&sup2;/m if height &gt;1 SD from mean (COR 2a); ASI &ge;3.08 cm/m&sup2; or AHI &ge;3.21 cm/m (COR 2b).</td><td>TTE at diagnosis (COR 1); CT/MRI reasonable (COR 2a). Repeat in 6&ndash;12 mo to assess growth; if stable, every 6&ndash;24 mo depending on diameter (COR 2a).</td></tr>
+<tr><td><b>Definition, root / ascending</b></td><td colspan="2">Practice cutoff and 2022 ACC/AHA: <b>aneurysm &ge;4.5 cm</b>; dilated 4.0&ndash;4.4 cm (average body size; adjust for very short or tall patients).</td></tr>
+<tr><td><b>Bicuspid aortic valve</b></td><td>&ge;5.5 cm recommended (COR 1). 5.0&ndash;5.4 cm with risk factor (family history of dissection, growth &ge;0.3 cm/yr, coarctation, root phenotype): reasonable at experienced team (COR 2a); without risk factors, low surgical risk: may be reasonable (COR 2b). Concomitant surgical aortic valve repair/replacement &ge;4.5 cm: reasonable (COR 2a). Area/height &ge;10 cm&sup2;/m (COR 2a).</td><td>Root/ascending &ge;4.0 cm: lifelong TTE, CT, or MRI at interval depending on diameter and growth (COR 1).</td></tr>
+<tr><td><b>Marfan syndrome</b></td><td>Root &ge;5.0 cm recommended (COR 1). Root &ge;4.5 cm with risk features (family history of dissection, growth &ge;0.3 cm/yr, diffuse root and ascending dilation, marked vertebral tortuosity): reasonable (COR 2a). Area/height &ge;10 (COR 2a). Nondissected arch, descending, or abdominal aneurysm &ge;5.0 cm: reasonable (COR 2a).</td><td>TTE at diagnosis and at 6 mo; if stable, annual TTE (COR 1). CT/MRI if not adequately seen.</td></tr>
+<tr><td><b>Loeys-Dietz syndrome</b></td><td>Root/ascending (Table 11): TGFBR1/TGFBR2 &ge;4.5 cm (COR 1); with high-risk features TGFBR1 &ge;4.0 (COR 2b), TGFBR2 &ge;4.0 (COR 2a); SMAD3 &ge;4.5 (COR 2a); TGFB2 &ge;4.5 (COR 2b); TGFB3 &ge;5.0 (COR 2b). TGFBR1/TGFBR2/SMAD3 intact arch, descending, or abdominal &ge;4.5 cm: may be considered (COR 2b).</td><td>Baseline TTE and at 6 mo, then annual if stable (COR 1). Baseline head-to-pelvis MRI/CT (COR 1); annual if dilated/dissected; otherwise chest-to-pelvis every 2 yr reasonable.</td></tr>
+<tr><td><b>Aortic arch, isolated</b></td><td>Asymptomatic, low operative risk, &ge;5.5 cm: open replacement reasonable (COR 2a). Symptomatic, low/intermediate risk: open replacement recommended (COR 1).</td><td>CT or MRI; repeat 6&ndash;12 mo, then every 6&ndash;24 mo if stable.</td></tr>
+<tr><td><b>Descending thoracic aorta</b></td><td>Intact &ge;5.5 cm: repair recommended (COR 1). &lt;5.5 cm with rupture risk factors (growth &ge;0.5 cm/yr, symptoms, HTAD, saccular, female sex, infection): may be considered (COR 2b). TEVAR recommended over open repair when anatomy suitable and no Marfan, Loeys-Dietz, or vascular EDS (COR 1).</td><td>CT or MRI; repeat 6&ndash;12 mo, then every 6&ndash;24 mo if stable.</td></tr>
+<tr><td><b>Thoracoabdominal (TAAA)</b></td><td>Intact degenerative &ge;6.0 cm recommended (COR 1). &ge;5.5 cm reasonable at experienced Multidisciplinary Aortic Team (COR 2a). &lt;5.5 cm with high-risk features (growth &ge;0.5 cm/yr, symptoms, change in appearance, saccular/PAU): reasonable (COR 2a).</td><td>CT or MRI; repeat 6&ndash;12 mo, then every 6&ndash;24 mo if stable.</td></tr>
+<tr><td><b>Vascular EDS / ACTA2</b></td><td>Vascular EDS: no diameter threshold established; rupture can occur without dilation; multidisciplinary decision. ACTA2: type A dissection can occur &lt;4.5 cm; surgery &lt;4.5 cm informed by additional risk factors.</td><td>Vascular EDS: annual if dilated/dissected, every 2 yr if baseline normal. ACTA2 and related genes: annual if stable.</td></tr>
+</table></div>
+
+<h3>Abdominal aortic aneurysm &mdash; 2022 ACC/AHA and SVS 2018</h3>
+<div class="tblwrap"><table>
+<tr><th>Diameter</th><th>2022 ACC/AHA surveillance</th><th>SVS 2018 surveillance</th></tr>
+<tr><td><b>2.6&ndash;2.9 cm</b> (subaneurysmal)</td><td>No interval specified</td><td>Rescreen after 10 yr (weak)</td></tr>
+<tr><td><b>3.0&ndash;3.9 cm</b></td><td>Ultrasound every 3 yr (COR 1)</td><td>Every 3 yr</td></tr>
+<tr><td><b>4.0&ndash;4.4 cm</b></td><td>Ultrasound annually (COR 1)</td><td>Every 12 mo</td></tr>
+<tr><td><b>4.5&ndash;4.9 cm</b></td><td>Men: annually. Women: every 6 mo (COR 1)</td><td>Every 12 mo</td></tr>
+<tr><td><b>5.0&ndash;5.4 cm</b></td><td>Men: every 6 mo. Women: repair threshold reached; every 6 mo if deferred</td><td>Every 6 mo</td></tr>
+<tr><td><b>&ge;5.5 cm</b></td><td>Repair threshold (men). CT for preoperative planning (COR 1)</td><td>Repair threshold (fusiform &ge;5.5 cm)</td></tr>
+</table></div>
+<div class="tblwrap"><table>
+<tr><th>AAA repair</th><th>Recommendation</th></tr>
+<tr><td><b>Men, fusiform</b></td><td>&ge;5.5 cm: repair recommended (ACC/AHA COR 1; SVS strong for &ge;5.5 cm)</td></tr>
+<tr><td><b>Women, fusiform</b></td><td>&ge;5.0 cm: repair recommended (ACC/AHA COR 1). SVS: repair suggested for women 5.0&ndash;5.4 cm (weak)</td></tr>
+<tr><td><b>Rapid growth</b></td><td>&ge;0.5 cm in 6 mo: repair may be reasonable (ACC/AHA COR 2b). Supportive text: &ge;0.5 cm in 6 mo or &ge;1.0 cm in 1 yr is rapid growth</td></tr>
+<tr><td><b>Saccular</b></td><td>Intervention may be reasonable (ACC/AHA COR 2b). SVS suggests elective repair; size guidance lacking, generally smaller diameter</td></tr>
+<tr><td><b>Symptomatic</b></td><td>Repair recommended (COR 1)</td></tr>
+<tr><td><b>Ruptured</b></td><td>Emergent repair; EVAR recommended over open repair when anatomy suitable and patient stable enough for CT</td></tr>
+<tr><td><b>Common iliac aneurysm</b></td><td>Concomitant common iliac aneurysm &ge;3.5 cm with asymptomatic small AAA: elective repair of both recommended (ACC/AHA COR 1). Preserve &ge;1 internal iliac artery if feasible. ESVS 2024 uses 40 mm.</td></tr>
+<tr><td><b>Screening (USPSTF 2019)</b></td><td>One-time ultrasound: men 65&ndash;75 who have ever smoked (B); selectively in men 65&ndash;75 who never smoked (C); insufficient evidence in women who smoked (I); recommends against routine screening in women who never smoked (D).</td></tr>
+</table></div>
+
+<h3>Measurement and reporting</h3>
+<ul>
+<li>Measure perpendicular to the long axis of the aorta (centerline), at standard levels and at the maximal abnormality.</li>
+<li>2022 ACC/AHA notes there is <b>no widely accepted edge convention</b> across modalities. TTE aortic root: leading-edge to leading-edge at end-diastole. CT/MRI inner-edge to inner-edge correlates well with TTE leading-edge. Outer-edge to outer-edge when the wall is abnormal (atherosclerosis, aortitis, IMH). AAA ultrasound: primarily outer-edge to outer-edge.</li>
+<li>State the segment, plane, modality, and measurement convention; compare with the oldest relevant prior using the same technique. ECG-gated CT/MRI improves root and ascending reproducibility.</li>
+</ul>
+<p style="font-size:12px;color:var(--mute)">Guideline content verified December 2026 against the primary publications. No 2023&ndash;2026 ACC/AHA or SVS update replacing these thresholds was found. ESVS 2024 (European) keeps 55 mm men / 50 mm women for AAA repair and raises the iliac threshold to 40 mm.</p>
+<a class="src" href="https://doi.org/10.1161/CIR.0000000000001106" target="_blank" rel="noopener">Source: Isselbacher et al., 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease, Circulation 2022</a>
+<a class="src" href="https://doi.org/10.1016/j.jacc.2022.08.004" target="_blank" rel="noopener">Source: Same guideline, JACC 2022</a>
+<a class="src" href="https://doi.org/10.1016/j.jvs.2017.10.044" target="_blank" rel="noopener">Source: Chaikof et al., SVS practice guidelines on the care of patients with an AAA, J Vasc Surg 2018</a>
+<a class="src" href="https://doi.org/10.1001/jama.2019.18928" target="_blank" rel="noopener">Source: USPSTF, Screening for Abdominal Aortic Aneurysm, JAMA 2019</a>
+<a class="src" href="https://doi.org/10.1016/j.ejvs.2023.11.002" target="_blank" rel="noopener">Source: Wanhainen et al., ESVS 2024 AAA guidelines, Eur J Vasc Endovasc Surg</a>
+</div>
+</details>
 </div>
 </div>
 </section>
@@ -2003,5 +2153,257 @@ Object.keys(WHEELS).forEach(panel=>{
   if(first) selectGroup(panel, first.dataset.g);
 });
 })();
+</script>
+<script id="aortaLogic">
+
+// Aortic aneurysm recommender logic — 2022 ACC/AHA Aortic Disease Guideline + SVS 2018 AAA guideline
+(function(root){
+function fmt(n){ return (Math.round(n*10)/10).toFixed(1); }
+function aortaRecommend(i){
+  const seg = i.segment;            // asc | arch | dta | taaa | aaa | iliac
+  const d = Number(i.diameter);
+  const out = {headline:'', status:'', surveillance:[], repair:[], notes:[], report:''};
+  if(!isFinite(d) || d <= 0){ out.headline='Enter a diameter in cm'; out.status='none'; return out; }
+  const sym = !!i.symptoms, sacc = i.morphology === 'saccular', rapid = !!i.rapid, conc = !!i.concomitant;
+  const D = fmt(d) + ' cm';
+
+  if(seg === 'asc'){
+    const et = i.etiology || 'sporadic';
+    // definition
+    if(d >= 4.5) out.notes.push('Ascending aorta ' + D + ': aneurysm by the practice cutoff of ≥4.5 cm (2022 ACC/AHA also defines root/ascending ≥4.5 cm as an aneurysm; 4.0–4.4 cm = dilated).');
+    else if(d >= 4.0) out.notes.push('Ascending aorta ' + D + ': dilated (2022 ACC/AHA: 4.0–4.4 cm dilated; aneurysm ≥4.5 cm).');
+    else out.notes.push('Ascending aorta ' + D + ': below the 4.0 cm dilation threshold used by 2022 ACC/AHA for average body size.');
+
+    let meets = false, consider = false;
+    if(et === 'sporadic'){
+      out.repair.push('≥5.5 cm: surgery indicated (COR 1).');
+      out.repair.push('≥5.0 cm: surgery reasonable when performed by experienced surgeons in a Multidisciplinary Aortic Team (COR 2a).');
+      out.repair.push('Growth <5.5 cm but ≥0.5 cm in 1 year, or ≥0.3 cm/yr in 2 consecutive years (confirmed on tomographic imaging): surgery indicated (COR 1).');
+      out.repair.push('Concomitant tricuspid aortic valve repair/replacement with ascending aneurysm ≥4.5 cm: ascending replacement reasonable at an experienced Multidisciplinary Aortic Team (COR 2a); ≥5.0 cm reasonable (COR 2a). Other cardiac surgery: ≥5.0 cm may be reasonable (COR 2b).');
+      out.repair.push('Height >1 SD above/below mean with cross-sectional area/height ≥10 cm²/m: surgery reasonable at an experienced team (COR 2a). ASI ≥3.08 cm/m² or AHI ≥3.21 cm/m: may be reasonable (COR 2b).');
+      if(d >= 5.5){ meets = true; out.headline = 'Meets surgical threshold (≥5.5 cm, COR 1)'; }
+      else if(d >= 5.0){ consider = true; out.headline = 'Surgery reasonable at ≥5.0 cm at an experienced Multidisciplinary Aortic Team (COR 2a); COR 1 threshold is ≥5.5 cm'; }
+      else if(conc && d >= 4.5){ consider = true; out.headline = 'Concomitant aortic valve surgery: ascending replacement reasonable at ≥4.5 cm at an experienced Multidisciplinary Aortic Team (COR 2a)'; }
+      else if(d >= 4.5){ out.headline = 'Aneurysm (≥4.5 cm practice cutoff) — below repair thresholds; surveillance'; }
+      else if(d >= 4.0){ out.headline = 'Dilated ascending aorta — surveillance'; }
+      else out.headline = 'No aneurysm by diameter';
+      out.surveillance.push('Baseline TTE (COR 1); CT or MRI at diagnosis reasonable (COR 2a).');
+      out.surveillance.push('Repeat imaging in 6–12 months to assess growth; if stable, every 6–24 months depending on diameter (COR 2a). Use the same modality and technique for comparison.');
+    } else if(et === 'bav'){
+      out.repair.push('≥5.5 cm: root/ascending replacement recommended (COR 1).');
+      out.repair.push('5.0–5.4 cm with an additional risk factor (family history of aortic dissection, growth ≥0.3 cm/yr, coarctation, root phenotype): surgery reasonable at an experienced Multidisciplinary Aortic Team (COR 2a).');
+      out.repair.push('5.0–5.4 cm, no other risk factors, low surgical risk: may be reasonable at an experienced team (COR 2b).');
+      out.repair.push('Undergoing surgical aortic valve repair/replacement with root/ascending ≥4.5 cm: concomitant replacement reasonable at an experienced team (COR 2a).');
+      out.repair.push('Cross-sectional area/height ≥10 cm²/m: surgery reasonable at an experienced team (COR 2a).');
+      if(d >= 5.5){ meets = true; out.headline = 'BAV: replacement recommended (≥5.5 cm, COR 1)'; }
+      else if(d >= 5.0){ consider = true; out.headline = 'BAV 5.0–5.4 cm: surgery reasonable with a risk factor (COR 2a); may be reasonable without (COR 2b), at an experienced team'; }
+      else if(conc && d >= 4.5){ consider = true; out.headline = 'BAV with surgical aortic valve repair/replacement: concomitant replacement reasonable at ≥4.5 cm (COR 2a)'; }
+      else if(d >= 4.5){ out.headline = 'BAV aneurysm (≥4.5 cm practice cutoff) — surveillance'; }
+      else if(d >= 4.0){ out.headline = 'BAV with dilated root/ascending aorta — lifelong surveillance'; }
+      else out.headline = 'BAV: below 4.0 cm surveillance-recommendation threshold';
+      out.surveillance.push('BAV with root/ascending ≥4.0 cm (or ≥4.0 cm after aortic valve repair/replacement): lifelong surveillance by TTE, CT, or MRI at an interval depending on diameter and growth rate (COR 1).');
+      out.surveillance.push('General dilated thoracic aorta: repeat in 6–12 months, then every 6–24 months if stable.');
+    } else if(et === 'marfan'){
+      out.repair.push('Aortic root ≥5.0 cm: root and ascending replacement recommended (COR 1).');
+      out.repair.push('Root ≥4.5 cm with increased-risk features (family history of aortic dissection, growth ≥0.3 cm/yr, diffuse root and ascending dilation, marked vertebral artery tortuosity): reasonable at an experienced Multidisciplinary Aortic Team (COR 2a).');
+      out.repair.push('Cross-sectional root area/height ≥10 cm²/m: reasonable at an experienced team (COR 2a).');
+      if(d >= 5.0){ meets = true; out.headline = 'Marfan: root replacement recommended (≥5.0 cm, COR 1)'; }
+      else if(d >= 4.5){ consider = true; out.headline = 'Marfan ≥4.5 cm: surgery reasonable if increased-risk features are present (COR 2a)'; }
+      else out.headline = 'Marfan: below repair thresholds — surveillance';
+      out.surveillance.push('TTE at diagnosis and again at 6 months; if stable, annual TTE (COR 1). CT or MRI if the root/ascending aorta is not adequately seen, and reasonable after the initial TTE to assess the rest of the thoracic aorta.');
+    } else if(et === 'lds'){
+      const g = i.gene || 'tgfbr';
+      out.repair.push('Threshold depends on gene and high-risk features (Table 11): TGFBR1/TGFBR2 ≥4.5 cm (COR 1); TGFBR1 with high-risk features ≥4.0 cm (COR 2b); TGFBR2 with high-risk features ≥4.0 cm (COR 2a); SMAD3 ≥4.5 cm (COR 2a); TGFB2 ≥4.5 cm (COR 2b); TGFB3 ≥5.0 cm (COR 2b).');
+      out.repair.push('High-risk features: certain variants, women with TGFBR2 and small body size, severe craniofacial/extra-aortic features, family history of dissection, growth >0.3 cm/yr.');
+      let thr = 4.5, label = '';
+      if(g === 'tgfb3'){ thr = 5.0; label = 'TGFB3 ≥5.0 cm (COR 2b)'; }
+      else if(g === 'tgfb2'){ thr = 4.5; label = 'TGFB2 ≥4.5 cm (COR 2b)'; }
+      else if(g === 'smad3'){ thr = 4.5; label = 'SMAD3 ≥4.5 cm (COR 2a)'; }
+      else if(i.ldsHighRisk){ thr = 4.0; label = 'TGFBR1/TGFBR2 with high-risk features ≥4.0 cm'; }
+      else { thr = 4.5; label = 'TGFBR1/TGFBR2 ≥4.5 cm (COR 1)'; }
+      if(d >= thr){ consider = true; if((g==='tgfbr' && !i.ldsHighRisk)) meets = true; out.headline = 'Loeys-Dietz: meets threshold — ' + label; }
+      else out.headline = 'Loeys-Dietz: below threshold (' + label + ') — surveillance';
+      out.surveillance.push('Baseline TTE, repeat at 6 months; if stable, annual TTE (COR 1). Baseline MRI or CT from head to pelvis (COR 1).');
+      out.surveillance.push('Dilated or dissected aorta/branches: annual MRI/CT of affected segments. Otherwise chest-to-pelvis MRI/CT every 2 years is reasonable.');
+    }
+    if(sym){ meets = true; out.headline = 'Symptoms attributable to the aneurysm: surgery indicated (COR 1). ' + out.headline; }
+    if(rapid && et === 'sporadic' && d < 5.5){ meets = true; out.headline = 'Rapid growth (≥0.5 cm in 1 yr or ≥0.3 cm/yr over 2 consecutive yrs): surgery indicated (COR 1). ' + out.headline; }
+    else if(rapid){ out.notes.push('Rapid growth is a risk feature that can lower the operative threshold; confirm growth with the same modality and technique.'); }
+    if(sacc) out.notes.push('Saccular morphology is a high-risk feature; multidisciplinary aortic team review is appropriate.');
+    out.status = meets ? 'repair' : consider ? 'consider' : 'surveil';
+  }
+
+  if(seg === 'arch'){
+    out.repair.push('Isolated arch aneurysm, asymptomatic, low operative risk: open replacement at ≥5.5 cm is reasonable (COR 2a).');
+    out.repair.push('Symptoms attributable to the arch aneurysm, low/intermediate operative risk: open replacement recommended (COR 1).');
+    out.repair.push('Ascending aneurysm repair extending into the proximal arch: hemiarch replacement reasonable (COR 2a). High open-repair risk: hybrid or endovascular approach may be reasonable (COR 2b).');
+    if(i.etiology === 'marfan') out.repair.push('Marfan, nondissected arch aneurysm ≥5.0 cm: intervention reasonable (COR 2a).');
+    if(i.etiology === 'lds') out.repair.push('Loeys-Dietz (TGFBR1, TGFBR2, or SMAD3), intact arch ≥4.5 cm: replacement may be considered (COR 2b).');
+    const thr = i.etiology === 'marfan' ? 5.0 : i.etiology === 'lds' ? 4.5 : 5.5;
+    if(sym){ out.status='repair'; out.headline = 'Symptomatic arch aneurysm: open replacement recommended if low/intermediate risk (COR 1)'; }
+    else if(d >= thr){ out.status = thr === 5.5 ? 'consider' : 'consider'; out.headline = 'Arch diameter ' + D + ' meets the ≥' + fmt(thr) + ' cm intervention threshold — aortic team evaluation'; }
+    else { out.status='surveil'; out.headline = 'Arch ' + D + ': below the ≥' + fmt(thr) + ' cm threshold — surveillance'; }
+    out.surveillance.push('CT or MRI (arch is incompletely assessed by TTE). Dilated thoracic aorta: repeat in 6–12 months, then every 6–24 months if stable (COR 2a).');
+  }
+
+  if(seg === 'dta' || seg === 'taaa'){
+    if(seg === 'dta'){
+      out.repair.push('Intact descending TAA ≥5.5 cm: repair recommended (COR 1).');
+      out.repair.push('<5.5 cm with rupture risk factors (growth ≥0.5 cm/yr, symptoms, HTAD/connective tissue disease, saccular, female sex, infection): repair may be considered (COR 2b).');
+      out.repair.push('Anatomy suitable for endovascular repair, without Marfan, Loeys-Dietz, or vascular EDS: TEVAR recommended over open surgery (COR 1).');
+      let thr = 5.5;
+      if(i.etiology === 'marfan'){ thr = 5.0; out.repair.push('Marfan, nondissected descending aneurysm ≥5.0 cm: intervention reasonable (COR 2a).'); }
+      if(i.etiology === 'lds'){ thr = 4.5; out.repair.push('Loeys-Dietz (TGFBR1/TGFBR2/SMAD3), intact descending ≥4.5 cm: may be considered (COR 2b).'); }
+      if(sym){ out.status='repair'; out.headline='Symptomatic descending TAA: high-risk feature — prompt aortic/vascular evaluation'; }
+      else if(d >= thr && thr === 5.5){ out.status='repair'; out.headline='Descending TAA ≥5.5 cm: repair recommended (COR 1); TEVAR preferred when anatomically suitable'; }
+      else if(d >= thr){ out.status='consider'; out.headline='Descending aneurysm ' + D + ' meets the ≥' + fmt(thr) + ' cm threshold for this etiology — aortic team evaluation'; }
+      else if((sacc || rapid) ){ out.status='consider'; out.headline='Below 5.5 cm but high-risk feature (saccular or rapid growth): repair may be considered (COR 2b)'; }
+      else { out.status='surveil'; out.headline='Descending aorta ' + D + ': below repair threshold — surveillance'; }
+    } else {
+      out.repair.push('Intact degenerative TAAA ≥6.0 cm: repair recommended (COR 1).');
+      out.repair.push('≥5.5 cm: repair reasonable when performed by experienced surgeons in a Multidisciplinary Aortic Team (COR 2a).');
+      out.repair.push('<5.5 cm with increased rupture-risk features (rapid growth ≥0.5 cm/yr, symptoms, significant change in appearance, saccular aneurysm or PAU): repair reasonable (COR 2a).');
+      if(sym){ out.status='repair'; out.headline='Symptomatic TAAA: increased rupture risk — prompt aortic team evaluation'; }
+      else if(d >= 6.0){ out.status='repair'; out.headline='TAAA ≥6.0 cm: repair recommended (COR 1)'; }
+      else if(d >= 5.5){ out.status='consider'; out.headline='TAAA ≥5.5 cm: repair reasonable at an experienced Multidisciplinary Aortic Team (COR 2a)'; }
+      else if(sacc || rapid){ out.status='consider'; out.headline='TAAA <5.5 cm with high-risk feature: repair reasonable (COR 2a)'; }
+      else { out.status='surveil'; out.headline='TAAA ' + D + ': below repair thresholds — surveillance'; }
+    }
+    out.surveillance.push('CT or MRI. Dilated thoracic aorta: repeat in 6–12 months to assess growth, then every 6–24 months if stable, depending on diameter (COR 2a).');
+  }
+
+  if(seg === 'aaa'){
+    const female = i.sex === 'female';
+    const repairThr = female ? 5.0 : 5.5;
+    out.repair.push('Unruptured AAA ≥5.5 cm in men or ≥5.0 cm in women: repair recommended (COR 1, 2022 ACC/AHA). SVS 2018: elective repair of fusiform AAA ≥5.5 cm (strong); repair in women 5.0–5.4 cm suggested (weak).');
+    out.repair.push('Symptoms attributable to the aneurysm: repair recommended (COR 1). Rupture: emergent repair; EVAR recommended over open repair when anatomy is suitable.');
+    out.repair.push('Saccular AAA: intervention may be reasonable (COR 2b, ACC/AHA); SVS 2018 suggests elective repair of saccular AAA (size guidance lacking; generally at a smaller diameter).');
+    out.repair.push('Growth ≥0.5 cm in 6 months: repair may be reasonable (COR 2b). ACC/AHA supportive text also counts ≥1.0 cm in 1 year as rapid growth.');
+    if(i.ruptured){ out.status='repair'; out.headline='Ruptured AAA: emergent repair'; }
+    else if(sym){ out.status='repair'; out.headline='Symptomatic AAA: repair recommended (COR 1)'; }
+    else if(d >= repairThr){ out.status='repair'; out.headline='AAA ' + D + ' (' + (female?'woman':'man') + '): repair recommended (≥' + fmt(repairThr) + ' cm, COR 1) — CT for preoperative planning'; }
+    else if(sacc && d >= 3.0){ out.status='consider'; out.headline='Saccular AAA: vascular surgery referral; intervention may be reasonable regardless of the fusiform size threshold'; }
+    else if(rapid && d >= 3.0){ out.status='consider'; out.headline='Rapid AAA growth: repair may be reasonable (COR 2b) — vascular surgery referral'; }
+    else if(d >= 3.0){ out.status='surveil'; out.headline='AAA ' + D + ': surveillance (repair threshold ≥' + fmt(repairThr) + ' cm for ' + (female?'women':'men') + ')'; }
+    else if(d > 2.5){ out.status='surveil'; out.headline='Aortic diameter ' + D + ': subaneurysmal (2.6–2.9 cm) — not an AAA'; }
+    else { out.status='none'; out.headline='Abdominal aorta ' + D + ': normal (AAA is ≥3.0 cm)'; }
+
+    if(d >= 3.0 && d <= 3.9) out.surveillance.push('3.0–3.9 cm: surveillance ultrasound every 3 years (ACC/AHA COR 1; SVS every 3 years).');
+    else if(d >= 4.0 && d < 4.5) out.surveillance.push('4.0–4.4 cm: annual surveillance ultrasound (ACC/AHA COR 1; SVS every 12 months).');
+    else if(d >= 4.5 && d < 5.0) out.surveillance.push(female ? '4.5–4.9 cm in women: ultrasound every 6 months (ACC/AHA COR 1). SVS 2018 lists every 12 months for 4.0–4.9 cm.' : '4.5–4.9 cm in men: annual surveillance ultrasound (ACC/AHA COR 1; SVS every 12 months).');
+    else if(d >= 5.0 && d < 5.5) out.surveillance.push(female ? '≥5.0 cm in women: meets repair threshold; if repair is deferred, ultrasound every 6 months (ACC/AHA).' : '5.0–5.4 cm in men: ultrasound every 6 months (ACC/AHA COR 1; SVS every 6 months).');
+    else if(d >= 5.5) out.surveillance.push('Meets repair threshold: CT recommended for preoperative planning (COR 1). If repair is deferred, close surveillance.');
+    else if(d > 2.5) out.surveillance.push('2.6–2.9 cm: SVS 2018 suggests rescreening after 10 years.');
+    if(d >= 3.0) out.surveillance.push('Ultrasound not adequate: CT (COR 1); MRI reasonable if CT contraindicated or to limit radiation (COR 2a).');
+  }
+
+  if(seg === 'iliac'){
+    out.repair.push('Common iliac artery aneurysm ≥3.5 cm with an asymptomatic small AAA: elective repair of both recommended (COR 1, 2022 ACC/AHA). Supportive text: a 3.5 cm repair threshold seems reasonable; rupture <4 cm is rare.');
+    out.repair.push('Preserve at least 1 internal iliac artery when feasible (COR 1).');
+    out.notes.push('ESVS 2024 (European) raised the iliac repair threshold to 40 mm. SVS 2018 AAA guideline does not give a separate isolated iliac threshold.');
+    if(sym){ out.status='repair'; out.headline='Symptomatic iliac aneurysm: vascular surgery evaluation'; }
+    else if(d >= 3.5){ out.status='consider'; out.headline='Common iliac ' + D + ': ≥3.5 cm — meets ACC/AHA repair threshold (COR 1 when concomitant with AAA)'; }
+    else if(d >= 1.8){ out.status='surveil'; out.headline='Common iliac ' + D + ': dilated/ectatic, below 3.5 cm — surveillance'; }
+    else { out.status='none'; out.headline='Common iliac ' + D + ': normal range'; }
+    out.surveillance.push('No dedicated ACC/AHA interval for isolated iliac aneurysms; follow with the AAA surveillance schedule when an AAA is present, using CT/MR or duplex as appropriate.');
+  }
+
+  out.notes.push('Measure perpendicular to the long axis (centerline). 2022 ACC/AHA: no widely accepted edge convention across modalities; TTE root uses leading-edge to leading-edge; outer-edge to outer-edge when the wall is abnormal; AAA ultrasound is primarily outer-edge to outer-edge. Report the plane and convention and compare with the oldest relevant prior.');
+  const lines = [];
+  lines.push('Aortic assessment: ' + ({asc:'aortic root/ascending aorta',arch:'aortic arch',dta:'descending thoracic aorta',taaa:'thoracoabdominal aorta',aaa:'abdominal aorta',iliac:'common iliac artery'})[seg] + ' ' + D + (seg==='aaa' ? (i.sex==='female' ? ', woman' : ', man') : '') + (sacc ? ', saccular' : '') + '.');
+  lines.push(out.headline + '.');
+  if(out.surveillance.length && out.status !== 'repair') lines.push('Surveillance: ' + out.surveillance[0]);
+  lines.push('Ref: 2022 ACC/AHA Aortic Disease Guideline' + ((seg==='aaa') ? '; SVS 2018 AAA guideline' : '') + '.');
+  out.report = lines.join(' ');
+  return out;
+}
+root.aortaRecommend = aortaRecommend;
+if(typeof module !== 'undefined') module.exports = { aortaRecommend };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="aortaUi">
+
+(function(){
+const $=id=>document.getElementById(id);
+if(!$('aortaCard')) return;
+const THOR=[['asc','Root / ascending aorta'],['arch','Aortic arch'],['dta','Descending thoracic aorta'],['taaa','Thoracoabdominal (TAAA)']];
+const ABD=[['aaa','Abdominal aorta (AAA)'],['iliac','Common iliac artery']];
+let region='thor';
+const flags={rapid:false,symptoms:false,concomitant:false,ldsHighRisk:false,ruptured:false};
+function fillSeg(list, keep){
+  const s=$('aoSeg'); const prev=keep||s.value; s.innerHTML='';
+  list.forEach(([v,l])=>{ const o=document.createElement('option'); o.value=v; o.textContent=l; s.appendChild(o); });
+  if(list.some(x=>x[0]===prev)) s.value=prev;
+}
+function setRegion(r){
+  region=r;
+  $('aoThor').setAttribute('aria-pressed', r==='thor'?'true':'false');
+  $('aoAbd').setAttribute('aria-pressed', r==='abd'?'true':'false');
+  fillSeg(r==='thor'?THOR:ABD);
+  update();
+}
+function syncFields(){
+  const seg=$('aoSeg').value;
+  const thor = region==='thor';
+  $('aoEtWrap').hidden = !thor;
+  const lds = thor && $('aoEt').value==='lds' && seg==='asc';
+  $('aoGeneWrap').hidden = !lds;
+  $('aoLdsRisk').hidden = !(lds && $('aoGene').value==='tgfbr');
+  $('aoSexWrap').hidden = seg!=='aaa';
+  $('aoConc').hidden = !(seg==='asc' && ($('aoEt').value==='sporadic' || $('aoEt').value==='bav'));
+  $('aoRupt').hidden = seg!=='aaa';
+}
+function esc(s){ return String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+let lastReport='';
+function update(){
+  syncFields();
+  const seg=$('aoSeg').value;
+  const raw=$('aoDiam').value.trim();
+  const out=$('aoOut');
+  if(raw===''){
+    out.className='ao-out'; $('aoBadge').className='ao-badge'; $('aoBadge').textContent='Enter diameter';
+    $('aoHead').textContent='Enter the maximum diameter to see surveillance and repair guidance.';
+    $('aoBody').innerHTML=''; lastReport=''; return;
+  }
+  const r=window.aortaRecommend({segment:seg, etiology:$('aoEt').value, gene:$('aoGene').value, sex:$('aoSex').value,
+    diameter:parseFloat(raw), morphology:$('aoMorph').value, rapid:flags.rapid, symptoms:flags.symptoms,
+    concomitant:flags.concomitant && !$('aoConc').hidden, ldsHighRisk:flags.ldsHighRisk && !$('aoLdsRisk').hidden,
+    ruptured:flags.ruptured && seg==='aaa'});
+  const st=r.status||'none';
+  out.className='ao-out '+st;
+  const labels={repair:'Repair threshold / referral', consider:'Consider repair / aortic team', surveil:'Surveillance', none:'No aneurysm'};
+  $('aoBadge').className='ao-badge '+st; $('aoBadge').textContent=labels[st]||'Result';
+  $('aoHead').textContent=r.headline;
+  let h='';
+  if(r.surveillance.length){ h+='<h4>Surveillance</h4><ul>'+r.surveillance.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'; }
+  if(r.repair.length){ h+='<h4>Repair thresholds</h4><ul>'+r.repair.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'; }
+  if(r.notes.length){ h+='<h4>Notes</h4><ul>'+r.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'; }
+  $('aoBody').innerHTML=h;
+  lastReport=r.report||'';
+}
+function toggle(id, key){
+  $(id).addEventListener('click', ()=>{ flags[key]=!flags[key]; $(id).setAttribute('aria-pressed', flags[key]?'true':'false'); update(); });
+}
+toggle('aoRapid','rapid'); toggle('aoSym','symptoms'); toggle('aoConc','concomitant'); toggle('aoLdsRisk','ldsHighRisk'); toggle('aoRupt','ruptured');
+$('aoThor').onclick=()=>setRegion('thor');
+$('aoAbd').onclick=()=>setRegion('abd');
+['aoSeg','aoEt','aoGene','aoSex','aoMorph'].forEach(id=>$(id).addEventListener('change', update));
+$('aoDiam').addEventListener('input', update);
+$('aoClear').onclick=()=>{
+  $('aoDiam').value=''; $('aoEt').value='sporadic'; $('aoGene').value='tgfbr'; $('aoSex').value='male'; $('aoMorph').value='fusiform';
+  Object.keys(flags).forEach(k=>flags[k]=false);
+  ['aoRapid','aoSym','aoConc','aoLdsRisk','aoRupt'].forEach(id=>$(id).setAttribute('aria-pressed','false'));
+  setRegion('thor');
+};
+$('aoCopy').onclick=()=>{ const b=$('aoCopy'); if(!lastReport){ const o=b.textContent; b.textContent='Nothing to copy'; setTimeout(()=>b.textContent=o,1200); return; }
+  const done=()=>{ const prev=b.textContent; b.textContent='Copied!'; b.classList.add('done'); setTimeout(()=>{ b.textContent=prev; b.classList.remove('done'); },1400); };
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=lastReport; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} ta.remove(); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lastReport).then(done, fallback); } else fallback();
+};
+fillSeg(THOR,'asc');
+update();
+})();
+
 </script>
 </body></html>
